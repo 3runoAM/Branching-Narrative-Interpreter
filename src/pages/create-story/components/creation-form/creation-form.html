@@ -1,0 +1,35 @@
+<form [formGroup]="form">
+  <div>
+    <label>Title</label>
+    <input formControlName="title">
+  </div>
+
+  <div>
+    <label> Description </label>
+    <textarea formControlName="description"></textarea>
+  </div>
+
+  <div>
+    <label> Type </label>
+    <select formControlName="type">
+      @for (type of types; track type) {
+        <option [value]="type"> {{ type }}</option>
+      }
+    </select>
+  </div>
+
+  @if (showChoices) {
+    <div formArrayName="choices">
+      <h3>Choices</h3>
+      @for (_ of choices.controls; track $index) {
+        <div [formGroupName]="$index">
+          <input formControlName="destinationName" placeholder="Choice">
+          <input formControlName="description" placeholder="Description">
+          <button type="button" (click)="removeChoice($index)">Remove</button>
+          <button type="button" >Add requirement</button>
+        </div>
+      }
+      <button type="button" (click)="addChoice()" [disabled]="!canAddChoices()">New Choice</button>
+    </div>
+  }
+</form>
