@@ -18,7 +18,7 @@ export class CreationForm {
     this.form = this.formBuilder.group({
       title: ['', Validators.required],
       description: ['', Validators.required],
-      type: ['', Validators.required],
+      type: ['STORY', Validators.required],
       choices: this.formBuilder.array([
         this.formBuilder.group({
           destinationName: ['', Validators.required],
@@ -47,7 +47,7 @@ export class CreationForm {
   }
 
   addChoice() {
-    if (this.choices.length !== 4) {
+    if (this.canAddChoices()) {
       this.choices.push(
         this.formBuilder.group({
           destinationName: ['', Validators.required],
@@ -61,6 +61,47 @@ export class CreationForm {
   removeChoice(index: number) {
     if (this.choices.length > 1) {
       this.choices.removeAt(index);
+    }
+  }
+
+  //--------------------------------------------------------------------------------------------------------------------
+
+  getRequirements(choiceIndex: number): FormArray {
+    const choice = this.choices.at(choiceIndex);
+    return choice.get('requirements') as FormArray;
+  }
+
+  canAddRequirements(choiceIndex: number) {
+    const choice = this.choices.at(choiceIndex);
+    const requirements = choice.get('requirements') as FormArray;
+    return requirements.length < 2;
+  }
+
+  addRequirements(choiceIndex: number) {
+    if (this.canAddRequirements(choiceIndex)) {
+      const choice = this.choices.at(choiceIndex);
+      const requirements = choice.get('requirements') as FormArray;
+      requirements.push(
+        this.formBuilder.group({
+          requirementReference: '',
+          requirementType: '',
+        }),
+      );
+    }
+  }
+
+  removeRequirements(choiceIndex: number, requirementIndex: number) {
+    const choice = this.choices.at(choiceIndex);
+    const requirements = choice.get('requirements') as FormArray;
+    
+    requirements.removeAt(requirementIndex);
+  }
+
+  submitForm() {
+    if (this.form.valid) {
+      console.log('Form submitted:', this.form.value);
+    } else {
+      console.log('Form is invalid');
     }
   }
 }
