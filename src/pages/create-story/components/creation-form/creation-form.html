@@ -1,17 +1,17 @@
-<form [formGroup]="creationForm" (ngSubmit)="submitForm()">
+<form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="p-10 flex flex-col gap-y-6">
   <div class="flex flex-col gap-y-4">
     <label>Title</label>
-    <input formControlName="title">
+    <input formControlName="title" class="border border-b-black">
   </div>
 
-  <div>
+  <div class="flex flex-col gap-y-4">
     <label>Description</label>
-    <textarea formControlName="description"></textarea>
+    <textarea formControlName="description" class="border border-b-black"></textarea>
   </div>
 
-  <div>
+  <div class="flex flex-col gap-y-4">
     <label>Type</label>
-    <select formControlName="type">
+    <select formControlName="type" class="border border-b-black">
       @for (type of types; track type) {
         <option [value]="type"> {{ type }}</option>
       }
@@ -19,36 +19,36 @@
   </div>
 
   @if (showChoices) {
-    <div formArrayName="choices">
-      <h3>Choices</h3>
+    <div formArrayName="choices" class="flex flex-col gap-y-4">
+      <h3 class="text-lg font-bold">Choices</h3>
       @for (choice of choices.controls; track $index; let choiceIndex = $index) {
-        <div [formGroupName]="choiceIndex">
-          <div>
+        <div [formGroupName]="choiceIndex" class="flex flex-col gap-y-4">
+          <div class="flex flex-col gap-y-4">
             <label for="destinationName">Destination Name</label>
-            <input formControlName="destinationName" id="destinationName" placeholder="Choice">
+            <input class="border border-b-black" formControlName="destinationName" id="destinationName" placeholder="Choice">
           </div>
 
-          <div>
+          <div class="flex flex-col gap-y-4">
             <label for="description">Description</label>
-            <textarea formControlName="description" id="description" placeholder="Description"></textarea>
+            <textarea class="border border-b-black" formControlName="description" id="description" placeholder="Description"></textarea>
           </div>
 
-          <div>
-            <button type="button" (click)="removeChoice(choiceIndex)" [disabled]="!canRemoveChoices()">Remove</button>
-            <button type="button" (click)="addRequirements(choiceIndex)" [disabled]="!canAddRequirements(choiceIndex)">Add requirement</button>
+          <div class="flex flex-row gap-x-4">
+            <button class="p-4 bg-red-600" type="button" (click)="removeChoice(choiceIndex)" [disabled]="!canRemoveChoices()">Remove</button>
+            <button class="p-4 bg-green-600" type="button" (click)="addRequirements(choiceIndex)" [disabled]="!canAddRequirements(choiceIndex)">Add requirement</button>
           </div>
 
-          <div formArrayName="requirements">
+          <div formArrayName="requirements" class="flex flex-col gap-y-4">
             @for (requirement of getRequirements(choiceIndex).controls; track requirementIndex; let requirementIndex = $index; ) {
-              <div [formGroupName]="requirementIndex">
-                <div>
+              <div [formGroupName]="requirementIndex" class="flex flex-col gap-y-4">
+                <div class="flex flex-col gap-y-4">
                   <label for="requirementReference">Requirement Reference</label>
-                  <input formControlName="requirementReference" placeholder="Requirement Reference">
+                  <input class="border border-b-black" formControlName="requirementReference" placeholder="Requirement Reference">
                 </div>
 
-                <div>
+                <div class="flex flex-col gap-y-4">
                   <label for="requirementType">Requirement Type</label>
-                  <select formControlName="requirementType">
+                  <select class="border border-b-black" formControlName="requirementType">
                     @for (type of requirementTypes; track type) {
                       <option [value]="type"> {{ type }}</option>
                     }
@@ -56,14 +56,14 @@
                 </div>
               </div>
 
-              <button type="button" (click)="removeRequirements(choiceIndex, requirementIndex)">Remove Requirement</button>
+              <button class="p-4 bg-pink-600" type="button" (click)="removeRequirements(choiceIndex, requirementIndex)">Remove Requirement</button>
             }
           </div>
         </div>
       }
-      <button type="button" (click)="addChoice()" [disabled]="!canAddChoices()">New Choice</button>
+      <button class="p-4 bg-emerald-600" type="button" (click)="addChoice()" [disabled]="!canAddChoices()">New Choice</button>
     </div>
   }
 
-  <button type="submit" [disabled]="!creationForm.valid">Submit</button>
+  <button class="p-4 bg-emerald-600" type="submit" [disabled]="!creationForm.valid">Submit</button>
 </form>
