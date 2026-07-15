@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PARAGRAPH_TYPES, REQUIREMENT_TYPES } from '../../../../enum/enumUtils';
 
 @Component({
@@ -9,13 +9,16 @@ import { PARAGRAPH_TYPES, REQUIREMENT_TYPES } from '../../../../enum/enumUtils';
   templateUrl: './creation-form.html',
 })
 export class CreationForm {
-  form: FormGroup;
+  creationForm: FormGroup;
   types = PARAGRAPH_TYPES;
   requirementTypes = REQUIREMENT_TYPES;
   showChoices = true;
+  private destroyRef = inject(DestroyRef);
 
-  constructor(private formBuilder: FormBuilder) {
-    this.form = this.formBuilder.group({
+  constructor(private formBuilder: FormBuilder) {}
+
+  ngOnInit() {
+    this.creationForm = this.formBuilder.group({
       title: ['', Validators.required],
       description: ['', Validators.required],
       type: ['STORY', Validators.required],
@@ -25,21 +28,26 @@ export class CreationForm {
           description: ['', Validators.required],
           requirements: this.formBuilder.array([]),
         }),
-      ]),
+      ], Validators.required),
     });
 
-    this.form.get('type')?.valueChanges.subscribe((value) => {
-      if (value === 'NO_RETURN' && this.choices.length > 0) {
-        this.showChoices = false;
-        this.choices.clear();
-      } else {
-        this.showChoices = true;
-      }
-    });
+    this.creationForm.get('type')?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((value) => {
+        if (value === 'NO_RETURN' && this.choices.length > 0) {
+          this.choices.clear();
+          this.choices.clearValidators();
+          this.showChoices = false;
+        } else {
+          this.addChoice();
+          this.choices.addValidators(Validators.required);
+          this.showChoices = true;
+        }
+      });
   }
 
+  //CHOICES-METHODS---------------------------------------------------------------------------------
+
   get choices(): FormArray {
-    return this.form.get('choices') as FormArray;
+    return this.creationForm.get('choices') as FormArray;
   }
 
   canAddChoices() {
@@ -58,14 +66,17 @@ export class CreationForm {
     }
   }
 
+  canRemoveChoices() {
+    return this.choices.length > 1;
+  }
+
   removeChoice(index: number) {
-    if (this.choices.length > 1) {
+    if (this.canRemoveChoices()) {
       this.choices.removeAt(index);
     }
   }
 
-  //--------------------------------------------------------------------------------------------------------------------
-
+  //REQUIREMENT-METHODS-----------------------------------------------------------------------------
   getRequirements(choiceIndex: number): FormArray {
     const choice = this.choices.at(choiceIndex);
     return choice.get('requirements') as FormArray;
@@ -93,13 +104,13 @@ export class CreationForm {
   removeRequirements(choiceIndex: number, requirementIndex: number) {
     const choice = this.choices.at(choiceIndex);
     const requirements = choice.get('requirements') as FormArray;
-    
+
     requirements.removeAt(requirementIndex);
   }
 
   submitForm() {
-    if (this.form.valid) {
-      console.log('Form submitted:', this.form.value);
+    if (this.creationForm.valid) {
+      console.log('Form submitted:', this.creationForm.value);
     } else {
       console.log('Form is invalid');
     }

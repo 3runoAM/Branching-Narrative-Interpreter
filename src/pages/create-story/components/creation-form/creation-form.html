@@ -1,5 +1,5 @@
-<form [formGroup]="form" (ngSubmit)="submitForm()">
-  <div>
+<form [formGroup]="creationForm" (ngSubmit)="submitForm()">
+  <div class="flex flex-col gap-y-4">
     <label>Title</label>
     <input formControlName="title">
   </div>
@@ -34,10 +34,8 @@
           </div>
 
           <div>
-            <button type="button" (click)="removeChoice(choiceIndex)">Remove</button>
-            <button type="button" (click)="addRequirements(choiceIndex)" [disabled]="!canAddRequirements(choiceIndex)">Add
-              requirement
-            </button>
+            <button type="button" (click)="removeChoice(choiceIndex)" [disabled]="!canRemoveChoices()">Remove</button>
+            <button type="button" (click)="addRequirements(choiceIndex)" [disabled]="!canAddRequirements(choiceIndex)">Add requirement</button>
           </div>
 
           <div formArrayName="requirements">
@@ -67,5 +65,5 @@
     </div>
   }
 
-  <button type="submit" [disabled]="!form.valid">Submit</button>
+  <button type="submit" [disabled]="!creationForm.valid">Submit</button>
 </form>

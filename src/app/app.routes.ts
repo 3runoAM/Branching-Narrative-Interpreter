@@ -10,7 +10,7 @@ export const routes: Routes = [
     component: RootComponent,
     children: [
       {
-        path: '',
+        path: 'home',
         component: HomeComponent,
       },
       {

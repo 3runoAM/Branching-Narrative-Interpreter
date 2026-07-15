@@ -1,7 +1,7 @@
 import { Type } from './Type';
 import { RequirementType } from './requirement-type';
-import { filter } from 'rxjs';
 
+//TYPE-ENUM-------------------------------------------------------------------------------------------------------------
 export const TYPE_LABELS: Record<Type, string> = {
   [Type.STORY]: "STORY",
   [Type.BATTLE]: "BATTLE",
@@ -13,7 +13,7 @@ export const PARAGRAPH_TYPES = Object.values(Type)
   .filter((type): type is Type => typeof type === 'number')
   .map((type) => TYPE_LABELS[type]);
 
-//--------------------------------------------------------------------------------------------------
+//REQUIREMENT-ENUM------------------------------------------------------------------------------------------------------
 
 export const REQUIREMENTS_LABELS: Record<RequirementType, string> = {
   [RequirementType.HAS_ITEM]: 'HAS_ITEM',
