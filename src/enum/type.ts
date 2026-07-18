@@ -1,6 +1,6 @@
 export enum Type {
-  STORY,
-  BATTLE,
-  TEST,
-  NO_RETURN,
+  STORY = "STORY",
+  BATTLE = "BATTLE",
+  TEST = "TEST",
+  NO_RETURN = "NO RETURN",
 }
