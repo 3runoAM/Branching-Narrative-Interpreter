@@ -25,7 +25,7 @@
         <div [formGroupName]="choiceIndex" class="flex flex-col gap-y-4">
           <div class="flex flex-col gap-y-4">
             <label for="destinationName">Destination Name</label>
-            <input class="border border-b-black" formControlName="destinationName" id="destinationName" placeholder="Choice">
+            <input class="border border-b-black" formControlName="destinationTitle" id="destinationName" placeholder="Choice">
           </div>
 
           <div class="flex flex-col gap-y-4">
@@ -39,16 +39,16 @@
           </div>
 
           <div formArrayName="requirements" class="flex flex-col gap-y-4">
-            @for (requirement of getRequirements(choiceIndex).controls; track requirementIndex; let requirementIndex = $index; ) {
+            @for (requirement of getRequirements(choiceIndex).controls; track $index; let requirementIndex = $index; ) {
               <div [formGroupName]="requirementIndex" class="flex flex-col gap-y-4">
                 <div class="flex flex-col gap-y-4">
                   <label for="requirementReference">Requirement Reference</label>
-                  <input class="border border-b-black" formControlName="requirementReference" placeholder="Requirement Reference">
+                  <input class="border border-b-black" formControlName="requirementRef" placeholder="Requirement Reference">
                 </div>
 
                 <div class="flex flex-col gap-y-4">
                   <label for="requirementType">Requirement Type</label>
-                  <select class="border border-b-black" formControlName="requirementType">
+                  <select class="border border-b-black" formControlName="type">
                     @for (type of requirementTypes; track type) {
                       <option [value]="type"> {{ type }}</option>
                     }
@@ -65,5 +65,5 @@
     </div>
   }
 
-  <button class="p-4 bg-emerald-600" type="submit" [disabled]="!creationForm.valid">Submit</button>
+  <button class="p-4 bg-emerald-600" type="submit">Submit</button>
 </form>
