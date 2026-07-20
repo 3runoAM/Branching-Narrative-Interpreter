@@ -1,0 +1,38 @@
+<div [formGroup]="choiceForm" class="flex flex-col gap-y-4">
+  <div class="flex flex-col gap-y-4">
+    <label for="destinationName">Destination Name</label>
+    <input class="border border-b-black" formControlName="destinationTitle" id="destinationName" placeholder="Choice">
+  </div>
+
+  <div class="flex flex-col gap-y-4">
+    <label for="description">Description</label>
+    <textarea class="border border-b-black" formControlName="description" id="description" placeholder="Description"></textarea>
+  </div>
+
+  <div class="flex flex-row gap-x-4">
+    <button class="p-4 bg-red-600" type="button" (click)="removeChoice()" [disabled]="!canRemove">Remove</button>
+    <button class="p-4 bg-green-600" type="button" (click)="addRequirements()" [disabled]="!canAddRequirements()">Add requirement</button>
+  </div>
+
+  <div formArrayName="requirements" class="flex flex-col gap-y-4">
+    @for (requirement of requirements.controls; track $index; let requirementIndex = $index; ) {
+      <div [formGroupName]="requirementIndex" class="flex flex-col gap-y-4">
+        <div class="flex flex-col gap-y-4">
+          <label for="requirementReference">Requirement Reference</label>
+          <input class="border border-b-black" formControlName="requirementRef" placeholder="Requirement Reference">
+        </div>
+
+        <div class="flex flex-col gap-y-4">
+          <label for="requirementType">Requirement Type</label>
+          <select class="border border-b-black" formControlName="type">
+            @for (type of requirementTypes; track type) {
+              <option [value]="type"> {{ type }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <button class="p-4 bg-pink-600" type="button" (click)="removeRequirements(requirementIndex)">Remove Requirement</button>
+    }
+  </div>
+</div>
