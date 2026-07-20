@@ -1,24 +1,24 @@
-import { Component, DestroyRef, inject } from '@angular/core';
-import { FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, DestroyRef, inject, ViewChild } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { PARAGRAPH_TYPES, REQUIREMENT_TYPES } from '../../../../utils/enumUtils';
+import { PARAGRAPH_TYPES } from '../../../../utils/enumUtils';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
 import { ParagraphDTO } from '../../../../dto/paragraph-dto';
 import { ChoiceDTO } from '../../../../dto/choice-dto';
-import { RequirementDTO } from '../../../../dto/requirement-dto';
 import { Type } from '../../../../enum/type';
+import { ChoiceFormComponent } from '../choices-form/choice-form';
+import { AsRxFormGroup } from '../../../../pipes/asRxFormGroup';
 
 @Component({
   selector: 'app-creation-form',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ChoiceFormComponent, AsRxFormGroup],
   providers: [RxFormBuilder],
   templateUrl: './creation-form.html',
 })
 export class CreationForm {
   creationForm: FormGroup;
   types = PARAGRAPH_TYPES;
-  requirementTypes = REQUIREMENT_TYPES;
   showChoices = true;
   private destroyRef = inject(DestroyRef);
 
@@ -28,7 +28,9 @@ export class CreationForm {
     this.creationForm = this.formBuilder.formGroup(new ParagraphDTO());
     this.addChoice();
 
-    this.creationForm.get('type')?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+    this.creationForm
+      .get('type')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((value) => {
         if (value === Type.NO_RETURN) {
           this.choices.clear();
@@ -42,8 +44,6 @@ export class CreationForm {
       });
   }
 
-  //CHOICES-METHODS---------------------------------------------------------------------------------
-
   get choices(): RxFormArray {
     return this.creationForm.get('choices') as RxFormArray;
   }
@@ -55,8 +55,6 @@ export class CreationForm {
   addChoice() {
     if (this.canAddChoices()) {
       this.choices.push(this.formBuilder.group(new ChoiceDTO()));
-      console.log('Choices:', this.choices);
-      console.log('Choice added. Total choices:', this.choices.length);
     }
   }
 
@@ -68,32 +66,6 @@ export class CreationForm {
     if (this.canRemoveChoices()) {
       this.choices.removeAt(index);
     }
-  }
-
-  //REQUIREMENT-METHODS-----------------------------------------------------------------------------
-  getRequirements(choiceIndex: number): RxFormArray {
-    const choice = this.choices.at(choiceIndex);
-    return choice.get('requirements') as RxFormArray;
-  }
-
-  canAddRequirements(choiceIndex: number) {
-    const choice = this.choices.at(choiceIndex);
-    const requirements = choice.get('requirements') as RxFormArray;
-    return requirements.length < 2;
-  }
-
-  addRequirements(choiceIndex: number) {
-    if (this.canAddRequirements(choiceIndex)) {
-      const choice = this.choices.at(choiceIndex);
-      const requirements = choice.get('requirements') as RxFormArray;
-      requirements.push(this.formBuilder.group(new RequirementDTO()));
-    }
-  }
-
-  removeRequirements(choiceIndex: number, requirementIndex: number) {
-    const choice = this.choices.at(choiceIndex);
-    const requirements = choice.get('requirements') as RxFormArray;
-    requirements.removeAt(requirementIndex);
   }
 
   submitForm() {
