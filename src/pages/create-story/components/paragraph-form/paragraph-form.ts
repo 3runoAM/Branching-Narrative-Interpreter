@@ -10,13 +10,13 @@ import { ChoiceFormComponent } from '../choices-form/choice-form';
 import { AsRxFormGroup } from '../../../../pipes/asRxFormGroup';
 
 @Component({
-  selector: 'app-creation-form',
+  selector: 'app-paragraph-form',
   standalone: true,
   imports: [ReactiveFormsModule, ChoiceFormComponent, AsRxFormGroup],
   providers: [RxFormBuilder],
-  templateUrl: './creation-form.html',
+  templateUrl: './paragraph-form.html',
 })
-export class CreationForm {
+export class ParagraphForm {
   creationForm: FormGroup;
   types = PARAGRAPH_TYPES;
   showChoices = true;
@@ -40,7 +40,7 @@ export class CreationForm {
           if (this.choices.length === 0) this.addChoice();
           this.choices.enable();
           this.showChoices = true;
-        }
+          }
       });
   }
 
