@@ -1,17 +1,17 @@
 <div [formGroup]="choiceForm" class="flex flex-col gap-y-4">
   <div class="flex flex-col gap-y-4">
     <label for="destinationName">Destination Name</label>
-    <input class="border border-b-black" formControlName="destinationTitle" id="destinationName" placeholder="Choice">
+    <input pInputText formControlName="destinationTitle" id="destinationName" placeholder="Choice">
   </div>
 
   <div class="flex flex-col gap-y-4">
     <label for="description">Description</label>
-    <textarea class="border border-b-black" formControlName="description" id="description" placeholder="Description"></textarea>
+    <textarea pTextarea formControlName="description" id="description" placeholder="Description"></textarea>
   </div>
 
   <div class="flex flex-row gap-x-4">
-    <button class="p-4 bg-red-600" type="button" (click)="removeChoice()" [disabled]="!canRemove">Remove</button>
-    <button class="p-4 bg-green-600" type="button" (click)="addRequirements()" [disabled]="!canAddRequirements()">Add requirement</button>
+    <button pButton type="button" (click)="removeChoice()" [disabled]="!canRemove">Remove</button>
+    <button pButton type="button" (click)="addRequirements()" [disabled]="!canAddRequirements()">Add requirement</button>
   </div>
 
   <div formArrayName="requirements" class="flex flex-col gap-y-4">
