@@ -10,7 +10,7 @@ import { ChoiceFormComponent } from '../choices-form/choice-form';
 import { AsRxFormGroup } from '../../../../pipes/asRxFormGroup';
 
 @Component({
-  selector: 'app-creation-form',
+  selector: 'app-paragraph-form',
   standalone: true,
   imports: [ReactiveFormsModule, ChoiceFormComponent, AsRxFormGroup],
   providers: [RxFormBuilder],
