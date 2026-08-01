@@ -3,12 +3,14 @@ import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-va
 import { ReactiveFormsModule } from '@angular/forms';
 import { REQUIREMENT_TYPES } from '../../../../utils/enumUtils';
 import { RequirementDTO } from '../../../../dto/requirement-dto';
+import { RequirementFormComponent } from '../requirement-form/requirement-form';
+import { AsRxFormGroup } from '../../../../pipes/asRxFormGroup';
 
 @Component({
   templateUrl: './choice-form.html',
   standalone: true,
   selector: 'app-choice-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RequirementFormComponent, AsRxFormGroup],
   providers: [RxFormBuilder],
 })
 export class ChoiceFormComponent {
@@ -23,8 +25,6 @@ export class ChoiceFormComponent {
 
   @Output()
   removeChoiceEvent = new EventEmitter<void>();
-
-  requirementTypes = REQUIREMENT_TYPES;
 
   constructor(private formBuilder: RxFormBuilder) {}
 

@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { CreationForm } from './components/creation-form/creation-form';
+import { ParagraphForm } from './components/paragraph-form/paragraph-form';
 
 @Component({
   selector: 'app-create-story-page',
-  imports: [CreationForm],
+  imports: [ParagraphForm],
   standalone: true,
   templateUrl: './create-story-page.html',
 })
