@@ -1,36 +1,36 @@
-<form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="p-10 flex flex-col gap-y-6">
-  <div class="flex flex-col gap-y-4">
-    <label>Title</label>
-    <input formControlName="title" class="border border-b-black">
-  </div>
+<p-fluid>
+    <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="p-10 flex flex-col gap-y-6">
+        <div>
+            <label>Title</label>
+            <input pInputText formControlName="title" class="border border-b-black">
+        </div>
 
-  <div class="flex flex-col gap-y-4">
-    <label>Description</label>
-    <textarea formControlName="description" class="border border-b-black"></textarea>
-  </div>
+        <div>
+            <label>Description</label>
+            <textarea pInputText formControlName="description" class="border border-b-black"></textarea>
+        </div>
 
-  <div class="flex flex-col gap-y-4">
-    <label>Type</label>
-    <select formControlName="type" class="border border-b-black">
-      @for (type of types; track type) {
-        <option [value]="type"> {{ type }}</option>
-      }
-    </select>
-  </div>
+        <div>
+            <label>Type</label>
+            <p-select formControlName="type" placeholder="Select a type" [options]="types"></p-select>
+        </div>
 
-  @if (showChoices) {
-    <div formArrayName="choices" class="flex flex-col gap-y-4">
-      <h3 class="text-lg font-bold">Choices</h3>
-      @for (choice of choices.controls; track $index) {
-        <app-choice-form [choiceForm]="choice | asRxFormGroup"
-          (removeChoiceEvent)="removeChoice($index)"
-          [canAdd]="canAddChoices()"
-          [canRemove]="canRemoveChoices()"
-        ></app-choice-form>
-      }
-      <button class="p-4 bg-emerald-600" type="button" (click)="addChoice()" [disabled]="!canAddChoices()">New Choice</button>
-    </div>
-  }
+        @if (showChoices) {
+            <div formArrayName="choices" class="flex flex-col gap-y-4">
+                <h3 class="text-lg font-bold">Choices</h3>
+                @for (choice of choices.controls; track $index) {
+                    <app-choice-form [choiceForm]="choice | asRxFormGroup"
+                                     (removeChoiceEvent)="removeChoice($index)"
+                                     [canAdd]="canAddChoices()"
+                                     [canRemove]="canRemoveChoices()"
+                    ></app-choice-form>
+                }
+                <button pButton type="button" label="Salvar" icon="pi pi-check" (click)="addChoice()"
+                        [disabled]="!canAddChoices()">New Choice
+                </button>
+            </div>
+        }
+        <button pButton class="p-4 bg-emerald-600" type="submit" [disabled]="creationForm.invalid">Submit</button>
 
-  <button class="p-4 bg-emerald-600" type="submit" [disabled]="creationForm.invalid">Submit</button>
-</form>
+    </form>
+</p-fluid>

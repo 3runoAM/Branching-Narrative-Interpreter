@@ -1,17 +1,15 @@
-<div [formGroup]="requirementForm" class="flex flex-col gap-y-4">
-  <div class="flex flex-col gap-y-4">
-    <label for="requirementReference">Requirement Reference</label>
-    <input class="border border-b-black" formControlName="requirementRef" placeholder="Requirement Reference">
-  </div>
+<p-fluid>
+    <div [formGroup]="requirementForm" class="flex flex-col gap-y-4">
+        <div class="flex flex-col gap-y-4">
+            <label for="requirementReference">Requirement Reference</label>
+            <input pInputText formControlName="requirementRef" placeholder="Requirement Reference">
+        </div>
 
-  <div class="flex flex-col gap-y-4">
-    <label for="requirementType">Requirement Type</label>
-    <select class="border border-b-black" formControlName="type">
-      @for (type of requirementTypes; track type) {
-        <option [value]="type"> {{ type }}</option>
-      }
-    </select>
-  </div>
-</div>
+        <div class="flex flex-col gap-y-4">
+            <label for="requirementType">Requirement Type</label>
+            <p-select [options]="requirementTypes" formControlName="type" placeholder="Select Requirement Type"></p-select>
+        </div>
+    </div>
 
-<button class="p-4 bg-pink-600" type="button" (click)="removeRequirement()">Remove Requirement</button>
+    <button pButton type="button" (click)="removeRequirement()">Remove Requirement</button>
+</p-fluid>

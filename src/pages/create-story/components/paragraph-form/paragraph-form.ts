@@ -8,11 +8,23 @@ import { ChoiceDTO } from '../../../../dto/choice-dto';
 import { Type } from '../../../../enum/type';
 import { ChoiceFormComponent } from '../choices-form/choice-form';
 import { AsRxFormGroup } from '../../../../pipes/asRxFormGroup';
+import { InputText } from 'primeng/inputtext';
+import { Fluid } from 'primeng/fluid';
+import { Select } from 'primeng/select';
+import { Button, ButtonDirective } from 'primeng/button';
 
 @Component({
   selector: 'app-paragraph-form',
   standalone: true,
-  imports: [ReactiveFormsModule, ChoiceFormComponent, AsRxFormGroup],
+  imports: [
+    ReactiveFormsModule,
+    ChoiceFormComponent,
+    AsRxFormGroup,
+    InputText,
+    Fluid,
+    Select,
+    ButtonDirective,
+  ],
   providers: [RxFormBuilder],
   templateUrl: './paragraph-form.html',
 })
@@ -40,7 +52,7 @@ export class ParagraphForm {
           if (this.choices.length === 0) this.addChoice();
           this.choices.enable();
           this.showChoices = true;
-          }
+        }
       });
   }
 
