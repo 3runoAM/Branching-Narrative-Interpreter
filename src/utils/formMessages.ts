@@ -1,39 +1,44 @@
 export const FORM_MESSAGES = {
-  title: {
-    required: 'O título é obrigatório',
-    notEmpty: 'O título não pode estar vazio',
-    maxLength: 'O título não pode ter mais de 40 caracteres',
-  },
-  description: {
-    required: 'A descrição é obrigatória',
-    notEmpty: 'A descrição não pode estar vazia',
-    maxLength: 'A descrição não pode ter mais de 2000  caracteres',
-  },
-  paragraphType: {
-    required: 'O tipo de parágrafo é obrigatório',
-    oneOf: 'O tipo de parágrafo deve ser um dos tipos válidos',
-  },
-  choices: {
-    required: 'Escolhas são obrigatórias se o tipo não for NO RETURN',
-    maxLength: 'O número máximo de escolhas é 4',
-  },
-  destinationTitle: {
-    required: 'O título do destino é obrigatório',
-    notEmpty: 'O título não pode estar vazio',
-    maxLength: 'O título não pode ter mais de 40 caracteres',
-  },
-  destinationDescription: {
-    required: 'A descrição do destino é obrigatória',
-    notEmpty: 'A descrição não pode estar vazia',
-    maxLength: 'A descrição não pode ter mais de 80 caracteres',
-  },
-  requirementType: {
-    required: 'O tipo do requisito é obrigatório',
-    oneOf: 'O tipo do requisito deve ser um dos tipos válidos',
-  },
-  requirementRef: {
-    unique: 'A referência do requisito deve ser única',
-    required: 'A referência do requisito é obrigatória',
-    notEmpty: 'A referência do requisito não pode estar vazia',
-  },
+    title: {
+        required: 'Title is required',
+        notEmpty: 'Title cannot be empty',
+        maxLength: 'Title cannot exceed {{0}} characters',
+    },
+    description: {
+        required: 'Description is required',
+        notEmpty: 'Description cannot be empty',
+        maxLength: 'Description cannot exceed 2000 characters',
+    },
+    paragraphType: {
+        required: 'Paragraph type is required',
+        oneOf: 'Paragraph type must be one of the valid types',
+    },
+    choices: {
+        required: 'Choices are required if type is not NO RETURN',
+        maxLength: 'Maximum number of choices is 4',
+    },
+    destinationTitle: {
+        required: 'Destination title is required',
+        notEmpty: 'Title cannot be empty',
+        maxLength: 'Title cannot exceed 40 characters',
+    },
+    destinationDescription: {
+        required: 'Destination description is required',
+        notEmpty: 'Description cannot be empty',
+        maxLength: 'Description cannot exceed 80 characters',
+    },
+    requirementType: {
+        required: 'Requirement type is required',
+        oneOf: 'Requirement type must be one of the valid types',
+    },
+    requirementRef: {
+        unique: 'Requirement reference must be unique',
+        required: 'Requirement reference is required',
+        notEmpty: 'Requirement reference cannot be empty',
+    },
+    plot: {
+        required: 'Plot is required',
+        notEmpty: 'Plot cannot be empty',
+        maxLength: 'Plot cannot exceed 10k characters',
+    }
 };
