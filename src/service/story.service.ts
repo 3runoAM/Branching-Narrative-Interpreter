@@ -14,6 +14,6 @@ export class StoryService {
     constructor(private http: HttpClient) {}
 
     search(searchDTO: SearchDTO): Observable<PageableResultDTO<MinimalStoryDTO>>  {
-        return this.http.post(`${this.baseUrl}/search`, searchDTO);
+        return this.http.post<PageableResultDTO<MinimalStoryDTO>>(`${this.baseUrl}/search`, searchDTO);
     }
 }
