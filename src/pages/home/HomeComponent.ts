@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { StoryCreationService } from '../../service/StoryCreationService';
 
 @Component({
   selector: 'app-home',
