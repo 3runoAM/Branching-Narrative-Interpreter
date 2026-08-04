@@ -33,6 +33,7 @@ export class ListStoriesPage implements OnInit {
 
     onSearchTermChange(value: string) {
         this.searchTerm.set(value);
+        this.resetPage();
         this.search();
     }
 
@@ -60,5 +61,12 @@ export class ListStoriesPage implements OnInit {
     goToPage(event: any) {
         this.currentPage = event.page + 1;
         this.search();
+    }
+
+    private resetPage(): void {
+        this.currentPage = 1;
+        this.pageCount = 0;
+        this.pageSize = 10;
+        this.elementCount = 0;
     }
 }
