@@ -16,7 +16,7 @@ import { PageableResultDTO } from '../../../dto/pageable-result-dto';
     imports: [Fluid, InputText, ButtonDirective, FormsModule, Search, PlusCircle],
 })
 export class ListStoriesPage implements OnInit {
-    searchTerm: string = '';
+    searchTerm = signal<string>('');
     stories = signal<PageableResultDTO<MinimalStoryDTO>>(new PageableResultDTO<MinimalStoryDTO>());
 
     constructor(private storyService: StoryService) {}
@@ -25,16 +25,18 @@ export class ListStoriesPage implements OnInit {
         this.search();
     }
 
+    onSearchTermChange(value: string) {
+        this.searchTerm.set(value);
+        this.search();
+    }
+
     search() {
         const searchDTO = new SearchDTO();
-        searchDTO.searchTerm = this.searchTerm;
-        console.log('Procurando: ' + this.searchTerm);
+        searchDTO.searchTerm = this.searchTerm();
+        console.log('Procurando por ' + this.searchTerm());
         this.storyService.search(searchDTO).subscribe({
-            next: (response) => {
-                this.stories.set(response);
-            },
+            next: (response) => this.stories.set(response),
             error: (err: Error) => console.log(err),
         });
     }
 }
-
