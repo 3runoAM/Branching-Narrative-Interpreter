@@ -39,7 +39,6 @@ export class ListStoriesPage implements OnInit {
 
     search() {
         const searchDTO = new SearchDTO(this.searchTerm(), this.currentPage);
-        console.log('Procurando por ' + this.searchTerm());
         this.storyService.search(searchDTO).subscribe({
             next: (response) => {
                 this.stories.set(response.data);
@@ -47,12 +46,6 @@ export class ListStoriesPage implements OnInit {
                 this.currentPage = response.currentPage;
                 this.pageSize = response.pageSize;
                 this.elementCount = response.elementCount;
-                console.log('==NOSSO ESTADO ATUAL==');
-                console.log('Estamos na pagina ' + this.currentPage);
-                console.log('Temos ' + this.pageCount + ' paginas');
-                console.log('Temos ' + this.elementCount + ' elementos no total');
-                console.log('O tamanho da pagina é ' + this.pageSize);
-                console.log('Temos ' + this.stories());
             },
             error: (err: Error) => console.log(err),
         });
