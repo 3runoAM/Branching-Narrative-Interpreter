@@ -8,6 +8,7 @@ import { Search, PlusCircle } from '@primeicons/angular';
 import { MinimalStoryDTO } from '../../../dto/minimal-story-dto';
 import { SearchDTO } from '../../../dto/search-dto';
 import { Router } from '@angular/router';
+import { Paginator } from 'primeng/paginator';
 
 @Component({
     selector: 'app-list-stories',
