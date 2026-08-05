@@ -1,32 +1,32 @@
 <p-fluid>
-    <div class="flex flex-col gap-4 items-center p-5">
+    <div class="flex flex-col gap-4 items-center p-5 gap-10">
         <h1>Your Stories...</h1>
 
         <div class="flex">
-            <input  pInputText type="text" placeholder="Search by title..." [ngModel]="searchTerm()" (ngModelChange)="onSearchTermChange($event)"/>
-            <button pButton type="button"><svg data-p-icon="plus-circle"/></button>
+            <input pInputText type="text" placeholder="Search by title..." [ngModel]="searchTerm()"
+                   (ngModelChange)="onSearchTermChange($event)" />
+            <button pButton type="button">
+                <svg data-p-icon="plus-circle" />
+            </button>
         </div>
 
         <div class="flex flex-col wrap-normal gap-4 w-160 items-center">
-            @if (stories().data.length === 0)
-            {
+            @if (stories().length === 0) {
                 <p>No stories found</p>
-            }
-            @else {
-                <div  class="flex wrap-normal gap-4 w-200 justify-center">
-                    @for(story of stories().data; track $index)
-                    {
-                        <div class="p-2 border rounded w-full">
-                            <h2>{{story.title}}</h2>
-                        </div>
-                    }
-                </div>
+            } @else {
+                <div class="flex flex-col gap-4 justify-center gap-10">
+                    <div class="flex wrap-normal gap-4 w-200 justify-center">
+                        @for (story of stories(); track $index) {
+                            <div class="p-2 border rounded w-full">
+                                <h2>{{ story.title }}</h2>
+                            </div>
+                        }
+                    </div>
 
-                <div>
-                    componente de paginacao aqui
+                    <p-paginator [rows]="pageSize" [totalRecords]="elementCount"
+                                 (onPageChange)="goToPage($event)"/>
                 </div>
             }
         </div>
-
     </div>
 </p-fluid>
