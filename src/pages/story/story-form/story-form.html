@@ -1,0 +1,22 @@
+<p-fluid>
+    <div class="flex flex-col gap-4 items-center p-5">
+        <form [formGroup]="creationForm" class="w-96" (ngSubmit)="submitForm()">
+            <div>
+                <label for="title">Title</label>
+                <input pInputText formControlName="title" id="title" type="text">
+            </div>
+
+            <div>
+                <label for="plot">Plot</label>
+                <textarea pTextarea formControlName="plot" id="plot" type="text" cols="55"></textarea>
+            </div>
+
+            <p-input-group>
+                <div class="flex gap-2 w-full">
+                    <button pButton type="submit" severity="success" class="w-full" [disabled]="creationForm.invalid">Create Story</button>
+                    <button pButton type="button" severity="danger" class="w-full" (click)="cancelForm()">Cancel</button>
+                </div>
+            </p-input-group>
+        </form>
+    </div>
+</p-fluid>
