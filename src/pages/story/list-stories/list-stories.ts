@@ -7,9 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { Search, PlusCircle } from '@primeicons/angular';
 import { MinimalStoryDTO } from '../../../dto/minimal-story-dto';
 import { SearchDTO } from '../../../dto/search-dto';
-import { PageableResultDTO } from '../../../dto/pageable-result-dto';
-import { range } from 'rxjs';
-import { Paginator } from 'primeng/paginator';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-list-stories',
@@ -25,7 +23,10 @@ export class ListStoriesPage implements OnInit {
     elementCount: number = 0;
     stories = signal<MinimalStoryDTO[]>(new Array<MinimalStoryDTO>());
 
-    constructor(private storyService: StoryService) {}
+    constructor(
+        private storyService: StoryService,
+        private router: Router,
+    ) {}
 
     ngOnInit() {
         this.search();
@@ -49,6 +50,10 @@ export class ListStoriesPage implements OnInit {
             },
             error: (err: Error) => console.log(err),
         });
+    }
+
+    newStory() {
+        this.router.navigate(['stories/form']);
     }
 
     goToPage(event: any) {
