@@ -25,6 +25,10 @@ export const routes: Routes = [
                 path: 'stories/form',
                 component: StoryFormComponent,
             },
+            {
+                path: 'stories/form/:storyId',
+                component: StoryFormComponent,
+            },
         ],
     },
 ];

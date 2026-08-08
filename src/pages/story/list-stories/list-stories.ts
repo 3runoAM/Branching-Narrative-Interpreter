@@ -9,6 +9,7 @@ import { MinimalStoryDTO } from '../../../dto/minimal-story-dto';
 import { SearchDTO } from '../../../dto/search-dto';
 import { Router } from '@angular/router';
 import { Paginator } from 'primeng/paginator';
+import { UUID } from 'node:crypto';
 
 @Component({
     selector: 'app-list-stories',
@@ -55,6 +56,10 @@ export class ListStoriesPage implements OnInit {
 
     newStory() {
         this.router.navigate(['stories/form']);
+    }
+
+    edit(storyId: UUID) {
+        this.router.navigate(['stories/form/:storyId'.replace(':storyId', storyId.toString())]);
     }
 
     goToPage(event: any) {
