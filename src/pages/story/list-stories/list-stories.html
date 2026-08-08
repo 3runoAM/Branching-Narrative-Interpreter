@@ -16,6 +16,12 @@
                         @for (story of stories(); track $index) {
                             <div class="p-2 border rounded w-full">
                                 <h2>{{ story.title }}</h2>
+
+                                <div class="flex gap-4">
+                                    <button pButton type="button" (click)="edit(story.id)">Edit</button>
+                                    <button pButton type="button">See details</button>
+                                </div>
+
                             </div>
                         }
                     </div>
