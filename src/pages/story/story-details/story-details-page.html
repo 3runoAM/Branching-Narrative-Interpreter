@@ -1,0 +1,20 @@
+<p-fluid>
+    <div class="flex flex-col gap-4 items-center p-5">
+        <div class="flex flex-col gap-4 items-center">
+            <h1>{{storyDashboard().title}}</h1>
+            <p>{{storyDashboard().plot}}</p>
+        </div>
+
+        <div class="flex gap-4">
+            <div class="flex flex-col items-center">
+                <h3>Paragraphs</h3>
+                <p>{{storyDashboard().paragraphCount}}</p>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div>Orphan Choices</div>
+                <p>{{storyDashboard().orphanChoicesCount}}</p>
+            </div>
+        </div>
+    </div>
+</p-fluid>
