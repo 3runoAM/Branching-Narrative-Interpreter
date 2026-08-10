@@ -11,6 +11,8 @@ import { Router } from '@angular/router';
 import { Paginator } from 'primeng/paginator';
 import { UUID } from 'node:crypto';
 import { MinimalStory } from '../minimal-story/minimal-story';
+import { PageableResultDTO } from '../../../dto/pageable-result-dto';
+import { PaginatorComponent } from '../../../components/paginator/paginator';
 
 @Component({
     selector: 'app-list-stories',
@@ -25,15 +27,13 @@ import { MinimalStory } from '../minimal-story/minimal-story';
         PlusCircle,
         Paginator,
         MinimalStory,
+        PaginatorComponent,
     ],
 })
 export class ListStoriesPage implements OnInit {
     searchTerm = signal<string>('');
     currentPage: number = 1;
-    pageCount: number = 0;
-    pageSize: number = 10;
-    elementCount: number = 0;
-    stories = signal<MinimalStoryDTO[]>(new Array<MinimalStoryDTO>());
+    pageData = signal<PageableResultDTO<MinimalStoryDTO>>(new PageableResultDTO<MinimalStoryDTO>());
 
     constructor(
         private storyService: StoryService,
@@ -54,11 +54,7 @@ export class ListStoriesPage implements OnInit {
         const searchDTO = new SearchDTO(this.searchTerm(), this.currentPage);
         this.storyService.search(searchDTO).subscribe({
             next: (response) => {
-                this.stories.set(response.data);
-                this.pageCount = response.pageCount;
-                this.currentPage = response.currentPage;
-                this.pageSize = response.pageSize;
-                this.elementCount = response.elementCount;
+                this.pageData.set(response);
             },
             error: (err: Error) => console.log(err),
         });
@@ -68,8 +64,8 @@ export class ListStoriesPage implements OnInit {
         this.router.navigate(['stories/form']);
     }
 
-    goToPage(event: any) {
-        this.currentPage = event.page + 1;
+    goToPage(newPage: number) {
+        this.currentPage = newPage;
         this.search();
     }
 
@@ -83,8 +79,5 @@ export class ListStoriesPage implements OnInit {
 
     private resetPage(): void {
         this.currentPage = 1;
-        this.pageCount = 0;
-        this.pageSize = 10;
-        this.elementCount = 0;
     }
 }
