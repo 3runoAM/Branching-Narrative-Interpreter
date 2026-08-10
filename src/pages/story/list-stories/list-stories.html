@@ -11,18 +11,14 @@
             @if (stories().length === 0) {
                 <p>No stories found</p>
             } @else {
-                <div class="flex flex-col gap-4 justify-center gap-10">
+                <div class="flex flex-col justify-center gap-10">
                     <div class="flex wrap-normal gap-4 w-200 justify-center">
                         @for (story of stories(); track $index) {
-                            <div class="p-2 border rounded w-full">
-                                <h2>{{ story.title }}</h2>
+                            <app-story-minimal [story]="story"
+                                               (editEvent)="edit(story.id)"
+                                               (seeDetailsEvent)="seeDetails(story.id)">
+                            </app-story-minimal>
 
-                                <div class="flex gap-4">
-                                    <button pButton type="button" (click)="edit(story.id)">Edit</button>
-                                    <button pButton type="button" (click)="seeDetails(story.id)">See details</button>
-                                </div>
-
-                            </div>
                         }
                     </div>
 
