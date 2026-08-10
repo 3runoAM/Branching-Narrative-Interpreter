@@ -7,6 +7,7 @@ import { MinimalStoryDTO } from '../dto/minimal-story-dto';
 import { CreateStoryDTO } from '../dto/create-story-dto';
 import { UUID } from 'node:crypto';
 import { UpdateStoryDTO } from '../dto/update-story-dto';
+import { StoryDashboardDTO } from '../dto/story-dashboard-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -33,5 +34,9 @@ export class StoryService {
 
     update(storyUpdateDTO: UpdateStoryDTO): Observable<string> {
         return this.http.put<string>(`${this.baseUrl}/${storyUpdateDTO.id}`, storyUpdateDTO);
+    }
+
+    getStoryInfo(id: string): Observable<StoryDashboardDTO> {
+        return this.http.get<StoryDashboardDTO>(`${this.baseUrl}/${id}`);
     }
 }
