@@ -58,13 +58,17 @@ export class ListStoriesPage implements OnInit {
         this.router.navigate(['stories/form']);
     }
 
+    goToPage(event: any) {
+        this.currentPage = event.page + 1;
+        this.search();
+    }
+
     edit(storyId: UUID) {
         this.router.navigate(['stories/form/:storyId'.replace(':storyId', storyId.toString())]);
     }
 
-    goToPage(event: any) {
-        this.currentPage = event.page + 1;
-        this.search();
+    seeDetails(storyId: UUID) {
+        this.router.navigate(['stories/:storyId'.replace(':storyId', storyId.toString())]);
     }
 
     private resetPage(): void {

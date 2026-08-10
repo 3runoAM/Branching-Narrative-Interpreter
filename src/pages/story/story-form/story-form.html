@@ -11,12 +11,12 @@
                 <textarea pTextarea formControlName="plot" id="plot" type="text" cols="55"></textarea>
             </div>
 
-            <p-input-group>
+            <p-button-group>
                 <div class="flex gap-2 w-full">
                     <button pButton type="submit" severity="success" class="w-full" [disabled]="creationForm.invalid">Save Story</button>
                     <button pButton type="button" severity="danger" class="w-full" (click)="cancelForm()">Cancel</button>
                 </div>
-            </p-input-group>
+            </p-button-group>
         </form>
     </div>
 </p-fluid>
