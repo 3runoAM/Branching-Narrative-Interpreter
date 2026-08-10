@@ -10,12 +10,22 @@ import { SearchDTO } from '../../../dto/search-dto';
 import { Router } from '@angular/router';
 import { Paginator } from 'primeng/paginator';
 import { UUID } from 'node:crypto';
+import { MinimalStory } from '../minimal-story/minimal-story';
 
 @Component({
     selector: 'app-list-stories',
     templateUrl: './list-stories.html',
     standalone: true,
-    imports: [Fluid, InputText, ButtonDirective, FormsModule, Search, PlusCircle, Paginator],
+    imports: [
+        Fluid,
+        InputText,
+        ButtonDirective,
+        FormsModule,
+        Search,
+        PlusCircle,
+        Paginator,
+        MinimalStory,
+    ],
 })
 export class ListStoriesPage implements OnInit {
     searchTerm = signal<string>('');
