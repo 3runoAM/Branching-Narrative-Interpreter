@@ -2,7 +2,7 @@ export const FORM_MESSAGES = {
     title: {
         required: 'Title is required',
         notEmpty: 'Title cannot be empty',
-        maxLength: 'Title cannot exceed {{0}} characters',
+        maxLength: 'Title cannot exceed 100 characters',
     },
     description: {
         required: 'Description is required',

@@ -3,11 +3,13 @@
         <div>
             <label>Title</label>
             <input pInputText formControlName="title" class="border border-b-black">
+            <small class="validationError">{{ creationForm.controls['title']["errorMessage"] }} </small>
         </div>
 
         <div>
             <label>Description</label>
             <textarea pInputText formControlName="description" class="border border-b-black"></textarea>
+            <small class="validationError">{{ creationForm.controls['description']["errorMessage"] }} </small>
         </div>
 
         <div>
