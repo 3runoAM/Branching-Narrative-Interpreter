@@ -56,7 +56,6 @@ export class ListStoriesPage implements OnInit {
         this.storyService.search(searchDTO).subscribe({
             next: (response) => {
                 this.pageData.set(response);
-                this.feedbackMessageService.exibirMensagemSucesso('Success', 'Stories loaded successfully');
             },
             error: (err: Error) => {
                 this.feedbackMessageService.exibirErrosResposta('Error loading stories', err);
