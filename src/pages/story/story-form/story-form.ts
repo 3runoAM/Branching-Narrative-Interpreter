@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Fluid } from 'primeng/fluid';
 import { StoryService } from '../../../service/story.service';
-import { RxFormBuilder, RxReactiveFormsModule } from '@rxweb/reactive-form-validators';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { RxFormBuilder, RxFormGroup, RxReactiveFormsModule } from '@rxweb/reactive-form-validators';
+import { ReactiveFormsModule } from '@angular/forms';
 import { CreateStoryDTO } from '../../../dto/create-story-dto';
 import { InputText } from 'primeng/inputtext';
 import { ButtonDirective } from 'primeng/button';
@@ -30,7 +30,7 @@ import { FeedbackMessageService } from '../../../service/feedback-message.servic
     providers: [RxFormBuilder],
 })
 export class StoryFormComponent implements OnInit {
-    creationForm: FormGroup;
+    creationForm: RxFormGroup;
     id?: string;
 
     constructor(
@@ -39,10 +39,11 @@ export class StoryFormComponent implements OnInit {
         private router: Router,
         private route: ActivatedRoute,
         private feedbackMessageService: FeedbackMessageService,
-    ) {}
+    ) {
+        this.creationForm = this.formBuilder.formGroup(new CreateStoryDTO()) as RxFormGroup;
+    }
 
     ngOnInit() {
-        this.creationForm = this.formBuilder.formGroup(new CreateStoryDTO());
         this.loadStoryForm();
     }
 

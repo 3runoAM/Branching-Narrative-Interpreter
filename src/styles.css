@@ -4,3 +4,7 @@
   font-weight: 700;
   color: #6700ff;
 }
+
+.validationError {
+    color: #ff0000;
+}

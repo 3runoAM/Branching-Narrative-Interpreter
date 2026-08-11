@@ -3,12 +3,14 @@
         <form [formGroup]="creationForm" class="w-96" (ngSubmit)="submitForm()">
             <div>
                 <label for="title">Title</label>
-                <input pInputText formControlName="title" id="title" type="text">
+                <input pInputText formControlName="title" id="title" type="text" maxlength="100">
+                <small class="validationError">{{ creationForm.controls['title']["errorMessage"] }} </small>
             </div>
 
             <div>
                 <label for="plot">Plot</label>
                 <textarea pTextarea formControlName="plot" id="plot" type="text" cols="55"></textarea>
+                <small class="validationError">{{ creationForm.controls['plot']["errorMessage"] }} </small>
             </div>
 
             <p-button-group>
