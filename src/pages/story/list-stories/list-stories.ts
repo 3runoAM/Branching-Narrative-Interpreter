@@ -13,6 +13,7 @@ import { UUID } from 'node:crypto';
 import { MinimalStory } from '../minimal-story/minimal-story';
 import { PageableResultDTO } from '../../../dto/pageable-result-dto';
 import { PaginatorComponent } from '../../../components/paginator/paginator';
+import { FeedbackMessageService } from '../../../service/feedback-message.service';
 
 @Component({
     selector: 'app-list-stories',
@@ -25,7 +26,6 @@ import { PaginatorComponent } from '../../../components/paginator/paginator';
         FormsModule,
         Search,
         PlusCircle,
-        Paginator,
         MinimalStory,
         PaginatorComponent,
     ],
@@ -38,6 +38,7 @@ export class ListStoriesPage implements OnInit {
     constructor(
         private storyService: StoryService,
         private router: Router,
+        private feedbackMessageService: FeedbackMessageService
     ) {}
 
     ngOnInit() {
@@ -56,7 +57,9 @@ export class ListStoriesPage implements OnInit {
             next: (response) => {
                 this.pageData.set(response);
             },
-            error: (err: Error) => console.log(err),
+            error: (err: Error) => {
+                this.feedbackMessageService.exibirErrosResposta('Error loading stories', err);
+            },
         });
     }
 

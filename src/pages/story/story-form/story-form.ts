@@ -11,6 +11,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonGroup } from 'primeng/buttongroup';
 import { InputGroup } from 'primeng/inputgroup';
 import { UpdateStoryDTO } from '../../../dto/update-story-dto';
+import { FeedbackMessageService } from '../../../service/feedback-message.service';
 
 @Component({
     standalone: true,
@@ -37,6 +38,7 @@ export class StoryFormComponent implements OnInit {
         private formBuilder: RxFormBuilder,
         private router: Router,
         private route: ActivatedRoute,
+        private feedbackMessageService: FeedbackMessageService,
     ) {
         this.creationForm = this.formBuilder.formGroup(new CreateStoryDTO()) as RxFormGroup;
     }
@@ -52,27 +54,31 @@ export class StoryFormComponent implements OnInit {
                 storyUpdateForm.id = this.id;
                 this.storyService.update(storyUpdateForm).subscribe({
                     next: (res) => {
-                        alert('Story updated successfully');
+                        this.feedbackMessageService.exibirMensagemSucesso(
+                            'Success',
+                            'Story updated successfully',
+                        );
                         this.router.navigate(['/stories']);
                     },
                     error: (err) => {
-                        alert('Error updating story: ' + err.error);
+                        this.feedbackMessageService.exibirErrosResposta(
+                            'Error updating story',
+                            err,
+                        );
                     },
                 });
             } else {
                 const storyCreationForm: CreateStoryDTO = this.creationForm.value as CreateStoryDTO;
                 this.storyService.create(storyCreationForm).subscribe({
                     next: (res) => {
-                        alert('Story saved successfully');
+                        this.feedbackMessageService.exibirMensagemSucesso('Success', 'Story created successfully');
                         this.router.navigate(['/stories']);
                     },
                     error: (err) => {
-                        alert('Error creating story: ' + err.error);
+                        this.feedbackMessageService.exibirErrosResposta('Error creating story', err);
                     },
                 });
             }
-        } else {
-            alert('Form is invalid');
         }
     }
 
@@ -88,7 +94,7 @@ export class StoryFormComponent implements OnInit {
                     this.creationForm.patchValue(res);
                 },
                 error: (err) => {
-                    alert('Error loading story: ' + err.error);
+                    this.feedbackMessageService.exibirErrosResposta('Error loading story', err);
                 },
             });
         }
