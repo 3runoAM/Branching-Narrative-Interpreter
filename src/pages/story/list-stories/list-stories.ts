@@ -13,6 +13,7 @@ import { MinimalStory } from '../minimal-story/minimal-story';
 import { PageableResultDTO } from '../../../dto/pageable-result-dto';
 import { PaginatorComponent } from '../../../components/paginator/paginator';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
+import { ConfirmationService } from 'primeng/api';
 
 @Component({
     selector: 'app-list-stories',
@@ -38,6 +39,7 @@ export class ListStoriesPage implements OnInit {
         private storyService: StoryService,
         private router: Router,
         private feedbackMessageService: FeedbackMessageService,
+        private confirmationService: ConfirmationService
     ) {}
 
     ngOnInit() {
@@ -72,6 +74,18 @@ export class ListStoriesPage implements OnInit {
 
     seeDetails(storyId: UUID) {
         this.router.navigate(['stories/:storyId'.replace(':storyId', storyId.toString())]);
+    }
+
+    confirmation(storyId: UUID) {
+        this.confirmationService.confirm({
+            message: 'Are you sure you want to delete this story?',
+            header: 'Confirm deletion',
+            icon: 'pi pi-exclamation-triangle',
+
+            accept: () => {
+                this.delete(storyId);
+            },
+        });
     }
 
     delete(storyId: UUID) {

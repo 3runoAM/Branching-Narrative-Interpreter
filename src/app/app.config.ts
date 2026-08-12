@@ -5,20 +5,20 @@ import { provideClientHydration } from '@angular/platform-browser';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { environment } from '../environments/environment';
-import { MessageService } from 'primeng/api';
-
+import { ConfirmationService, MessageService } from 'primeng/api';
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
-    provideClientHydration(),
-    providePrimeNG({
-      theme: {
-        preset: Aura,
-      },
-      license: environment.license,
-    }),
-    MessageService,
-  ],
+    providers: [
+        provideBrowserGlobalErrorListeners(),
+        provideRouter(routes),
+        provideClientHydration(),
+        providePrimeNG({
+            theme: {
+                preset: Aura,
+            },
+            license: environment.license,
+        }),
+        MessageService,
+        ConfirmationService,
+    ],
 };
