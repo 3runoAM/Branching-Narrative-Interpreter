@@ -12,6 +12,7 @@ import { ButtonGroup } from 'primeng/buttongroup';
 import { InputGroup } from 'primeng/inputgroup';
 import { UpdateStoryDTO } from '../../../dto/update-story-dto';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
+import { ConfirmationService } from 'primeng/api';
 
 @Component({
     standalone: true,
@@ -39,12 +40,25 @@ export class StoryFormComponent implements OnInit {
         private router: Router,
         private route: ActivatedRoute,
         private feedbackMessageService: FeedbackMessageService,
+        private confirmationService: ConfirmationService,
     ) {
         this.creationForm = this.formBuilder.formGroup(new CreateStoryDTO()) as RxFormGroup;
     }
 
     ngOnInit() {
         this.loadStoryForm();
+    }
+
+    confirmation() {
+        this.confirmationService.confirm({
+            message: `Are you sure you want to ${this.id ? 'update' : 'create'} this story?`,
+            header: `Confirm ${this.id ? 'update' : 'creation'}`,
+            icon: 'pi pi-exclamation-triangle',
+
+            accept: () => {
+                this.submitForm();
+            },
+        });
     }
 
     submitForm() {
@@ -71,11 +85,17 @@ export class StoryFormComponent implements OnInit {
                 const storyCreationForm: CreateStoryDTO = this.creationForm.value as CreateStoryDTO;
                 this.storyService.create(storyCreationForm).subscribe({
                     next: (res) => {
-                        this.feedbackMessageService.exibirMensagemSucesso('Success', 'Story created successfully');
+                        this.feedbackMessageService.exibirMensagemSucesso(
+                            'Success',
+                            'Story created successfully',
+                        );
                         this.router.navigate(['/stories']);
                     },
                     error: (err) => {
-                        this.feedbackMessageService.exibirErrosResposta('Error creating story', err);
+                        this.feedbackMessageService.exibirErrosResposta(
+                            'Error creating story',
+                            err,
+                        );
                     },
                 });
             }
