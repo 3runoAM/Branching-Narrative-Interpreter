@@ -1,6 +1,6 @@
 <p-fluid>
     <div class="flex flex-col gap-4 items-center p-5">
-        <form [formGroup]="creationForm" class="w-96" (ngSubmit)="submitForm()">
+        <form [formGroup]="creationForm" class="w-96" (ngSubmit)="confirmation()">
             <div>
                 <label for="title">Title</label>
                 <input pInputText formControlName="title" id="title" type="text" maxlength="100">
