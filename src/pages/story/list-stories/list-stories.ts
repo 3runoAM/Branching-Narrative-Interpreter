@@ -8,7 +8,6 @@ import { Search, PlusCircle } from '@primeicons/angular';
 import { MinimalStoryDTO } from '../../../dto/minimal-story-dto';
 import { SearchDTO } from '../../../dto/search-dto';
 import { Router } from '@angular/router';
-import { Paginator } from 'primeng/paginator';
 import { UUID } from 'node:crypto';
 import { MinimalStory } from '../minimal-story/minimal-story';
 import { PageableResultDTO } from '../../../dto/pageable-result-dto';
@@ -38,7 +37,7 @@ export class ListStoriesPage implements OnInit {
     constructor(
         private storyService: StoryService,
         private router: Router,
-        private feedbackMessageService: FeedbackMessageService
+        private feedbackMessageService: FeedbackMessageService,
     ) {}
 
     ngOnInit() {
@@ -67,17 +66,31 @@ export class ListStoriesPage implements OnInit {
         this.router.navigate(['stories/form']);
     }
 
-    goToPage(newPage: number) {
-        this.currentPage = newPage;
-        this.search();
-    }
-
     edit(storyId: UUID) {
         this.router.navigate(['stories/form/:storyId'.replace(':storyId', storyId.toString())]);
     }
 
     seeDetails(storyId: UUID) {
         this.router.navigate(['stories/:storyId'.replace(':storyId', storyId.toString())]);
+    }
+
+    delete(storyId: UUID) {
+        this.storyService.delete(storyId).subscribe({
+            next: () => {
+                this.feedbackMessageService.exibirMensagemSucesso('Success', 'Story deleted successfully');
+                this.resetPage();
+                this.search();
+            },
+            error: (err: Error) => {
+                this.feedbackMessageService.exibirErrosResposta('Error deleting story', err);
+            },
+        });
+
+    };
+
+    goToPage(newPage: number) {
+        this.currentPage = newPage;
+        this.search();
     }
 
     private resetPage(): void {

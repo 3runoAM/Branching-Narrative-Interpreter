@@ -1,10 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Fluid } from 'primeng/fluid';
-import { InputText } from 'primeng/inputtext';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ButtonDirective } from 'primeng/button';
-import { FormsModule } from '@angular/forms';
-import { PlusCircle, Search } from '@primeicons/angular';
-import { Paginator } from 'primeng/paginator';
 import { MinimalStoryDTO } from '../../../dto/minimal-story-dto';
 
 @Component({
@@ -23,11 +18,18 @@ export class MinimalStory {
     @Output()
     seeDetailsEvent = new EventEmitter<MinimalStoryDTO>();
 
+    @Output()
+    deleteEvent = new EventEmitter<MinimalStoryDTO>();
+
     edit() {
         this.editEvent.emit();
     }
 
     seeDetails() {
         this.seeDetailsEvent.emit();
+    }
+
+    delete() {
+        this.deleteEvent.emit();
     }
 }

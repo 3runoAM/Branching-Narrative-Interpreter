@@ -1,8 +1,9 @@
-<div class="p-2 border rounded w-full">
+<div class="flex flex-col gap-4 border rounded w-full text-center p-5">
     <h2>{{ story.title }}</h2>
 
-    <div class="flex gap-4">
+    <div class="flex gap-4 items-center">
         <button pButton type="button" (click)="edit()">Edit</button>
+        <button pButton type="button" (click)="delete()">Delete</button>
         <button pButton type="button" (click)="seeDetails()">See details</button>
     </div>
 </div>
