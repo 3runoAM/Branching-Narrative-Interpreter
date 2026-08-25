@@ -8,3 +8,16 @@
 .validationError {
     color: #ff0000;
 }
+
+/*Sobrescreve os estilos padrão do PrimeNG*/
+.p-accordioncontent-content, .p-accordionheader, .p-accordionpanel {
+    background: none !important;
+    border: none !important;
+}
+
+.p-accordionheader {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 0.8rem !important;
+    font-size: 1rem !important;
+}

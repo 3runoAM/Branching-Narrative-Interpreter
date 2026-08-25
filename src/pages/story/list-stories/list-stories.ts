@@ -59,7 +59,7 @@ export class ListStoriesPage implements OnInit {
                 this.pageData.set(response);
             },
             error: (err: Error) => {
-                this.feedbackMessageService.exibirErrosResposta('Error loading stories', err);
+                this.feedbackMessageService.showErrorsResponse('Error loading stories', err);
             },
         });
     }
@@ -91,12 +91,12 @@ export class ListStoriesPage implements OnInit {
     delete(storyId: UUID) {
         this.storyService.delete(storyId).subscribe({
             next: () => {
-                this.feedbackMessageService.exibirMensagemSucesso('Success', 'Story deleted successfully');
+                this.feedbackMessageService.showSuccessResponse('Success', 'Story deleted successfully');
                 this.resetPage();
                 this.search();
             },
             error: (err: Error) => {
-                this.feedbackMessageService.exibirErrosResposta('Error deleting story', err);
+                this.feedbackMessageService.showErrorsResponse('Error deleting story', err);
             },
         });
 

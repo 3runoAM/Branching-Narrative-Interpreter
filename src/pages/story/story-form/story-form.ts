@@ -68,14 +68,14 @@ export class StoryFormComponent implements OnInit {
                 storyUpdateForm.id = this.id;
                 this.storyService.update(storyUpdateForm).subscribe({
                     next: (res) => {
-                        this.feedbackMessageService.exibirMensagemSucesso(
+                        this.feedbackMessageService.showSuccessResponse(
                             'Success',
                             'Story updated successfully',
                         );
                         this.router.navigate(['/stories']);
                     },
                     error: (err) => {
-                        this.feedbackMessageService.exibirErrosResposta(
+                        this.feedbackMessageService.showErrorsResponse(
                             'Error updating story',
                             err,
                         );
@@ -85,14 +85,14 @@ export class StoryFormComponent implements OnInit {
                 const storyCreationForm: CreateStoryDTO = this.creationForm.value as CreateStoryDTO;
                 this.storyService.create(storyCreationForm).subscribe({
                     next: (res) => {
-                        this.feedbackMessageService.exibirMensagemSucesso(
+                        this.feedbackMessageService.showSuccessResponse(
                             'Success',
                             'Story created successfully',
                         );
                         this.router.navigate(['/stories']);
                     },
                     error: (err) => {
-                        this.feedbackMessageService.exibirErrosResposta(
+                        this.feedbackMessageService.showErrorsResponse(
                             'Error creating story',
                             err,
                         );
@@ -114,7 +114,7 @@ export class StoryFormComponent implements OnInit {
                     this.creationForm.patchValue(res);
                 },
                 error: (err) => {
-                    this.feedbackMessageService.exibirErrosResposta('Error loading story', err);
+                    this.feedbackMessageService.showErrorsResponse('Error loading story', err);
                 },
             });
         }
