@@ -1,57 +1,77 @@
-<p-fluid>
-    <div class="flex flex-col gap-4 items-center p-5">
-        <div class="flex flex-col gap-2 items-center">
-            <h1>{{ storyDashboard().title }}</h1>
-            <p-accordion value="0">
-                <p-accordion-panel value="0">
-                    <p-accordion-header><p>Show plot...</p></p-accordion-header>
-                    <p-accordion-content><p class="text-justify">{{ storyDashboard().plot }}</p></p-accordion-content>
-                </p-accordion-panel>
-            </p-accordion>
-        </div>
-
-        <div class="flex gap-4">
-            <div class="flex flex-col items-center">
-                <h3>Paragraphs</h3>
-                <p>{{ storyDashboard().paragraphCount }}</p>
-            </div>
-
-            <div class="flex flex-col items-center">
-                <div>Orphan Choices</div>
-                <p>{{ storyDashboard().orphanChoicesCount }}</p>
-            </div>
-        </div>
-
-        <section class="w-full">
-            <div class="text-center w-full">
-                <h2>Paragraphs</h2>
-                <br>
-                <p-table [value]="paragraphsPageData().data" stripedRows size="small" [paginator]="true"
-                         [rows]="paragraphsPageData().pageSize"
-                         [totalRecords]="paragraphsPageData().elementCount" [lazy]="true" [rowHover]="true"
-                         (onPage)="goToParagraphsPage($event)">
-                    <ng-template #header>
-                        <tr>
-                            <th>Paragraph Number</th>
-                            <th>Type</th>
-                        </tr>
-                    </ng-template>
-
-                    <ng-template #body let-minimalParagraph>
-                        <tr>
-                            <td>{{ minimalParagraph.paragraphNumber }}</td>
-                            <td>{{ minimalParagraph.type }}</td>
-                        </tr>
-                    </ng-template>
-
-                    <ng-template #emptymessage>
-                        <tr>
-                            <td colspan="4">No paragraphs found</td>
-                        </tr>
-                    </ng-template>
-                </p-table>
-            </div>
-
-        </section>
+<div class="flex flex-col gap-10 items-center p-5">
+    <div class="flex flex-col gap-2 items-center">
+        <h1>{{ storyDashboard().title }}</h1>
+        <p-accordion value="0">
+            <p-accordion-panel value="0">
+                <p-accordion-header><p>Show plot...</p></p-accordion-header>
+                <p-accordion-content><p class="text-justify">{{ storyDashboard().plot }}</p></p-accordion-content>
+            </p-accordion-panel>
+        </p-accordion>
     </div>
-</p-fluid>
+
+    <div class="flex gap-4">
+        <div class="flex flex-col items-center">
+            <h3>Paragraphs</h3>
+            <p>{{ storyDashboard().paragraphCount }}</p>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <div>Orphan Choices</div>
+            <p>{{ storyDashboard().orphanChoicesCount }}</p>
+        </div>
+    </div>
+
+    <section class="w-full flex flex-col gap-4">
+        <div class="text-center w-full flex flex-col gap-4 p-10">
+            <h2>Paragraphs</h2>
+            <p-table [value]="paragraphsPageData().data" stripedRows size="small" [paginator]="true"
+                     [rows]="paragraphsPageData().pageSize"
+                     [totalRecords]="paragraphsPageData().elementCount" [lazy]="true" [rowHover]="true"
+                     (onPage)="goToParagraphsPage($event)">
+                <ng-template #header>
+                    <tr>
+                        <th>Paragraph Number</th>
+                        <th>Type</th>
+                    </tr>
+                </ng-template>
+
+                <ng-template #body let-minimalParagraph>
+                    <tr>
+                        <td>{{ minimalParagraph.paragraphNumber }}</td>
+                        <td>{{ minimalParagraph.type }}</td>
+                    </tr>
+                </ng-template>
+
+                <ng-template #emptymessage>
+                    <tr>
+                        <td colspan="4">No paragraphs found</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div class="text-center w-full flex flex-col gap-4 p-10">
+            <h2>Orphan Choices</h2>
+            <p-table [value]="orphanChoicesPageData().data" stripedRows size="small" [paginator]="true"
+                     [rows]="orphanChoicesPageData().pageSize" [totalRecords]="orphanChoicesPageData().elementCount"
+                     lazy]="true" [rowHover]="true" (onPage)="gotToOrphanChoicesPage($event)">
+                <ng-template #header>
+                    <tr>
+                        <th>Paragraph Number</th>
+                    </tr>
+                </ng-template>
+
+                <ng-template #body let-paragraphNumber>
+                    <tr>
+                        <td>{{ paragraphNumber }}</td>
+                    </tr>
+                </ng-template>
+
+                <ng-template #emptymessage>
+                    <tr>
+                        <td colspan="4">No orphan choices found</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </section>
+</div>

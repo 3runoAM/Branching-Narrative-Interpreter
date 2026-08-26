@@ -10,6 +10,7 @@ import { ParagraphByStoryIdSearchDTO } from '../../../dto/paragraph-by-story-id-
 import { ParagraphService } from '../../../service/paragraph.service';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'primeng/accordion';
+import { OrphanChoicesByStorySearchDTO } from '../../../dto/orphan-choices-by-story-search-dto';
 
 @Component({
     selector: 'story-details-page',
@@ -20,8 +21,12 @@ import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'pr
 export class StoryDetailsPage implements OnInit {
     id?: string;
     storyDashboard = signal<StoryDashboardDTO>(new StoryDashboardDTO());
+
     paragraphsPageData = signal<PageableResultDTO<MinimalParagraphDTO>>(new PageableResultDTO<MinimalParagraphDTO>());
     currentParagraphsPage: number = 1;
+
+    orphanChoicesPageData = signal<PageableResultDTO<Number>>(new PageableResultDTO<Number>());
+    currentOrphanChoicesPage: number = 1;
 
     constructor(
         private storyService: StoryService,
@@ -33,6 +38,7 @@ export class StoryDetailsPage implements OnInit {
     ngOnInit() {
         this.loadStoryDetails();
         this.searchParagraphs();
+        this.searchOrphanChoices();
     }
 
     loadStoryDetails() {
@@ -74,5 +80,28 @@ export class StoryDetailsPage implements OnInit {
     goToParagraphsPage($event) {
         this.currentParagraphsPage = $event.page + 1;
         this.searchParagraphs();
+    }
+
+    searchOrphanChoices() {
+        if (this.id) {
+            const search = new OrphanChoicesByStorySearchDTO(this.id, this.currentOrphanChoicesPage);
+            this.paragraphService.searchOrphanChoicesByStoryId(search).subscribe({
+                next: (res) => {
+                    this.orphanChoicesPageData.set(res);
+                    this.feedbackMessageService.showSuccessResponse(
+                        'Success',
+                        'Orphan choices loaded successfully',
+                    );
+                },
+                error: (err) => {
+                    this.feedbackMessageService.showErrorsResponse('Error loading orphan choices', err);
+                },
+            });
+        }
+    }
+
+    gotToOrphanChoicesPage($event) {
+        this.currentOrphanChoicesPage = $event.page + 1;
+        this.searchOrphanChoices();
     }
 }
