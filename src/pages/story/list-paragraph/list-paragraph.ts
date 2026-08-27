@@ -43,6 +43,7 @@ export class ListParagraph implements OnInit {
             this.paragraphService.searchParagraphsByStoryId(search).subscribe({
                 next: (res) => {
                     this.paragraphsPageData.set(res);
+                    console.log(res);
                     this.feedbackMessageService.showSuccessResponse(
                         'Success',
                         'Paragraphs loaded successfully',
@@ -56,7 +57,7 @@ export class ListParagraph implements OnInit {
     }
 
     goToParagraphsPage($event) {
-        this.currentParagraphsPage = $event.page + 1;
+        this.currentParagraphsPage = $event.first / $event.rows + 1;
         this.searchParagraphs();
     }
 }
