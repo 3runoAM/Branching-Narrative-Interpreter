@@ -4,6 +4,8 @@ import { HomeComponent } from '../pages/home/HomeComponent';
 import { ListStoriesPage } from '../pages/story/list-stories/list-stories';
 import { StoryFormComponent } from '../pages/story/story-form/story-form';
 import { StoryDetailsPage } from '../pages/story/story-details/story-details-page';
+import { ListParagraph } from '../pages/story/list-paragraph/list-paragraph';
+import { ListOrphanChoices } from '../pages/story/list-orphan-choices/list-orphan-choices';
 
 export const routes: Routes = [
     {
@@ -33,6 +35,21 @@ export const routes: Routes = [
             {
                 path: 'stories/:storyId',
                 component: StoryDetailsPage,
+                children: [
+                    {
+                        path: '',
+                        redirectTo: 'all',
+                        pathMatch: 'full',
+                    },
+                    {
+                        path: 'all',
+                        component: ListParagraph,
+                    },
+                    {
+                        path: 'orphan',
+                        component: ListOrphanChoices
+                    }
+                ]
             },
         ],
     },
