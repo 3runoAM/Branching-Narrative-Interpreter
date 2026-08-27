@@ -35,11 +35,15 @@ export class ListOrphanChoices {
         if (this.storyId) {
             const search = new OrphanChoicesByStorySearchDTO(
                 this.storyId,
-                this.currentOrphanChoicesPage,
+                this.currentOrphanChoicesPage
             );
+
+            console.log('Searching orphan choices with:', search);
+
             this.paragraphService.searchOrphanChoicesByStoryId(search).subscribe({
                 next: (res) => {
                     this.orphanChoicesPageData.set(res);
+                    console.log(res);
                     this.feedbackMessageService.showSuccessResponse(
                         'Success',
                         'Orphan choices loaded successfully',
@@ -55,8 +59,8 @@ export class ListOrphanChoices {
         }
     }
 
-    gotToOrphanChoicesPage($event) {
-        this.currentOrphanChoicesPage = $event.page + 1;
+    goToOrphanChoicesPage($event) {
+        this.currentOrphanChoicesPage = $event.first / $event.rows + 1;
         this.searchOrphanChoices();
     }
 }
