@@ -1,0 +1,24 @@
+<div class="text-center w-full flex flex-col gap-4 p-10">
+    <h2>Orphan Choices</h2>
+    <p-table [value]="orphanChoicesPageData().data" stripedRows size="large" [paginator]="true"
+             [rows]="orphanChoicesPageData().pageSize" [totalRecords]="orphanChoicesPageData().elementCount"
+             lazy]="true" [rowHover]="true" (onPage)="gotToOrphanChoicesPage($event)">
+        <ng-template #header>
+            <tr>
+                <th>Paragraph Number</th>
+            </tr>
+        </ng-template>
+
+        <ng-template #body let-paragraphNumber>
+            <tr>
+                <td>{{ paragraphNumber }}</td>
+            </tr>
+        </ng-template>
+
+        <ng-template #emptymessage>
+            <tr>
+                <td colspan="4">No orphan choices found</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

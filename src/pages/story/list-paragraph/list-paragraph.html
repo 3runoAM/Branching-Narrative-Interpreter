@@ -1,0 +1,27 @@
+<div class="text-center w-full flex flex-col gap-4 p-10">
+    <h2>Paragraphs</h2>
+    <p-table [value]="paragraphsPageData().data" stripedRows size="large" [paginator]="true"
+             [rows]="paragraphsPageData().pageSize"
+             [totalRecords]="paragraphsPageData().elementCount" [lazy]="true" [rowHover]="true"
+             (onPage)="goToParagraphsPage($event)">
+        <ng-template #header>
+            <tr>
+                <th>Paragraph Number</th>
+                <th>Type</th>
+            </tr>
+        </ng-template>
+
+        <ng-template #body let-minimalParagraph>
+            <tr>
+                <td>{{ minimalParagraph.paragraphNumber }}</td>
+                <td>{{ minimalParagraph.type }}</td>
+            </tr>
+        </ng-template>
+
+        <ng-template #emptymessage>
+            <tr>
+                <td colspan="4">No paragraphs found</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
