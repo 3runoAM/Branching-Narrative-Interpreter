@@ -3,7 +3,7 @@
         <form [formGroup]="creationForm" class="w-96" (ngSubmit)="confirmation()">
             <div>
                 <label for="title">Title</label>
-                <input pInputText formControlName="title" id="title" type="text" maxlength="100">
+                <input pInputText formControlName="paragraphNumber" id="title" type="text" maxlength="100">
                 <small class="validationError">{{ creationForm.controls['title']["errorMessage"] }} </small>
             </div>
 
