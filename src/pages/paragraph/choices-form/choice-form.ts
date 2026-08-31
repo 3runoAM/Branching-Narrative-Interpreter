@@ -1,10 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
 import { ReactiveFormsModule } from '@angular/forms';
-import { REQUIREMENT_TYPES } from '../../../../utils/enumUtils';
-import { RequirementDTO } from '../../../../dto/requirement-dto';
+import { RequirementDTO } from '../../../dto/requirement-dto';
 import { RequirementFormComponent } from '../requirement-form/requirement-form';
-import { AsRxFormGroup } from '../../../../pipes/asRxFormGroup';
+import { AsRxFormGroup } from '../../../pipes/asRxFormGroup';
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 import { ButtonDirective } from 'primeng/button';
@@ -54,7 +53,7 @@ export class ChoiceFormComponent {
     addRequirements() {
         if (this.canAddRequirements()) {
             const requirements = this.choiceForm.get('requirements') as RxFormArray;
-            requirements.push(this.formBuilder.group(new RequirementDTO()));
+            requirements.push(this.formBuilder.formGroup(new RequirementDTO()));
         }
     }
 

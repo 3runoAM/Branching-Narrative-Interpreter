@@ -49,7 +49,6 @@ export class FeedbackMessageService {
             const formattedMessages = response.error.erro
                 .map((item: ErroDTO) => item.mensagem)
                 .join('\n\r');
-            console.log(formattedMessages);
 
             this.showErrorMessage(summary, formattedMessages);
         } else {

@@ -4,10 +4,9 @@ import { FORM_MESSAGES } from '../utils/formMessages';
 
 export class ChoiceDTO {
   @prop()
-  @required({message: FORM_MESSAGES.destinationTitle.required})
-  @notEmpty({message: FORM_MESSAGES.destinationTitle.notEmpty})
-  @maxLength({ value: 40, message: FORM_MESSAGES.destinationTitle.maxLength })
-  destinationTitle: string;
+  @required({message: FORM_MESSAGES.destinationNumber.required})
+  @notEmpty({message: FORM_MESSAGES.destinationNumber.notEmpty})
+  destinationNumber: number;
 
   @prop()
   @required({message: FORM_MESSAGES.destinationDescription.required})

@@ -7,12 +7,16 @@
         <ng-template #header>
             <tr>
                 <th>Paragraph Number</th>
+                <th>Actions</th>
             </tr>
         </ng-template>
 
         <ng-template #body let-paragraphNumber>
             <tr>
                 <td>{{ paragraphNumber }}</td>
+                <td>
+                    <button pButton (click)="write(paragraphNumber)">Write</button>
+                </td>
             </tr>
         </ng-template>
 
