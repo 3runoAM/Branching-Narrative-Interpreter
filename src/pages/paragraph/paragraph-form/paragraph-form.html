@@ -3,7 +3,7 @@
         <div>
             <label>Title</label>
             <input pInputText formControlName="paragraphNumber" class="border border-b-black">
-            <small class="validationError">{{ creationForm.controls['title']["errorMessage"] }} </small>
+            <small class="validationError">{{ creationForm.controls['paragraphNumber']["errorMessage"] }} </small>
         </div>
 
         <div>
@@ -14,7 +14,7 @@
 
         <div>
             <label>Type</label>
-            <p-select formControlName="type" placeholder="Select a type" [options]="types"></p-select>
+            <p-select formControlName="type" placeholder="Select a type" [options]="types" optionLabel="label" optionValue="value"></p-select>
         </div>
 
         @if (showChoices) {
@@ -33,6 +33,5 @@
             </div>
         }
         <button pButton class="p-4 bg-emerald-600" type="submit" [disabled]="creationForm.invalid">Submit</button>
-
     </form>
 </p-fluid>

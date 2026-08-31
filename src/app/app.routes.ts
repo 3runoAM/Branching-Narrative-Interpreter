@@ -6,6 +6,7 @@ import { StoryFormComponent } from '../pages/story/story-form/story-form';
 import { StoryDetailsPage } from '../pages/story/story-details/story-details-page';
 import { ListParagraph } from '../pages/story/list-paragraph/list-paragraph';
 import { ListOrphanChoices } from '../pages/story/list-orphan-choices/list-orphan-choices';
+import { ParagraphForm } from '../pages/paragraph/paragraph-form/paragraph-form';
 
 export const routes: Routes = [
     {
@@ -50,6 +51,10 @@ export const routes: Routes = [
                         component: ListOrphanChoices
                     }
                 ]
+            },
+            {
+                path: 'paragraph/form',
+                component: ParagraphForm,
             },
         ],
     },
