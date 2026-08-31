@@ -1,8 +1,10 @@
 export const FORM_MESSAGES = {
-    title: {
-        required: 'Title is required',
-        notEmpty: 'Title cannot be empty',
-        maxLength: 'Title cannot exceed 100 characters',
+    storyId: {
+        required: 'Story ID is required',
+    },
+    paragraphNumber: {
+        required: 'Paragraph number is required',
+        notEmpty: 'Paragraph number cannot be empty',
     },
     description: {
         required: 'Description is required',
@@ -17,10 +19,10 @@ export const FORM_MESSAGES = {
         required: 'Choices are required if type is not NO RETURN',
         maxLength: 'Maximum number of choices is 4',
     },
-    destinationTitle: {
-        required: 'Destination title is required',
-        notEmpty: 'Title cannot be empty',
-        maxLength: 'Title cannot exceed 40 characters',
+    destinationNumber: {
+        required: 'Destination number is required',
+        notEmpty: 'Destination number cannot be empty',
+        maxLength: 'Destination number cannot exceed 40 characters',
     },
     destinationDescription: {
         required: 'Destination description is required',
@@ -35,6 +37,11 @@ export const FORM_MESSAGES = {
         unique: 'Requirement reference must be unique',
         required: 'Requirement reference is required',
         notEmpty: 'Requirement reference cannot be empty',
+    },
+    title: {
+        required: 'Title is required',
+        notEmpty: 'Title cannot be empty',
+        maxLength: 'Title cannot exceed 100 characters',
     },
     plot: {
         required: 'Plot is required',

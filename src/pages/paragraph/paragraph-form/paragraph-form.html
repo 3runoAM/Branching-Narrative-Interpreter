@@ -2,7 +2,7 @@
     <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="p-10 flex flex-col gap-y-12">
         <div>
             <label>Title</label>
-            <input pInputText formControlName="title" class="border border-b-black">
+            <input pInputText formControlName="paragraphNumber" class="border border-b-black">
             <small class="validationError">{{ creationForm.controls['title']["errorMessage"] }} </small>
         </div>
 
