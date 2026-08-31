@@ -5,6 +5,7 @@ import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { MinimalParagraphDTO } from '../dto/minimal-paragraph-dto';
 import { HttpClient } from '@angular/common/http';
 import { OrphanChoicesByStorySearchDTO } from '../dto/orphan-choices-by-story-search-dto';
+import { ParagraphDTO } from '../dto/paragraph-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -13,6 +14,10 @@ export class ParagraphService {
     constructor(private http: HttpClient) {}
 
     private readonly baseUrl = 'http://localhost:8081/paragraph';
+
+    createParagraph(paragraphDTO: ParagraphDTO): Observable<string> {
+        return this.http.post<string>(`${this.baseUrl}`, paragraphDTO);
+    }
 
     searchParagraphsByStoryId(searchDTO: ParagraphByStoryIdSearchDTO): Observable<PageableResultDTO<MinimalParagraphDTO>> {
         return this.http.post<PageableResultDTO<MinimalParagraphDTO>>(
