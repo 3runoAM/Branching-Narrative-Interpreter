@@ -1,9 +1,5 @@
 import { Component, DestroyRef, inject } from '@angular/core';
 import {
-    AbstractControl,
-    FormArray,
-    FormControl,
-    FormGroup,
     ReactiveFormsModule,
 } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -18,9 +14,10 @@ import { InputText } from 'primeng/inputtext';
 import { Fluid } from 'primeng/fluid';
 import { Select } from 'primeng/select';
 import { ButtonDirective } from 'primeng/button';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ParagraphService } from '../../../service/paragraph.service';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
+import { RequirementDTO } from '../../../dto/requirement-dto';
 
 @Component({
     selector: 'app-paragraph-form',
@@ -38,6 +35,8 @@ import { FeedbackMessageService } from '../../../service/feedback-message.servic
     templateUrl: './paragraph-form.html',
 })
 export class ParagraphForm {
+    paragraphId?: string;
+
     creationForm: RxFormGroup;
     types = PARAGRAPH_TYPES;
     showChoices = true;
@@ -50,6 +49,7 @@ export class ParagraphForm {
         private paragraphService: ParagraphService,
         private feedbackService: FeedbackMessageService,
         private formBuilder: RxFormBuilder,
+        private route: ActivatedRoute,
         private router: Router,
     ) {
         const navigation = this.router.currentNavigation();
@@ -63,11 +63,10 @@ export class ParagraphForm {
     ngOnInit() {
         this.creationForm = this.formBuilder.formGroup(new ParagraphDTO()) as RxFormGroup;
         this.addChoice();
+        this.loadParagraphData();
         this.patchCreationFormWithState();
 
-        this.creationForm
-            .get('type')
-            ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+        this.creationForm.get('type')?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((value) => {
                 if (value === Type.NO_RETURN) {
                     this.choices.clear();
@@ -79,6 +78,47 @@ export class ParagraphForm {
                     this.showChoices = true;
                 }
             });
+    }
+
+    private loadParagraphData() {
+        this.paragraphId = this.route.snapshot.paramMap.get('paragraphId');
+        if (this.paragraphId) {
+            this.paragraphService.getParagraphById(this.paragraphId).subscribe({
+                next: (paragraph) => {
+                    this.storyId = paragraph.storyId;
+                    this.creationForm.patchValue(paragraph);
+                    this.patchChoices(paragraph);
+                },
+                error: (error) => {
+                    this.feedbackService.showErrorsResponse(
+                        'Error',
+                        'Failed to load paragraph data',
+                    );
+                },
+            });
+        }
+    }
+
+    private patchChoices(paragraph: ParagraphDTO) {
+        this.choices.clear();
+
+        if (paragraph.choices && paragraph.choices.length > 0) {
+            paragraph.choices.forEach((choiceData) => {
+                const choice = this.formBuilder.formGroup(new ChoiceDTO()) as RxFormGroup;
+                const choiceRequirements = choice.get('requirements') as RxFormArray;
+
+                choiceRequirements.clear();
+                const requirementsData = choiceData.requirements || [];
+                if (requirementsData.length > 0) {
+                    for (let i = 0; i < requirementsData.length; i++) {
+                        choiceRequirements.push(this.formBuilder.formGroup(new RequirementDTO()));
+                    }
+                }
+
+                this.choices.push(choice);
+                choice.patchValue(choiceData);
+            });
+        }
     }
 
     private patchCreationFormWithState() {
@@ -115,18 +155,23 @@ export class ParagraphForm {
     }
 
     submitForm() {
-        if (this.creationForm.valid) {
+        if (this.paragraphId) {
+            const updateParagraph = this.creationForm.getRawValue() as ParagraphDTO;
+            this.paragraphService.updateParagraph(this.paragraphId, updateParagraph).subscribe({
+                next: (res) => {
+                    this.feedbackService.showSuccessResponse('Success','Paragraph updated successfully');
+                    this.router.navigate(['/stories/:storyId'.replace(':storyId', this.storyId!.toString())]);
+                },
+                error: (error) => {
+                    this.feedbackService.showErrorsResponse('Error', 'Failed to update paragraph');
+                },
+            });
+        } else {
             const creationParagraphDTO = this.creationForm.getRawValue() as ParagraphDTO;
-            console.log(creationParagraphDTO);
             this.paragraphService.createParagraph(creationParagraphDTO).subscribe({
                 next: (res) => {
-                    this.feedbackService.showSuccessResponse(
-                        'Success',
-                        'Paragraph created successfully',
-                    );
-                    this.router.navigate([
-                        '/stories/:storyId'.replace(':storyId', this.storyId!.toString()),
-                    ]);
+                    this.feedbackService.showSuccessResponse('Success','Paragraph created successfully',);
+                    this.router.navigate(['/stories/:storyId'.replace(':storyId', this.storyId!.toString())]);
                 },
                 error: (error) => {
                     this.feedbackService.showErrorsResponse('Error', 'Failed to create paragraph');

@@ -1,5 +1,8 @@
 <div class="text-center w-full flex flex-col gap-4 p-10">
     <h2>Paragraphs</h2>
+
+    <p-menu #optionsMenu [popup]="true" [model]="optionsMenuItems" appendTo="body"></p-menu>
+
     <p-table [value]="paragraphsPageData().data" stripedRows size="large" [paginator]="true"
              [rows]="paragraphsPageData().pageSize"
              [totalRecords]="paragraphsPageData().elementCount" [lazy]="true" [rowHover]="true"
@@ -8,6 +11,7 @@
             <tr>
                 <th>Paragraph Number</th>
                 <th>Type</th>
+                <th>Actions</th>
             </tr>
         </ng-template>
 
@@ -15,6 +19,10 @@
             <tr>
                 <td>{{ minimalParagraph.paragraphNumber }}</td>
                 <td>{{ minimalParagraph.type }}</td>
+                <td>
+                    <button pButton type="button"
+                            (click)="openOptionsMenu($event, minimalParagraph, optionsMenu)">Options</button>
+                </td>
             </tr>
         </ng-template>
 

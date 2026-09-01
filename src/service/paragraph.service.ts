@@ -19,6 +19,10 @@ export class ParagraphService {
         return this.http.post<string>(`${this.baseUrl}`, paragraphDTO);
     }
 
+    getParagraphById(paragraphId: string): Observable<ParagraphDTO> {
+        return this.http.get<ParagraphDTO>(`${this.baseUrl}/${paragraphId}`);
+    }
+
     searchParagraphsByStoryId(searchDTO: ParagraphByStoryIdSearchDTO): Observable<PageableResultDTO<MinimalParagraphDTO>> {
         return this.http.post<PageableResultDTO<MinimalParagraphDTO>>(
             `${this.baseUrl}/${searchDTO.storyId}/all`,
@@ -31,5 +35,13 @@ export class ParagraphService {
             `${this.baseUrl}/${searchDTO.storyId}/orphan`,
             searchDTO,
         );
+    }
+
+    updateParagraph(paragraphId: string, paragraphDTO: ParagraphDTO): Observable<string> {
+        return this.http.put<string>(`${this.baseUrl}/${paragraphId}`, paragraphDTO);
+    }
+
+    deleteParagraph(paragraphId: string): Observable<string> {
+        return this.http.delete<string>(`${this.baseUrl}/${paragraphId}`);
     }
 }
