@@ -56,6 +56,10 @@ export const routes: Routes = [
                 path: 'paragraph/form',
                 component: ParagraphForm,
             },
+            {
+                path: 'paragraph/form/:paragraphId',
+                component: ParagraphForm,
+            },
         ],
     },
 ];
