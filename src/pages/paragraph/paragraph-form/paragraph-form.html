@@ -1,7 +1,7 @@
 <p-fluid>
     <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="p-10 flex flex-col gap-y-12">
         <div>
-            <label>Title</label>
+            <label>Number</label>
             <input pInputText formControlName="paragraphNumber" class="border border-b-black">
             <small class="validationError">{{ creationForm.controls['paragraphNumber']["errorMessage"] }} </small>
         </div>
