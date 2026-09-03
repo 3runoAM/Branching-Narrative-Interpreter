@@ -9,16 +9,21 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Menu, MenuModule } from 'primeng/menu';
 import { ConfirmationService, MenuItem } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
+import { FormsModule } from '@angular/forms';
+import { InputText } from 'primeng/inputtext';
+import { PlusCircle, Search } from '@primeicons/angular';
 
 @Component({
     selector: 'app-list-paragraph',
     standalone: true,
     templateUrl: './list-paragraph.html',
-    imports: [Table, Menu, MenuModule, ButtonDirective],
+    imports: [Table, Menu, MenuModule, ButtonDirective, FormsModule, InputText, Search, PlusCircle],
 })
 export class ListParagraph implements OnInit {
     @Input()
     storyId?: string;
+
+    searchTerm = signal<string>('');
 
     paragraphsPageData = signal<PageableResultDTO<MinimalParagraphDTO>>(
         new PageableResultDTO<MinimalParagraphDTO>(),
@@ -41,11 +46,26 @@ export class ListParagraph implements OnInit {
         this.searchParagraphs();
     }
 
+    onSearchTermChange(value: string) {
+        this.searchTerm.set(value);
+        this.searchParagraphs();
+    }
+
+    resetPage() {
+        this.currentParagraphsPage = 1;
+    }
+
+    newParagraph() {
+        this.router.navigate([`/paragraph/form`], {
+            state: { storyId: this.storyId },
+        });
+    }
+
     searchParagraphs() {
         if (this.storyId) {
             const search = new ParagraphByStoryIdSearchDTO(
                 this.storyId,
-                '',
+                this.searchTerm().toString(),
                 this.currentParagraphsPage,
             );
             this.paragraphService.searchParagraphsByStoryId(search).subscribe({
@@ -78,7 +98,10 @@ export class ListParagraph implements OnInit {
             {
                 label: 'Edit',
                 icon: 'pi pi-pencil',
-                command: () => this.router.navigate(["paragraph/form/:paragraphId".replace(':paragraphId', paragraphId)]),
+                command: () =>
+                    this.router.navigate([
+                        'paragraph/form/:paragraphId'.replace(':paragraphId', paragraphId),
+                    ]),
             },
             {
                 label: 'Delete',
@@ -92,15 +115,21 @@ export class ListParagraph implements OnInit {
         this.confirmationService.confirm({
             message: 'Are you sure you want to delete this paragraph?',
             accept: () => {
-               this.paragraphService.deleteParagraph(paragraphId).subscribe({
+                this.paragraphService.deleteParagraph(paragraphId).subscribe({
                     next: () => {
-                        this.feedbackMessageService.showSuccessResponse('Success', 'Paragraph deleted successfully');
+                        this.feedbackMessageService.showSuccessResponse(
+                            'Success',
+                            'Paragraph deleted successfully',
+                        );
                         this.searchParagraphs();
                     },
                     error: (err) => {
-                        this.feedbackMessageService.showErrorsResponse('Error deleting paragraph', err);
+                        this.feedbackMessageService.showErrorsResponse(
+                            'Error deleting paragraph',
+                            err,
+                        );
                     },
-               });
+                });
             },
         });
     }

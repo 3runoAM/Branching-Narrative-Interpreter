@@ -1,7 +1,5 @@
 import { Component, DestroyRef, inject } from '@angular/core';
-import {
-    ReactiveFormsModule,
-} from '@angular/forms';
+import {    ReactiveFormsModule,} from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PARAGRAPH_TYPES } from '../../../utils/enumUtils';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
@@ -55,8 +53,12 @@ export class ParagraphForm {
         const navigation = this.router.currentNavigation();
 
         if (navigation?.extras.state) {
-            this.storyId = navigation.extras.state['storyId'];
-            this.writingParagraphNumber = navigation.extras.state['paragraphNumber'];
+            if (navigation.extras.state['storyId']) {
+                this.storyId = navigation.extras.state['storyId'];
+            }
+            if (navigation.extras.state['paragraphNumber']) {
+                this.writingParagraphNumber = navigation.extras.state['paragraphNumber'];
+            }
         }
     }
 
