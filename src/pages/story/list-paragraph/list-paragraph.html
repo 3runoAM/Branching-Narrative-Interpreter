@@ -1,7 +1,16 @@
 <div class="text-center w-full flex flex-col gap-4 p-10">
-    <h2>Paragraphs</h2>
 
-    <p-menu #optionsMenu [popup]="true" [model]="optionsMenuItems" appendTo="body"></p-menu>
+    <div class="flex flex-col gap-4 items-center p-5">
+        <h2>Paragraphs</h2>
+
+        <div class="flex">
+            <input pInputText type="text" placeholder="Search by paragraph number..." [ngModel]="searchTerm()"
+                   (ngModelChange)="onSearchTermChange($event)" />
+            <button pButton type="button" (click)="newParagraph()">
+                <svg data-p-icon="plus-circle" />
+            </button>
+        </div>
+    </div>
 
     <p-table [value]="paragraphsPageData().data" stripedRows size="large" [paginator]="true"
              [rows]="paragraphsPageData().pageSize"
@@ -20,6 +29,7 @@
                 <td>{{ minimalParagraph.paragraphNumber }}</td>
                 <td>{{ minimalParagraph.type }}</td>
                 <td>
+                    <p-menu #optionsMenu [popup]="true" [model]="optionsMenuItems" appendTo="body"></p-menu>
                     <button pButton type="button"
                             (click)="openOptionsMenu($event, minimalParagraph, optionsMenu)">Options</button>
                 </td>
