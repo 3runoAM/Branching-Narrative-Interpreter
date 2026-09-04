@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, Input, OnInit, signal } from '@angular/core';
+import { Component, Input, OnInit, signal } from '@angular/core';
 import { PageableResultDTO } from '../../../dto/pageable-result-dto';
 import { MinimalParagraphDTO } from '../../../dto/minimal-paragraph-dto';
 import { ParagraphService } from '../../../service/paragraph.service';
@@ -49,10 +49,6 @@ export class ListParagraph implements OnInit {
     onSearchTermChange(value: string) {
         this.searchTerm.set(value);
         this.searchParagraphs();
-    }
-
-    resetPage() {
-        this.currentParagraphsPage = 1;
     }
 
     newParagraph() {
