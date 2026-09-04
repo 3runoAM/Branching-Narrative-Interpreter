@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject } from '@angular/core';
-import {    ReactiveFormsModule,} from '@angular/forms';
+import { ReactiveFormsModule} from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PARAGRAPH_TYPES } from '../../../utils/enumUtils';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
