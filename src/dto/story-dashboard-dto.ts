@@ -6,4 +6,5 @@ export class StoryDashboardDTO {
     plot: string;
     paragraphCount: number;
     orphanChoicesCount: number;
+    itemCount: number;
 }
