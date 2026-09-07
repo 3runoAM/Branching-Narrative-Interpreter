@@ -2,7 +2,7 @@
     <h1>Your Stories...</h1>
 
     <div class="flex">
-        <input pInputText type="text" placeholder="Search by paragraph number..." [ngModel]="searchTerm()"
+        <input pInputText type="text" placeholder="Search by title..." [ngModel]="searchTerm()"
                (ngModelChange)="onSearchTermChange($event)" />
         <button pButton type="button" (click)="newStory()">
             <svg data-p-icon="plus-circle" />

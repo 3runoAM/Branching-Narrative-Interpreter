@@ -5,22 +5,24 @@ import { FeedbackMessageService } from '../../../service/feedback-message.servic
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrphanChoicesByStorySearchDTO } from '../../../dto/orphan-choices-by-story-search-dto';
 import { Table } from 'primeng/table';
-import { Menu } from 'primeng/menu';
-import { MenuItem } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
-import { write } from 'node:fs';
+import { Search } from '@primeicons/angular';
+import { InputText } from 'primeng/inputtext';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
     selector: 'list-orphan-choices',
     templateUrl: './list-orphan-choices.html',
     standalone: true,
-    imports: [Table, ButtonDirective],
+    imports: [Table, ButtonDirective, InputText, ReactiveFormsModule, FormsModule, Search],
 })
 export class ListOrphanChoices {
     @Input()
     storyId?: string;
 
-    orphanChoicesPageData = signal<PageableResultDTO<Number>>(new PageableResultDTO<Number>());
+    searchNumber = signal<number>(undefined);
+
+    orphanChoicesPageData = signal<PageableResultDTO<number>>(new PageableResultDTO<number>());
     currentOrphanChoicesPage: number = 1;
 
     constructor(
@@ -38,25 +40,19 @@ export class ListOrphanChoices {
 
     searchOrphanChoices() {
         if (this.storyId) {
-            const search = new OrphanChoicesByStorySearchDTO(
-                this.storyId,
-                this.currentOrphanChoicesPage,
-            );
+            const search = new OrphanChoicesByStorySearchDTO(this.storyId, this.currentOrphanChoicesPage);
+            if (this.searchNumber() && this.searchNumber().valueOf() > 0) search.searchNumber = this.searchNumber();
+
+            console.log('Searching orphan choices with:', search);
 
             this.paragraphService.searchOrphanChoicesByStoryId(search).subscribe({
                 next: (res) => {
                     this.orphanChoicesPageData.set(res);
-                    this.feedbackMessageService.showSuccessResponse(
-                        'Success',
-                        'Orphan choices loaded successfully',
-                    );
+                    this.feedbackMessageService.showSuccessResponse('Success','Orphan choices loaded successfully');
                 },
                 error: (err) => {
-                    this.feedbackMessageService.showErrorsResponse(
-                        'Error loading orphan choices',
-                        err,
-                    );
-                },
+                    this.feedbackMessageService.showErrorsResponse('Error loading orphan choices', err);
+                }
             });
         }
     }
@@ -72,5 +68,10 @@ export class ListOrphanChoices {
                 state: { storyId: this.storyId, paragraphNumber: paragraphNumber },
             });
         }
+    }
+
+    search() {
+        this.currentOrphanChoicesPage = 1;
+        this.searchOrphanChoices();
     }
 }
