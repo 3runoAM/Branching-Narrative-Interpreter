@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RequirementDTO } from '../../../dto/requirement-dto';
-import { RequirementFormComponent } from '../requirement-form/requirement-form';
+import { RequirementFormComponent } from '../../requirement/requirement-form/requirement-form';
 import { AsRxFormGroup } from '../../../pipes/asRxFormGroup';
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';

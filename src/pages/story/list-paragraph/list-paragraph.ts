@@ -102,6 +102,15 @@ export class ListParagraph implements OnInit {
     createMenu(paragraphId: string) {
         return [
             {
+                label: 'View details',
+                icon: 'pi pi-eye',
+                command: () => {
+                    this.router.navigate([
+                        'paragraph/details/:paragraphId'.replace(':paragraphId', paragraphId),
+                    ]);
+                }
+            },
+            {
                 label: 'Edit',
                 icon: 'pi pi-pencil',
                 command: () => {

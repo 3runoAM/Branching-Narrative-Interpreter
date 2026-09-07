@@ -43,8 +43,6 @@ export class ListOrphanChoices {
             const search = new OrphanChoicesByStorySearchDTO(this.storyId, this.currentOrphanChoicesPage);
             if (this.searchNumber() && this.searchNumber().valueOf() > 0) search.searchNumber = this.searchNumber();
 
-            console.log('Searching orphan choices with:', search);
-
             this.paragraphService.searchOrphanChoicesByStoryId(search).subscribe({
                 next: (res) => {
                     this.orphanChoicesPageData.set(res);

@@ -6,7 +6,7 @@ import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-va
 import { ParagraphDTO } from '../../../dto/paragraph-dto';
 import { ChoiceDTO } from '../../../dto/choice-dto';
 import { Type } from '../../../enum/type';
-import { ChoiceFormComponent } from '../choices-form/choice-form';
+import { ChoiceFormComponent } from '../../choice/choices-form/choice-form';
 import { AsRxFormGroup } from '../../../pipes/asRxFormGroup';
 import { InputText } from 'primeng/inputtext';
 import { Fluid } from 'primeng/fluid';

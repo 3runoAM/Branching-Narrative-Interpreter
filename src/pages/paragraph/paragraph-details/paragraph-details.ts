@@ -1,0 +1,79 @@
+import { Component, OnInit } from '@angular/core';
+import { ParagraphService } from '../../../service/paragraph.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ParagraphDTO } from '../../../dto/paragraph-dto';
+import { ButtonDirective } from 'primeng/button';
+import { ConfirmationService } from 'primeng/api';
+import { FeedbackMessageService } from '../../../service/feedback-message.service';
+
+@Component({
+    selector: 'paragraph-details',
+    templateUrl: './paragraph-details.html',
+    standalone: true,
+    imports: [ButtonDirective],
+})
+export class ParagraphDetails implements OnInit {
+    paragraphId?: string;
+    paragraph?: ParagraphDTO;
+
+    constructor(
+        private paragraphService: ParagraphService,
+        private feedbackMessageService: FeedbackMessageService,
+        private confirmationService: ConfirmationService,
+        private route: ActivatedRoute,
+        private router: Router
+    ) {}
+
+    ngOnInit() {
+        this.loadParagraphDetails();
+    }
+
+    loadParagraphDetails() {
+        this.paragraphId = this.route.snapshot.paramMap.get('paragraphId');
+        if (this.paragraphId) {
+            this.paragraphService.getParagraphById(this.paragraphId).subscribe({
+                next: (res) => {
+                    this.paragraph = res;
+                },
+                error: (err) => {
+                    console.error('Error loading paragraph details:', err);
+                },
+            });
+        }
+    }
+
+    edit() {
+        if (this.paragraphId) {
+            this.router.navigate([
+                '/paragraph/form/:paragraphId'.replace(':paragraphId', this.paragraphId),
+            ]);
+        }
+    }
+
+    deleteParagraph() {
+        this.paragraphService.deleteParagraph(this.paragraphId!).subscribe({
+            next: () => {
+                this.feedbackMessageService.showSuccessResponse(
+                    'Success',
+                    'Paragraph deleted successfully',
+                );
+                this.router.navigate(['/paragraph/list']);
+            },
+            error: (err) => {
+                this.feedbackMessageService.showErrorsResponse("Error deleting paragraph", err);
+            },
+        });
+    }
+
+    confirmDeletion() {
+        if (this.paragraphId) {
+            this.confirmationService.confirm({
+                message: 'Are you sure you want to delete this paragraph?',
+                header: 'Confirm Delete',
+                icon: 'pi pi-exclamation-triangle',
+                accept: () => this.deleteParagraph(),
+            });
+        }
+    }
+
+}
