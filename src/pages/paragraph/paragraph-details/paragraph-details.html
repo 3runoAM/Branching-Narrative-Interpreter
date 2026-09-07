@@ -1,0 +1,24 @@
+<div class="p-10 flex flex-col gap-y-12 items-center">
+    <div class="flex flex-col items-center gap-y-4">
+        <h1>Paragraph {{ paragraph.paragraphNumber }}</h1>
+        <p>{{ paragraph.type }}</p>
+    </div>
+
+    <div class="bg-blue-950 p-4 rounded-lg">
+        <p class="text-justify">{{ paragraph.description }}</p>
+    </div>
+
+    <ul class="flex flex-col gap-y-4">
+        @for (choice of paragraph.choices; track choice) {
+            <li class="flex flex-row gap-x-4 items-center">
+                <p>{{ choice.destinationNumber }}</p>
+                <p>{{ choice.description }}</p>
+            </li>
+        }
+    </ul>
+
+    <div class="flex flex-row gap-x-4">
+        <button pButton type="button" (click)="edit()">Edit</button>
+        <button pButton type="button" (click)="confirmDeletion()">Delete</button>
+    </div>
+</div>
