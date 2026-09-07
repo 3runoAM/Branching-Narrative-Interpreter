@@ -11,13 +11,23 @@ import { ConfirmationService, MenuItem } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
 import { FormsModule } from '@angular/forms';
 import { InputText } from 'primeng/inputtext';
-import { PlusCircle, Search } from '@primeicons/angular';
+import { PlusCircle, Search, Pencil } from '@primeicons/angular';
 
 @Component({
     selector: 'app-list-paragraph',
     standalone: true,
     templateUrl: './list-paragraph.html',
-    imports: [Table, Menu, MenuModule, ButtonDirective, FormsModule, InputText, Search, PlusCircle],
+    imports: [
+        Table,
+        Menu,
+        MenuModule,
+        ButtonDirective,
+        FormsModule,
+        InputText,
+        Search,
+        PlusCircle,
+        Pencil,
+    ],
 })
 export class ListParagraph implements OnInit {
     @Input()
@@ -94,15 +104,18 @@ export class ListParagraph implements OnInit {
             {
                 label: 'Edit',
                 icon: 'pi pi-pencil',
-                command: () =>
+                command: () => {
                     this.router.navigate([
                         'paragraph/form/:paragraphId'.replace(':paragraphId', paragraphId),
-                    ]),
+                    ]);
+                },
             },
             {
                 label: 'Delete',
                 icon: 'pi pi-trash',
-                command: () => this.confirmDeletion(paragraphId),
+                command: () => {
+                    this.confirmDeletion(paragraphId);
+                },
             },
         ];
     }
