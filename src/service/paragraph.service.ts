@@ -30,8 +30,8 @@ export class ParagraphService {
         );
     }
 
-    searchOrphanChoicesByStoryId(searchDTO: OrphanChoicesByStorySearchDTO): Observable<PageableResultDTO<Number>> {
-        return this.http.post<PageableResultDTO<Number>>(
+    searchOrphanChoicesByStoryId(searchDTO: OrphanChoicesByStorySearchDTO): Observable<PageableResultDTO<number>> {
+        return this.http.post<PageableResultDTO<number>>(
             `${this.baseUrl}/${searchDTO.storyId}/orphan`,
             searchDTO,
         );
