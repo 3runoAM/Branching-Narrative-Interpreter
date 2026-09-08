@@ -1,20 +1,21 @@
-<div [formGroup]="choiceForm" class="flex flex-col gap-y-12">
+<div [formGroup]="choiceForm" class="flex flex-col gap-y-4 bg-blue-950 p-4 rounded-lg">
     <div class="flex flex-col gap-y-4">
-        <label for="destinationName">Destination Number</label>
-        <input pInputText formControlName="destinationNumber" id="destinationNumber" placeholder="Choice">
-        <small class="validationError">{{ choiceForm.controls['destinationNumber']["errorMessage"] }} </small>
-    </div>
+        <div class="flex flex-col gap-y-1 max-w-99">
+            <label for="destinationName">Destination</label>
+            <small class="validationError">{{ choiceForm.controls['destinationNumber']["errorMessage"] }} </small>
+            <input pInputText formControlName="destinationNumber" id="destinationNumber" placeholder="Choice">
+        </div>
 
-    <div class="flex flex-col gap-y-4">
-        <label for="description">Description</label>
-        <textarea pTextarea formControlName="description" id="description" placeholder="Description"></textarea>
-        <small class="validationError">{{ choiceForm.controls['description']["errorMessage"] }} </small>
+        <div class="flex flex-col gap-y-1 w-full">
+            <label for="description">Description</label>
+            <small class="validationError">{{ choiceForm.controls['description']["errorMessage"] }} </small>
+            <textarea pTextarea formControlName="description" id="description" placeholder="Description"></textarea>
+        </div>
     </div>
 
     <div class="flex flex-row gap-x-4">
-        <button pButton type="button" (click)="removeChoice()" [disabled]="!canRemove">Remove</button>
-        <button pButton type="button" (click)="addRequirements()" [disabled]="!canAddRequirements()">Add requirement
-        </button>
+        <button pButton type="button" (click)="addRequirements()" [disabled]="!canAddRequirements()">Add requirement</button>
+        <button pButton type="button" severity="danger" (click)="removeChoice()" [disabled]="!canRemove">Remove</button>
     </div>
 
     <div formArrayName="requirements" class="flex flex-col gap-y-4">
