@@ -1,5 +1,5 @@
 <p-fluid>
-    <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="p-10 flex flex-col gap-y-12">
+    <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="p-10 flex flex-col gap-y-5">
         <div>
             <label>Number</label>
             <input pInputText formControlName="paragraphNumber" class="border border-b-black">
@@ -18,20 +18,29 @@
         </div>
 
         @if (showChoices) {
-            <div formArrayName="choices" class="flex flex-col gap-y-4">
-                <h3 class="text-lg font-bold">Choices</h3>
+            <div formArrayName="choices" class="flex flex-col gap-y-10">
+                <div class="flex flex-col gap-y-4">
+                    <h3 class="text-lg font-bold">Choices</h3>
+                    <button pButton type="button" label="Salvar" icon="pi pi-check" (click)="addChoice()"
+                            [disabled]="!canAddChoices()">New Choice
+                    </button>
+                </div>
+
                 @for (choice of choices.controls; track $index) {
-                    <app-choice-form [choiceForm]="choice | asRxFormGroup"
-                                     (removeChoiceEvent)="removeChoice($index)"
-                                     [canAdd]="canAddChoices()"
-                                     [canRemove]="canRemoveChoices()"
-                    ></app-choice-form>
+                    <div class="flex flex-col">
+                        <app-choice-form [choiceForm]="choice | asRxFormGroup"
+                                         (removeChoiceEvent)="removeChoice($index)"
+                                         [canAdd]="canAddChoices()"
+                                         [canRemove]="canRemoveChoices()"
+                        ></app-choice-form>
+                    </div>
                 }
-                <button pButton type="button" label="Salvar" icon="pi pi-check" (click)="addChoice()"
-                        [disabled]="!canAddChoices()">New Choice
-                </button>
             </div>
         }
-        <button pButton class="p-4 bg-emerald-600" type="submit" [disabled]="creationForm.invalid">Submit</button>
+
+        <div class="flex gap-x-4">
+            <button pButton class="p-4" type="submit" [disabled]="creationForm.invalid">Create</button>
+            <button pButton class="p-4" severity="danger" type="button" (click)="cancel()">Cancel</button>
+        </div>
     </form>
 </p-fluid>
