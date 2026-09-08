@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-10 items-center p-5">
+<div class="flex flex-col gap-5 items-center p-5">
     <div class="flex flex-col gap-2 items-center">
         <h1>{{ storyDashboard().title }}</h1>
         <p-accordion value="0">
@@ -10,17 +10,17 @@
     </div>
 
     <div class="flex gap-4 justify-center">
-        <div class="flex flex-col items-center">
+        <div class="flex flex-col items-center gap-y-2">
             <a routerLink="all" routerLinkActive="active">Paragraphs</a>
             <p>{{ storyDashboard().paragraphCount }}</p>
         </div>
 
-        <div class="flex flex-col items-center">
+        <div class="flex flex-col items-center gap-y-2">
             <a routerLink="orphan" routerLinkActive="active">Orphan Choices</a>
             <p>{{ storyDashboard().orphanChoicesCount }}</p>
         </div>
 
-        <div class="flex flex-col items-center">
+        <div class="flex flex-col items-center gap-y-2">
             <p routerLink="items" routerLinkActive="active">Items</p>
             <p>{{ storyDashboard().itemCount }}</p>
         </div>
