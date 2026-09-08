@@ -5,23 +5,25 @@ import { ParagraphDTO } from '../../../dto/paragraph-dto';
 import { ButtonDirective } from 'primeng/button';
 import { ConfirmationService } from 'primeng/api';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
+import { OrganizationChart, OrgChartNode } from 'primeng/organizationchart';
 
 @Component({
     selector: 'paragraph-details',
     templateUrl: './paragraph-details.html',
     standalone: true,
-    imports: [ButtonDirective],
+    imports: [ButtonDirective, OrganizationChart],
 })
 export class ParagraphDetails implements OnInit {
     paragraphId?: string;
     paragraph?: ParagraphDTO;
+    paragraphChart?: OrgChartNode[];
 
     constructor(
         private paragraphService: ParagraphService,
         private feedbackMessageService: FeedbackMessageService,
         private confirmationService: ConfirmationService,
         private route: ActivatedRoute,
-        private router: Router
+        private router: Router,
     ) {}
 
     ngOnInit() {
@@ -34,6 +36,7 @@ export class ParagraphDetails implements OnInit {
             this.paragraphService.getParagraphById(this.paragraphId).subscribe({
                 next: (res) => {
                     this.paragraph = res;
+                    this.paragraphChart = this.createParagraphChart();
                 },
                 error: (err) => {
                     console.error('Error loading paragraph details:', err);
@@ -60,7 +63,7 @@ export class ParagraphDetails implements OnInit {
                 this.router.navigate(['/paragraph/list']);
             },
             error: (err) => {
-                this.feedbackMessageService.showErrorsResponse("Error deleting paragraph", err);
+                this.feedbackMessageService.showErrorsResponse('Error deleting paragraph', err);
             },
         });
     }
@@ -76,4 +79,15 @@ export class ParagraphDetails implements OnInit {
         }
     }
 
+    createParagraphChart() {
+        return [{
+            key: '0',
+            label: `${this.paragraph?.paragraphNumber}`,
+            children:
+                this.paragraph?.choices?.map((choice, index) => ({
+                    key: '0-0',
+                    label: `${choice.destinationNumber}`,
+                })) || [],
+        }];
+    }
 }
