@@ -13,7 +13,6 @@ import { FORM_MESSAGES } from '../utils/formMessages';
 
 export class ParagraphDTO {
     @prop()
-    @required({ message: FORM_MESSAGES.storyId.required })
     storyId: string;
 
     @prop()
