@@ -1,10 +1,10 @@
 <p-fluid>
-    <div class="flex flex-col gap-4 items-center p-5">
-        <form [formGroup]="creationForm" class="w-96" (ngSubmit)="confirmation()">
+    <div class="flex flex-col gap-4 p-10 w-full">
+        <form [formGroup]="creationForm" class="w-full" (ngSubmit)="confirmation()">
             <div>
                 <label for="paragraphNumber">Title</label>
-                <input pInputText formControlName="paragraphNumber" id="paragraphNumber" type="text" maxlength="100">
-                <small class="validationError">{{ creationForm.controls['paragraphNumber']["errorMessage"] }} </small>
+                <input pInputText formControlName="title" id="paragraphNumber" type="text" maxlength="100">
+                <small class="validationError">{{ creationForm.controls['title']["errorMessage"] }} </small>
             </div>
 
             <div>
@@ -13,12 +13,11 @@
                 <small class="validationError">{{ creationForm.controls['plot']["errorMessage"] }} </small>
             </div>
 
-            <p-button-group>
-                <div class="flex gap-2 w-full">
-                    <button pButton type="submit" severity="success" class="w-full" [disabled]="creationForm.invalid">Save Story</button>
-                    <button pButton type="button" severity="danger" class="w-full" (click)="cancelForm()">Cancel</button>
-                </div>
-            </p-button-group>
+
+            <div class="flex gap-2 w-full">
+                <button pButton type="submit" severity="success" class="w-full" [disabled]="creationForm.invalid">Save Story</button>
+                <button pButton type="button" severity="danger" class="w-full" (click)="cancelForm()">Cancel</button>
+            </div>
         </form>
     </div>
 </p-fluid>
