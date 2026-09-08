@@ -181,4 +181,12 @@ export class ParagraphForm {
             });
         }
     }
+
+    cancel() {
+        if (this.storyId) {
+            this.router.navigate(['/stories/:storyId'.replace(':storyId', this.storyId!.toString())]);
+        } else {
+            this.router.navigate(['/stories']);
+        }
+    }
 }
