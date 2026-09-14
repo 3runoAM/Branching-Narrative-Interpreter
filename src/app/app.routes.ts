@@ -8,6 +8,7 @@ import { ListParagraph } from '../pages/story/list-paragraph/list-paragraph';
 import { ListOrphanChoices } from '../pages/story/list-orphan-choices/list-orphan-choices';
 import { ParagraphForm } from '../pages/paragraph/paragraph-form/paragraph-form';
 import { ParagraphDetails } from '../pages/paragraph/paragraph-details/paragraph-details';
+import { ListItems } from '../pages/story/list-items/list-items';
 
 export const routes: Routes = [
     {
@@ -50,6 +51,10 @@ export const routes: Routes = [
                     {
                         path: 'orphan',
                         component: ListOrphanChoices
+                    },
+                    {
+                        path: 'items',
+                        component: ListItems
                     }
                 ]
             },
