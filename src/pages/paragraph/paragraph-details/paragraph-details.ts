@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ParagraphService } from '../../../service/paragraph.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ParagraphDTO } from '../../../dto/paragraph-dto';
@@ -15,7 +15,7 @@ import { OrganizationChart, OrgChartNode } from 'primeng/organizationchart';
 })
 export class ParagraphDetails implements OnInit {
     paragraphId?: string;
-    paragraph?: ParagraphDTO;
+    paragraph? = signal<ParagraphDTO>(new ParagraphDTO());
     paragraphChart?: OrgChartNode[];
 
     constructor(
@@ -35,7 +35,7 @@ export class ParagraphDetails implements OnInit {
         if (this.paragraphId) {
             this.paragraphService.getParagraphById(this.paragraphId).subscribe({
                 next: (res) => {
-                    this.paragraph = res;
+                    this.paragraph.set(res);
                     this.paragraphChart = this.createParagraphChart();
                 },
                 error: (err) => {
@@ -82,9 +82,9 @@ export class ParagraphDetails implements OnInit {
     createParagraphChart() {
         return [{
             key: '0',
-            label: `${this.paragraph?.paragraphNumber}`,
+            label: `${this.paragraph()?.paragraphNumber}`,
             children:
-                this.paragraph?.choices?.map((choice, index) => ({
+                this.paragraph()?.choices?.map((choice, index) => ({
                     key: '0-0',
                     label: `${choice.destinationNumber}`,
                 })) || [],
