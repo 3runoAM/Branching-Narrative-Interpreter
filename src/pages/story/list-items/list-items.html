@@ -1,0 +1,35 @@
+<div class="text-center w-full flex flex-col gap-4 p-10">
+
+    <h3>Items</h3>
+
+    <p-table [value]="itemsPageData().data" stripedRows size="large" [paginator]="true"
+             [rows]="itemsPageData().pageSize"
+             [totalRecords]="itemsPageData().elementCount"
+             [lazy]="true" [rowHover]="true" (onPage)="goToItemsPage($event)">
+        <ng-template #header>
+            <tr>
+                <th>Name</th>
+                <th>Tag group</th>
+                <th>Prefix</th>
+            </tr>
+        </ng-template>
+
+        <ng-template #body let-minimalItem>
+            <tr>
+                <td>{{minimalItem.name}}</td>
+                <td>{{minimalItem.tagGroup}}</td>
+                @if (minimalItem.prefix) {
+                    <td>{{minimalItem.prefix}}</td>
+                } @else {
+                    <td> - </td>
+                }
+            </tr>
+        </ng-template>
+
+        <ng-template #emptymessage>
+            <tr>
+                <td colspan="4">No items found</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
