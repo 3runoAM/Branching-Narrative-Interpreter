@@ -4,7 +4,7 @@
         <p-accordion value="0">
             <p-accordion-panel value="0">
                 <p-accordion-header><p>Show plot...</p></p-accordion-header>
-                <p-accordion-content><p class="text-justify">{{ storyDashboard().plot }}</p></p-accordion-content>
+                <p-accordion-content><div class="text-justify" [innerHTML]="storyDashboard().plot"></div></p-accordion-content>
             </p-accordion-panel>
         </p-accordion>
     </div>
