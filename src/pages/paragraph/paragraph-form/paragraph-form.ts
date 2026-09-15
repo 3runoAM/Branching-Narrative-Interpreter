@@ -16,6 +16,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ParagraphService } from '../../../service/paragraph.service';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { RequirementDTO } from '../../../dto/requirement-dto';
+import { Editor } from 'primeng/editor';
 
 @Component({
     selector: 'app-paragraph-form',
@@ -28,6 +29,7 @@ import { RequirementDTO } from '../../../dto/requirement-dto';
         Fluid,
         Select,
         ButtonDirective,
+        Editor,
     ],
     providers: [RxFormBuilder],
     templateUrl: './paragraph-form.html',
@@ -159,10 +161,16 @@ export class ParagraphForm {
     submitForm() {
         if (this.paragraphId) {
             const updateParagraph = this.creationForm.getRawValue() as ParagraphDTO;
+            updateParagraph.storyId = this.storyId;
             this.paragraphService.updateParagraph(this.paragraphId, updateParagraph).subscribe({
                 next: (res) => {
-                    this.feedbackService.showSuccessResponse('Success','Paragraph updated successfully');
-                    this.router.navigate(['/stories/:storyId'.replace(':storyId', this.storyId!.toString())]);
+                    this.feedbackService.showSuccessResponse(
+                        'Success',
+                        'Paragraph updated successfully',
+                    );
+                    this.router.navigate([
+                        '/stories/:storyId'.replace(':storyId', this.storyId!.toString()),
+                    ]);
                 },
                 error: (error) => {
                     this.feedbackService.showErrorsResponse('Error', 'Failed to update paragraph');
@@ -170,10 +178,16 @@ export class ParagraphForm {
             });
         } else {
             const creationParagraphDTO = this.creationForm.getRawValue() as ParagraphDTO;
+            creationParagraphDTO.storyId = this.storyId;
             this.paragraphService.createParagraph(creationParagraphDTO).subscribe({
                 next: (res) => {
-                    this.feedbackService.showSuccessResponse('Success','Paragraph created successfully',);
-                    this.router.navigate(['/stories/:storyId'.replace(':storyId', this.storyId!.toString())]);
+                    this.feedbackService.showSuccessResponse(
+                        'Success',
+                        'Paragraph created successfully',
+                    );
+                    this.router.navigate([
+                        '/stories/:storyId'.replace(':storyId', this.storyId!.toString()),
+                    ]);
                 },
                 error: (error) => {
                     this.feedbackService.showErrorsResponse('Error', 'Failed to create paragraph');
@@ -184,7 +198,9 @@ export class ParagraphForm {
 
     cancel() {
         if (this.storyId) {
-            this.router.navigate(['/stories/:storyId'.replace(':storyId', this.storyId!.toString())]);
+            this.router.navigate([
+                '/stories/:storyId'.replace(':storyId', this.storyId!.toString()),
+            ]);
         } else {
             this.router.navigate(['/stories']);
         }
