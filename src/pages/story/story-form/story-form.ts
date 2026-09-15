@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Fluid } from 'primeng/fluid';
 import { StoryService } from '../../../service/story.service';
 import { RxFormBuilder, RxFormGroup, RxReactiveFormsModule } from '@rxweb/reactive-form-validators';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CreateStoryDTO } from '../../../dto/create-story-dto';
 import { InputText } from 'primeng/inputtext';
 import { ButtonDirective } from 'primeng/button';
@@ -13,6 +13,7 @@ import { InputGroup } from 'primeng/inputgroup';
 import { UpdateStoryDTO } from '../../../dto/update-story-dto';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { ConfirmationService } from 'primeng/api';
+import { EditorModule } from 'primeng/editor';
 
 @Component({
     standalone: true,
@@ -27,6 +28,8 @@ import { ConfirmationService } from 'primeng/api';
         ReactiveFormsModule,
         ButtonGroup,
         InputGroup,
+        EditorModule,
+        FormsModule,
     ],
     providers: [RxFormBuilder],
 })
@@ -68,17 +71,11 @@ export class StoryFormComponent implements OnInit {
                 storyUpdateForm.id = this.id;
                 this.storyService.update(storyUpdateForm).subscribe({
                     next: (res) => {
-                        this.feedbackMessageService.showSuccessResponse(
-                            'Success',
-                            'Story updated successfully',
-                        );
+                        this.feedbackMessageService.showSuccessResponse('Success','Story updated successfully');
                         this.router.navigate(['/stories']);
                     },
                     error: (err) => {
-                        this.feedbackMessageService.showErrorsResponse(
-                            'Error updating story',
-                            err,
-                        );
+                        this.feedbackMessageService.showErrorsResponse('Error updating story', err);
                     },
                 });
             } else {
@@ -92,10 +89,7 @@ export class StoryFormComponent implements OnInit {
                         this.router.navigate(['/stories']);
                     },
                     error: (err) => {
-                        this.feedbackMessageService.showErrorsResponse(
-                            'Error creating story',
-                            err,
-                        );
+                        this.feedbackMessageService.showErrorsResponse('Error creating story', err);
                     },
                 });
             }
