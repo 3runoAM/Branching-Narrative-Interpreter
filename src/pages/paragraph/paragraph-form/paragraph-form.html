@@ -8,13 +8,26 @@
 
         <div>
             <label>Description</label>
-            <textarea pInputText formControlName="description" class="border border-b-black"></textarea>
+            <p-editor formControlName="description" [style]="{'height':'320px'}">
+                <ng-template #header>
+                        <span class="ql-formats">
+                            <button type="button" class="ql-bold" aria-label="Bold"></button>
+                            <button type="button" class="ql-italic" aria-label="Italic"></button>
+                            <button type="button" class="ql-underline" aria-label="Underline"></button>
+                            <button type="button" class="ql-strike" aria-label="Strike"></button>
+                            <select class="ql-color" aria-label="Text Color"></select>
+                            <select class="ql-background" aria-label="Background Color"></select>,
+                            <button class="ql-clean" aria-label="Remove Formatting"></button>
+                        </span>
+                </ng-template>
+            </p-editor>
             <small class="validationError">{{ creationForm.controls['description']["errorMessage"] }} </small>
         </div>
 
         <div>
             <label>Type</label>
-            <p-select formControlName="type" placeholder="Select a type" [options]="types" optionLabel="label" optionValue="value"></p-select>
+            <p-select formControlName="type" placeholder="Select a type" [options]="types" optionLabel="label"
+                      optionValue="value"></p-select>
         </div>
 
         @if (showChoices) {
