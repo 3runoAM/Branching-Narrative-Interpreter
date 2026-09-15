@@ -5,7 +5,7 @@
     </div>
 
     <div class="bg-blue-950 p-4 rounded-lg">
-        <p class="text-justify">{{ paragraph().description }}</p>
+        <p class="text-justify" [innerHTML]="paragraph().description"></p>
     </div>
 
     <ul class="flex flex-col gap-y-4">
