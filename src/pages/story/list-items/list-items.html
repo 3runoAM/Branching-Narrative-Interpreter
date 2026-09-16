@@ -1,6 +1,15 @@
 <div class="text-center w-full flex flex-col gap-4 p-10">
 
-    <h3>Items</h3>
+    <div class="flex flex-col gap-4 items-center p-5">
+        <h2>Items</h2>
+
+        <div class="flex">
+            <input pInputText type="text" placeholder="Search by name..." [(ngModel)]="searchTerm" />
+            <button pButton type="button" (click)="searchItems()">
+                <svg data-p-icon="search" />
+            </button>
+        </div>
+    </div>
 
     <p-table [value]="itemsPageData().data" stripedRows size="large" [paginator]="true"
              [rows]="itemsPageData().pageSize"
