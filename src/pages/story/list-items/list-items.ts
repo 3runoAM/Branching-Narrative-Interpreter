@@ -7,16 +7,22 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ItemByStoryIdSearchDTO } from '../../../dto/item-by-storyId-search-dto';
 import { ItemService } from '../../../service/item.service';
 import { Table } from 'primeng/table';
+import { ButtonDirective } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Search } from '@primeicons/angular';
 
 @Component({
     standalone: true,
     templateUrl: '../list-items/list-items.html',
     selector: 'app-list-items',
-    imports: [Table],
+    imports: [Table, ButtonDirective, InputText, ReactiveFormsModule, FormsModule, Search],
 })
 export class ListItems implements OnInit {
     @Input()
     storyId?: string;
+
+    searchTerm = signal<string>('');
 
     itemsPageData = signal<PageableResultDTO<MinimalItemDTO>>(
         new PageableResultDTO<MinimalItemDTO>(),
@@ -39,16 +45,16 @@ export class ListItems implements OnInit {
 
     searchItems() {
         if (this.storyId) {
-            const searchDTO = new ItemByStoryIdSearchDTO(this.storyId, this.currentItemsPage);
+            const searchDTO = new ItemByStoryIdSearchDTO(
+                this.storyId,
+                this.searchTerm(),
+                this.currentItemsPage,
+            );
 
             this.itemService.searchItemsByStoryId(searchDTO).subscribe({
                 next: (res) => {
                     this.itemsPageData.set(res);
-                    console.log(res);
-                    this.feedbackMessageService.showSuccessResponse(
-                        'Success',
-                        'Items loaded successfully',
-                    );
+                    this.feedbackMessageService.showSuccessResponse('Success','Items loaded successfully');
                 },
                 error: (err) => {
                     this.feedbackMessageService.showErrorsResponse('Error loading  items', err);
