@@ -2,7 +2,7 @@ import { Component, Input, OnInit, signal } from '@angular/core';
 import { PageableResultDTO } from '../../../dto/pageable-result-dto';
 import { MinimalItemDTO } from '../../../dto/minimal-item-dto';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService, MenuItem } from 'primeng/api';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ItemByStoryIdSearchDTO } from '../../../dto/item-by-storyId-search-dto';
 import { ItemService } from '../../../service/item.service';
@@ -11,12 +11,13 @@ import { ButtonDirective } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Search } from '@primeicons/angular';
+import { Menu } from 'primeng/menu';
 
 @Component({
     standalone: true,
     templateUrl: '../list-items/list-items.html',
     selector: 'app-list-items',
-    imports: [Table, ButtonDirective, InputText, ReactiveFormsModule, FormsModule, Search],
+    imports: [Table, ButtonDirective, InputText, ReactiveFormsModule, FormsModule, Search, Menu],
 })
 export class ListItems implements OnInit {
     @Input()
@@ -28,6 +29,8 @@ export class ListItems implements OnInit {
         new PageableResultDTO<MinimalItemDTO>(),
     );
     currentItemsPage: number = 1;
+
+    optionsMenuItems: MenuItem[] = [];
 
     constructor(
         private itemService: ItemService,
@@ -54,7 +57,10 @@ export class ListItems implements OnInit {
             this.itemService.searchItemsByStoryId(searchDTO).subscribe({
                 next: (res) => {
                     this.itemsPageData.set(res);
-                    this.feedbackMessageService.showSuccessResponse('Success','Items loaded successfully');
+                    this.feedbackMessageService.showSuccessResponse(
+                        'Success',
+                        'Items loaded successfully',
+                    );
                 },
                 error: (err) => {
                     this.feedbackMessageService.showErrorsResponse('Error loading  items', err);
@@ -66,5 +72,54 @@ export class ListItems implements OnInit {
     goToItemsPage($event) {
         this.currentItemsPage = $event.first / $event.rows + 1;
         this.searchItems();
+    }
+
+    openOptionsMenu($event, minimalItemDTO: MinimalItemDTO, menu: Menu) {
+        this.optionsMenuItems = this.createMenu(minimalItemDTO.id);
+        menu.toggle($event);
+    }
+
+    createMenu(itemId: string) {
+        return [
+            {
+                label: 'View details',
+                icon: 'pi pi-eye',
+                command: () => {
+                    this.router.navigate([
+                        'item/details/:itemId'.replace(':itemId', itemId),
+                    ]);
+                },
+            },
+            {
+                label: 'Delete',
+                icon: 'pi pi-trash',
+                command: () => {
+                    this.confirmDeletion(itemId);
+                },
+            },
+        ];
+    }
+
+    confirmDeletion(itemId: string) {
+        this.confirmationService.confirm({
+            message: 'Are you sure you want to delete this paragraph?',
+            accept: () => {
+                this.itemService.deleteItem(itemId).subscribe({
+                    next: () => {
+                        this.feedbackMessageService.showSuccessResponse(
+                            'Success',
+                            'Paragraph deleted successfully',
+                        );
+                        this.searchItems();
+                    },
+                    error: (err) => {
+                        this.feedbackMessageService.showErrorsResponse(
+                            'Error deleting paragraph',
+                            err,
+                        );
+                    },
+                });
+            },
+        });
     }
 }
