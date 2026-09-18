@@ -9,6 +9,7 @@ import { ListOrphanChoices } from '../pages/story/list-orphan-choices/list-orpha
 import { ParagraphForm } from '../pages/paragraph/paragraph-form/paragraph-form';
 import { ParagraphDetails } from '../pages/paragraph/paragraph-details/paragraph-details';
 import { ListItems } from '../pages/story/list-items/list-items';
+import { ItemDetails } from '../pages/item/item-details/items-details';
 
 export const routes: Routes = [
     {
@@ -69,6 +70,10 @@ export const routes: Routes = [
             {
                 path: 'paragraph/details/:paragraphId',
                 component: ParagraphDetails,
+            },
+            {
+                path: 'item/details/:itemId',
+                component: ItemDetails,
             }
         ],
     },
