@@ -6,12 +6,20 @@ import { ButtonDirective } from 'primeng/button';
 import { ConfirmationService } from 'primeng/api';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { OrganizationChart, OrgChartNode } from 'primeng/organizationchart';
+import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'primeng/accordion';
 
 @Component({
     selector: 'paragraph-details',
     templateUrl: './paragraph-details.html',
     standalone: true,
-    imports: [ButtonDirective, OrganizationChart],
+    imports: [
+        ButtonDirective,
+        OrganizationChart,
+        Accordion,
+        AccordionContent,
+        AccordionHeader,
+        AccordionPanel,
+    ],
 })
 export class ParagraphDetails implements OnInit {
     paragraphId?: string;
@@ -39,7 +47,7 @@ export class ParagraphDetails implements OnInit {
                     this.paragraphChart = this.createParagraphChart();
                 },
                 error: (err) => {
-                    console.error('Error loading paragraph details:', err);
+                    this.feedbackMessageService.showErrorsResponse('Error loading paragraph details', err);
                 },
             });
         }
@@ -80,14 +88,16 @@ export class ParagraphDetails implements OnInit {
     }
 
     createParagraphChart() {
-        return [{
-            key: '0',
-            label: `${this.paragraph()?.paragraphNumber}`,
-            children:
-                this.paragraph()?.choices?.map((choice, index) => ({
-                    key: '0-0',
-                    label: `${choice.destinationNumber}`,
-                })) || [],
-        }];
+        return [
+            {
+                key: '0',
+                label: `${this.paragraph()?.paragraphNumber}`,
+                children:
+                    this.paragraph()?.choices?.map((choice, index) => ({
+                        key: '0-0',
+                        label: `${choice.destinationNumber}`,
+                    })) || [],
+            },
+        ];
     }
 }

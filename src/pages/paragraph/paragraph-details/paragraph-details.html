@@ -5,7 +5,12 @@
     </div>
 
     <div class="bg-blue-950 p-4 rounded-lg">
-        <p class="text-justify" [innerHTML]="paragraph().description"></p>
+        <p-accordion value="0">
+            <p-accordion-panel value="0">
+                <p-accordion-header><p>Show description...</p></p-accordion-header>
+                <p-accordion-content><div class="text-justify" [innerHTML]="paragraph().description"></div></p-accordion-content>
+            </p-accordion-panel>
+        </p-accordion>
     </div>
 
     <ul class="flex flex-col gap-y-4">
