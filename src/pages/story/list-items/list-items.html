@@ -20,6 +20,7 @@
                 <th>Name</th>
                 <th>Tag group</th>
                 <th>Prefix</th>
+                <th>Actions</th>
             </tr>
         </ng-template>
 
@@ -32,6 +33,11 @@
                 } @else {
                     <td> - </td>
                 }
+                <td>
+                    <p-menu #optionsMenu [popup]="true" [model]="optionsMenuItems" appendTo="body"></p-menu>
+                    <button pButton type="button"
+                            (click)="openOptionsMenu($event, minimalItem, optionsMenu)">Options</button>
+                </td>
             </tr>
         </ng-template>
 
