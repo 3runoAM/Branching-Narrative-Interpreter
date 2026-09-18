@@ -46,12 +46,6 @@ export class ListStoriesPage implements OnInit {
         this.search();
     }
 
-    onSearchTermChange(value: string) {
-        this.searchTerm.set(value);
-        this.resetPage();
-        this.search();
-    }
-
     search() {
         const searchDTO = new SearchDTO(this.searchTerm(), this.currentPage);
         this.storyService.search(searchDTO).subscribe({

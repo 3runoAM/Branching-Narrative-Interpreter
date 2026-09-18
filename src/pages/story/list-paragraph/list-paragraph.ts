@@ -56,11 +56,6 @@ export class ListParagraph implements OnInit {
         this.searchParagraphs();
     }
 
-    onSearchTermChange(value: string) {
-        this.searchTerm.set(value);
-        this.searchParagraphs();
-    }
-
     newParagraph() {
         this.router.navigate([`/paragraph/form`], {
             state: { storyId: this.storyId },
