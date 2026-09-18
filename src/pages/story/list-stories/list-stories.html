@@ -1,12 +1,16 @@
 <div class="flex flex-col gap-4 items-center p-5">
     <h1>Your Stories...</h1>
 
-    <div class="flex">
-        <input pInputText type="text" placeholder="Search by title..." [ngModel]="searchTerm()"
-               (ngModelChange)="onSearchTermChange($event)" />
-        <button pButton type="button" (click)="newStory()">
-            <svg data-p-icon="plus-circle" />
-        </button>
+    <div class="flex gap-1">
+        <input pInputText type="text" placeholder="Search by title..." [ngModel]="searchTerm()"/>
+        <div class="flex gap-1">
+            <button pButton type="button" (click)="newStory()">
+                <svg data-p-icon="plus-circle" />
+            </button>
+            <button pButton type="button" (click)="search()">
+                <svg data-p-icon="search" />
+            </button>
+        </div>
     </div>
 
     <div class="flex flex-col items-center gap-4">
