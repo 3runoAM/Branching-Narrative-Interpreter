@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { MinimalItemDTO } from '../dto/minimal-item-dto';
 import { ItemByStoryIdSearchDTO } from '../dto/item-by-storyId-search-dto';
+import { ItemDTO } from '../dto/item-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -13,7 +14,15 @@ export class ItemService {
 
     private readonly baseUrl = 'http://localhost:8081/item';
 
-    searchItemsByStoryId(searchDTO: ItemByStoryIdSearchDTO,): Observable<PageableResultDTO<MinimalItemDTO>> {
+    getItemById(ItemId: string): Observable<ItemDTO>{
+        return this.http.get<ItemDTO>(`${this.baseUrl}/${ItemId}`);
+    };
+
+    searchItemsByStoryId(searchDTO: ItemByStoryIdSearchDTO): Observable<PageableResultDTO<MinimalItemDTO>> {
         return this.http.post<PageableResultDTO<MinimalItemDTO>>(`${this.baseUrl}/${searchDTO.storyId}/all`,searchDTO);
+    }
+
+    deleteItem(itemId: string) {
+        return this.http.delete(`${this.baseUrl}/${itemId}`);
     }
 }
