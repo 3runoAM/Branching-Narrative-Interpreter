@@ -56,12 +56,25 @@ export class ItemDetails implements OnInit {
         }
     }
 
-    delete(){
+    delete() {
         this.itemService.deleteItem(this.itemId).subscribe({
             next: () => {
-                this.feedbackMessageService.showSuccessResponse('Success', 'Item deleted successfully.');
-                this.router.navigate(['stories/:storyId/items'.replace(':storyId', this.item()?.storyId || '')]);
-            }
-        })
+                this.feedbackMessageService.showSuccessResponse(
+                    'Success',
+                    'Item deleted successfully.',
+                );
+                this.router.navigate([
+                    'stories/:storyId/items'.replace(':storyId', this.item()?.storyId || ''),
+                ]);
+            },
+        });
+    }
+
+    edit() {
+        if (this.itemId) {
+            this.router.navigate([
+                '/item/form/:itemId'.replace(':itemId', this.itemId),
+            ]);
+        }
     }
 }
