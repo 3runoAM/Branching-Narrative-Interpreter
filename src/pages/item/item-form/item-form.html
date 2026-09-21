@@ -1,0 +1,57 @@
+<p-fluid>
+    <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="p-10 flex flex-col gap-y-5">
+        <div>
+            <label>Name</label>
+            <input pInputText formControlName="name" class="border border-b-black">
+            <small class="validationError">{{ creationForm.controls['name']["errorMessage"]}}</small>
+        </div>
+
+        <div>
+            <label>Description</label>
+            <p-editor formControlName="description" [style]="{'height':'320px'}">
+                <ng-template #header>
+                        <span class="ql-formats">
+                            <button type="button" class="ql-bold" aria-label="Bold"></button>
+                            <button type="button" class="ql-italic" aria-label="Italic"></button>
+                            <button type="button" class="ql-underline" aria-label="Underline"></button>
+                            <button type="button" class="ql-strike" aria-label="Strike"></button>
+                            <select class="ql-color" aria-label="Text Color"></select>
+                            <select class="ql-background" aria-label="Background Color"></select>,
+                            <button class="ql-clean" aria-label="Remove Formatting"></button>
+                        </span>
+                </ng-template>
+            </p-editor>
+            <small class="validationError">{{ creationForm.controls['description']["errorMessage"]}}</small>
+        </div>
+
+
+        <div>
+            <label>Prefix</label>
+            <input pInputText formControlName="prefix" class="border border-b-black">
+            <small class="validationError">{{ creationForm.controls['prefix']["errorMessage"]}}</small>
+        </div>
+
+        <div>
+            <label>Decimal Places</label>
+            <input pInputText formControlName="decimalPlaces" class="border border-b-black">
+            <small class="validationError">{{ creationForm.controls['decimalPlaces']["errorMessage"]}}</small>
+        </div>
+
+        <div>
+            <label>Tag group</label>
+            <input pInputText formControlName="tagGroup" class="border border-b-black">
+            <small class="validationError">{{ creationForm.controls['tagGroup']["errorMessage"] }}</small>
+        </div>
+
+        <div class="flex gap-2">
+            <button pButton type="submit">
+                @if (this.itemId) {
+                    Update item
+                } @else {
+                    Create item
+                }
+            </button>
+            <button pButton severity="danger" (click)="cancel()">Cancel</button>
+        </div>
+    </form>
+</p-fluid>
