@@ -47,5 +47,25 @@ export const FORM_MESSAGES = {
         required: 'Plot is required',
         notEmpty: 'Plot cannot be empty',
         maxLength: 'Plot cannot exceed 10k characters',
-    }
+    },
+    name: {
+        required: 'Name is required',
+        maxLength: 'Name cannot exceed 80 characters',
+    },
+    item: {
+        description: {
+            required: 'Description is required',
+            maxLength: 'Description cannot exceed 2000 characters',
+        },
+    },
+    decimalPlaces: {
+        required: 'Decimal places is required',
+        maxLength: 'Decimal places cannot exceed 2 characters',
+    },
+    prefix: {
+        maxLength: 'Prefix cannot exceed 10 characters',
+    },
+    tagGroup: {
+        maxLength: 'Tag group cannot exceed 10 characters',
+    },
 };
