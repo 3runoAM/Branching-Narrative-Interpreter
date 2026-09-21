@@ -14,12 +14,23 @@ export class ItemService {
 
     private readonly baseUrl = 'http://localhost:8081/item';
 
-    getItemById(ItemId: string): Observable<ItemDTO>{
+    createItem(itemDTO: ItemDTO): Observable<ItemDTO> {
+        return this.http.post<ItemDTO>(this.baseUrl, itemDTO);
+    }
+
+    getItemById(ItemId: string): Observable<ItemDTO> {
         return this.http.get<ItemDTO>(`${this.baseUrl}/${ItemId}`);
-    };
+    }
 
     searchItemsByStoryId(searchDTO: ItemByStoryIdSearchDTO): Observable<PageableResultDTO<MinimalItemDTO>> {
-        return this.http.post<PageableResultDTO<MinimalItemDTO>>(`${this.baseUrl}/${searchDTO.storyId}/all`,searchDTO);
+        return this.http.post<PageableResultDTO<MinimalItemDTO>>(
+            `${this.baseUrl}/${searchDTO.storyId}/all`,
+            searchDTO,
+        );
+    }
+
+    updateItem(itemId: string, itemDTO: ItemDTO): Observable<ItemDTO> {
+        return this.http.put<ItemDTO>(`${this.baseUrl}/${itemId}`, itemDTO);
     }
 
     deleteItem(itemId: string) {
