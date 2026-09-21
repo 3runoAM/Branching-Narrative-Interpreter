@@ -6,11 +6,11 @@
         <div class="flex gap-1">
             <input pInputText type="text" placeholder="Search by description..." [ngModel]="searchTerm()"/>
             <div class="flex gap-1">
-                <button pButton type="button" (click)="newParagraph()">
-                    <svg data-p-icon="plus-circle" />
-                </button>
                 <button pButton type="button" (click)="searchParagraphs()">
                     <svg data-p-icon="search" />
+                </button>
+                <button pButton type="button" (click)="newParagraph()">
+                    <svg data-p-icon="plus-circle" />
                 </button>
             </div>
         </div>

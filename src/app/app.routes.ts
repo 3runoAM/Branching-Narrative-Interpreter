@@ -10,6 +10,7 @@ import { ParagraphForm } from '../pages/paragraph/paragraph-form/paragraph-form'
 import { ParagraphDetails } from '../pages/paragraph/paragraph-details/paragraph-details';
 import { ListItems } from '../pages/story/list-items/list-items';
 import { ItemDetails } from '../pages/item/item-details/items-details';
+import { ItemForm } from '../pages/item/item-form/item-form';
 
 export const routes: Routes = [
     {
@@ -51,13 +52,13 @@ export const routes: Routes = [
                     },
                     {
                         path: 'orphan',
-                        component: ListOrphanChoices
+                        component: ListOrphanChoices,
                     },
                     {
                         path: 'items',
-                        component: ListItems
-                    }
-                ]
+                        component: ListItems,
+                    },
+                ],
             },
             {
                 path: 'paragraph/form',
@@ -74,7 +75,15 @@ export const routes: Routes = [
             {
                 path: 'item/details/:itemId',
                 component: ItemDetails,
-            }
+            },
+            {
+                path: 'item/form',
+                component: ItemForm,
+            },
+            {
+                path: 'item/form/:itemId',
+                component: ItemForm,
+            },
         ],
     },
 ];
