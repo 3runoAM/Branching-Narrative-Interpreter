@@ -10,14 +10,23 @@ import { Table } from 'primeng/table';
 import { ButtonDirective } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Search } from '@primeicons/angular';
+import { PlusCircle, Search } from '@primeicons/angular';
 import { Menu } from 'primeng/menu';
 
 @Component({
     standalone: true,
     templateUrl: '../list-items/list-items.html',
     selector: 'app-list-items',
-    imports: [Table, ButtonDirective, InputText, ReactiveFormsModule, FormsModule, Search, Menu],
+    imports: [
+        Table,
+        ButtonDirective,
+        InputText,
+        ReactiveFormsModule,
+        FormsModule,
+        Search,
+        PlusCircle,
+        Menu,
+    ],
 })
 export class ListItems implements OnInit {
     @Input()
@@ -69,6 +78,14 @@ export class ListItems implements OnInit {
         }
     }
 
+    newItem() {
+        if (this.storyId) {
+            this.router.navigate(['item/form'], {
+                state: { storyId: this.storyId },
+            });
+        }
+    }
+
     goToItemsPage($event) {
         this.currentItemsPage = $event.first / $event.rows + 1;
         this.searchItems();
@@ -85,10 +102,17 @@ export class ListItems implements OnInit {
                 label: 'View details',
                 icon: 'pi pi-eye',
                 command: () => {
-                    this.router.navigate([
-                        'item/details/:itemId'.replace(':itemId', itemId),
-                    ]);
+                    this.router.navigate(['item/details/:itemId'.replace(':itemId', itemId)]);
                 },
+            },
+            {
+                label: 'Edit',
+                icon: 'pi pi-pencil',
+                command: () => {
+                    this.router.navigate(['item/form/:itemId'.replace(':itemId', itemId)], {
+                        state: { storyId: this.storyId },
+                    });
+                }
             },
             {
                 label: 'Delete',
@@ -103,6 +127,7 @@ export class ListItems implements OnInit {
     confirmDeletion(itemId: string) {
         this.confirmationService.confirm({
             message: 'Are you sure you want to delete this paragraph?',
+            icon: 'pi pi-exclamation-triangle',
             accept: () => {
                 this.itemService.deleteItem(itemId).subscribe({
                     next: () => {

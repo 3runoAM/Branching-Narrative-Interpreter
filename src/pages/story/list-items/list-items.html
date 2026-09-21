@@ -3,11 +3,16 @@
     <div class="flex flex-col gap-4 items-center p-5">
         <h2>Items</h2>
 
-        <div class="flex">
+        <div class="flex gap-1">
             <input pInputText type="text" placeholder="Search by name..." [(ngModel)]="searchTerm" />
-            <button pButton type="button" (click)="searchItems()">
-                <svg data-p-icon="search" />
-            </button>
+            <div class="flex gap-1">
+                <button pButton type="button" (click)="searchItems()">
+                    <svg data-p-icon="search" />
+                </button>
+                <button pButton type="button" (click)="newItem()">
+                    <svg data-p-icon="plus-circle" />
+                </button>
+            </div>
         </div>
     </div>
 
