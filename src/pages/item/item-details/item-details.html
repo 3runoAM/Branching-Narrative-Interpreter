@@ -3,15 +3,16 @@
         @if (item().tagGroup) {
             <small>{{ item().tagGroup }}</small>
         }
-        <h1>Paragraph {{ item().name }}</h1>
+        <h1>{{ item().name }}</h1>
         @if (item().prefix) {
             <p>{{ item().prefix }}</p>
         }
     </div>
 
     <div class="bg-blue-950 p-4 rounded-lg">
-        <p>{{item().description}}</p>
+        <p [innerHTML]="item().description"></p>
     </div>
 
-    <button pButton type="button" (click)="confirmDeletion()">Delete</button>
+    <button pButton type="button" severity="danger" (click)="confirmDeletion()">Delete</button>
+    <button pButton type="button" (click)="edit()">Edit</button>
 </div>
