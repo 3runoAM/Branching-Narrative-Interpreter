@@ -5,6 +5,8 @@ import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { MinimalItemDTO } from '../dto/minimal-item-dto';
 import { ItemByStoryIdSearchDTO } from '../dto/item-by-storyId-search-dto';
 import { ItemDTO } from '../dto/item-dto';
+import { MinimalSelectItemDTO } from '../dto/minimal-select-item-dto';
+import { UUID } from 'node:crypto';
 
 @Injectable({
     providedIn: 'root',
@@ -18,11 +20,18 @@ export class ItemService {
         return this.http.post<ItemDTO>(this.baseUrl, itemDTO);
     }
 
+    getMinimalSelectItems(storyId: string): Observable<MinimalSelectItemDTO[]> {
+        console.log('getMinimalSelectItems ' + storyId);
+        return this.http.get<MinimalSelectItemDTO[]>(`${this.baseUrl}/${storyId}/all-minimal`);
+    }
+
     getItemById(ItemId: string): Observable<ItemDTO> {
         return this.http.get<ItemDTO>(`${this.baseUrl}/${ItemId}`);
     }
 
-    searchItemsByStoryId(searchDTO: ItemByStoryIdSearchDTO): Observable<PageableResultDTO<MinimalItemDTO>> {
+    searchItemsByStoryId(
+        searchDTO: ItemByStoryIdSearchDTO,
+    ): Observable<PageableResultDTO<MinimalItemDTO>> {
         return this.http.post<PageableResultDTO<MinimalItemDTO>>(
             `${this.baseUrl}/${searchDTO.storyId}/all`,
             searchDTO,
