@@ -68,4 +68,7 @@ export const FORM_MESSAGES = {
     tagGroup: {
         maxLength: 'Tag group cannot exceed 10 characters',
     },
+    quantityNeeded: {
+        required: 'Quantity needed is required',
+    },
 };

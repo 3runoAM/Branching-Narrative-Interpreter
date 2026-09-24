@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RequirementDTO } from '../../../dto/requirement-dto';
@@ -7,6 +7,8 @@ import { AsRxFormGroup } from '../../../pipes/asRxFormGroup';
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 import { ButtonDirective } from 'primeng/button';
+import { MinimalSelectItemDTO } from '../../../dto/minimal-select-item-dto';
+import { ItemService } from '../../../service/item.service';
 
 @Component({
     templateUrl: './choice-form.html',
@@ -22,9 +24,14 @@ import { ButtonDirective } from 'primeng/button';
     ],
     providers: [RxFormBuilder],
 })
-export class ChoiceFormComponent {
+export class ChoiceFormComponent implements OnInit {
     @Input()
     choiceForm: RxFormGroup;
+
+    @Input()
+    storyId: string;
+
+    minimalItemsSelectOptions? = signal<MinimalSelectItemDTO[]>(new Array<MinimalSelectItemDTO>());
 
     @Input()
     canAdd: boolean;
@@ -35,10 +42,28 @@ export class ChoiceFormComponent {
     @Output()
     removeChoiceEvent = new EventEmitter<void>();
 
-    constructor(private formBuilder: RxFormBuilder) {}
+    constructor(
+        private formBuilder: RxFormBuilder,
+        private itemService: ItemService,
+    ) {}
+
+    ngOnInit() {
+        this.getMinimalSelectItems();
+    }
 
     removeChoice() {
         this.removeChoiceEvent.emit();
+    }
+
+    getMinimalSelectItems() {
+        this.itemService.getMinimalSelectItems(this.storyId.toString()).subscribe({
+            next: (items) => {
+                this.minimalItemsSelectOptions.set(items);
+            },
+            error: (error) => {
+                console.error('Error fetching minimal select items:', error);
+            },
+        });
     }
 
     //REQUIREMENT-METHODS-----------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { ReactiveFormsModule} from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PARAGRAPH_TYPES } from '../../../utils/enumUtils';
@@ -42,7 +42,7 @@ export class ParagraphForm {
     showChoices = true;
     private destroyRef = inject(DestroyRef);
 
-    storyId?: string;
+    storyId = "";
     writingParagraphNumber?: number;
 
     constructor(
