@@ -22,6 +22,7 @@
         @for (requirement of requirements.controls; track $index) {
             <app-requirement-form
                 [requirementForm]="requirement | asRxFormGroup"
+                [minimalItemsSelectOptions]="minimalItemsSelectOptions()"
                 (removeRequirementEvent)="removeRequirements($index)"
             ></app-requirement-form>
         }
