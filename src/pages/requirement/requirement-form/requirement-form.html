@@ -1,19 +1,30 @@
 <p-fluid>
     <div class="flex flex-col gap-y-2 items-center">
-        <div [formGroup]="requirementForm" class="flex flex-col gap-x-4 items-center w-full">
-            <div class="flex flex-col gap-y-4 w-full">
-                <label for="requirementReference">Requirement Reference</label>
-                <input pInputText formControlName="requirementRef" placeholder="Requirement Reference">
-                <small class="validationError">{{ requirementForm.controls['requirementRef']["errorMessage"] }} </small>
+        <div [formGroup]="requirementForm" class="flex flex-col gap-y-4 items-center w-full">
+            <div class="flex flex-col gap-y-2 w-full">
+                <label for="requirementReference">Item</label>
+                <p-select [options]="minimalItemsSelectOptions" formControlName="itemId"
+                          placeholder="Select requirement Item" optionLabel="name" optionValue="id"></p-select>
+                <small class="validationError">{{ requirementForm.controls['itemId']["errorMessage"] }} </small>
             </div>
 
-            <div class="flex flex-col gap-y-4 w-full">
+            <div class="flex flex-col gap-y-2 w-full">
                 <label for="requirementType">Requirement Type</label>
-                <p-select [options]="requirementTypes" formControlName="type" placeholder="Select Requirement Type" optionLabel="label" optionValue="value"></p-select>
-                <small class="validationError">{{ requirementForm.controls['type']["errorMessage"] }} </small>
+                <p-select [options]="requirementTypes" formControlName="operationChoiceRequirement" placeholder="Select requirement Type"
+                          optionLabel="label" optionValue="value"></p-select>
+                <small class="validationError">{{ requirementForm.controls['operationChoiceRequirement']["errorMessage"] }} </small>
+            </div>
+
+            <div class="flex flex-col gap-y-2 w-full">
+                <label for="requirementReference">Quantity</label>
+                <p-input-number formControlName="quantityNeeded" [min]="1" [showButtons]="true"
+                                [buttonLayout]="'horizontal'" [step]="1"
+                                [inputStyle]="{'width':'100%'}"></p-input-number>
+                <small class="validationError">{{ requirementForm.controls['quantityNeeded']["errorMessage"] }} </small>
             </div>
         </div>
 
-        <button pButton type="button" class="max-h-10 max-w-96" (click)="removeRequirement()">Remove Requirement</button>
+        <button pButton type="button" class="max-h-10 max-w-96" (click)="removeRequirement()">Remove Requirement
+        </button>
     </div>
 </p-fluid>
