@@ -1,5 +1,5 @@
 import { Type } from '../enum/type';
-import { RequirementType } from '../enum/requirement-type';
+import { OperationChoiceRequirement } from '../enum/operation-choice-requirement';
 
 export interface EnumOption<T> {
     label: string;
@@ -15,8 +15,10 @@ export const PARAGRAPH_TYPES: EnumOption<Type>[] = [
 
 export const PARAGRAPH_TYPE_VALUES = Object.values(Type);
 
-export const REQUIREMENT_TYPES: EnumOption<RequirementType>[] = [
-    { label: 'HAS ITEM', value: RequirementType.HAS_ITEM },
+export const OPERATION_CHOICE_REQUIREMENT: EnumOption<OperationChoiceRequirement>[] = [
+    { label: 'EQUAL', value: OperationChoiceRequirement.EQUAL },
+    { label: 'GREATER THAN', value: OperationChoiceRequirement.GREATER_THAN },
+    { label: 'LESS THAN', value: OperationChoiceRequirement.LESS_THAN },
 ];
 
-export const REQUIREMENT_TYPE_VALUES = Object.values(RequirementType);
+export const REQUIREMENT_TYPE_VALUES = Object.values(OperationChoiceRequirement);
