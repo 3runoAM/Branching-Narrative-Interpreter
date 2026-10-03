@@ -7,6 +7,7 @@ import { ConfirmationService } from 'primeng/api';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { OrganizationChart, OrgChartNode } from 'primeng/organizationchart';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'primeng/accordion';
+import { Chip } from 'primeng/chip';
 
 @Component({
     selector: 'paragraph-details',
@@ -19,6 +20,7 @@ import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'pr
         AccordionContent,
         AccordionHeader,
         AccordionPanel,
+        Chip,
     ],
 })
 export class ParagraphDetails implements OnInit {
@@ -47,7 +49,10 @@ export class ParagraphDetails implements OnInit {
                     this.paragraphChart = this.createParagraphChart();
                 },
                 error: (err) => {
-                    this.feedbackMessageService.showErrorsResponse('Error loading paragraph details', err);
+                    this.feedbackMessageService.showErrorsResponse(
+                        'Error loading paragraph details',
+                        err,
+                    );
                 },
             });
         }
@@ -55,9 +60,12 @@ export class ParagraphDetails implements OnInit {
 
     edit() {
         if (this.paragraphId) {
-            this.router.navigate([
-                '/paragraph/form/:paragraphId'.replace(':paragraphId', this.paragraphId),
-            ]);
+            this.router.navigate(
+                ['/paragraph/form/:paragraphId'.replace(':paragraphId', this.paragraphId)],
+                {
+                    state: { storyId: this.paragraph().storyId },
+                },
+            );
         }
     }
 
