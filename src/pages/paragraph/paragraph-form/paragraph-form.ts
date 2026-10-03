@@ -42,7 +42,7 @@ export class ParagraphForm {
     showChoices = true;
     private destroyRef = inject(DestroyRef);
 
-    storyId = "";
+    storyId: string;
     writingParagraphNumber?: number;
 
     constructor(
@@ -57,6 +57,7 @@ export class ParagraphForm {
         if (navigation?.extras.state) {
             if (navigation.extras.state['storyId']) {
                 this.storyId = navigation.extras.state['storyId'];
+                console.log('Received storyId from navigation state:', navigation.extras.state['storyId']);
             }
             if (navigation.extras.state['paragraphNumber']) {
                 this.writingParagraphNumber = navigation.extras.state['paragraphNumber'];
