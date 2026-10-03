@@ -56,7 +56,7 @@ export class ChoiceFormComponent implements OnInit {
     }
 
     getMinimalSelectItems() {
-        this.itemService.getMinimalSelectItems(this.storyId.toString()).subscribe({
+        this.itemService.getMinimalSelectItems(this.storyId).subscribe({
             next: (items) => {
                 this.minimalItemsSelectOptions.set(items);
             },
