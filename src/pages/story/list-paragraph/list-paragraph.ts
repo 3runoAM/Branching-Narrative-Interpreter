@@ -31,7 +31,7 @@ import { PlusCircle, Search, Pencil } from '@primeicons/angular';
 })
 export class ListParagraph implements OnInit {
     @Input()
-    storyId?: string;
+    storyId: string;
 
     searchTerm = signal<string>('');
 
@@ -102,16 +102,21 @@ export class ListParagraph implements OnInit {
                 command: () => {
                     this.router.navigate([
                         'paragraph/details/:paragraphId'.replace(':paragraphId', paragraphId),
-                    ]);
-                }
+                    ], {
+                        state: { storyId: this.storyId },
+                    });
+                },
             },
             {
                 label: 'Edit',
                 icon: 'pi pi-pencil',
                 command: () => {
-                    this.router.navigate([
-                        'paragraph/form/:paragraphId'.replace(':paragraphId', paragraphId),
-                    ]);
+                    this.router.navigate(
+                        ['paragraph/form/:paragraphId'.replace(':paragraphId', paragraphId)],
+                        {
+                            state: { storyId: this.storyId },
+                        },
+                    );
                 },
             },
             {
