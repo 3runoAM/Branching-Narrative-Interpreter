@@ -53,7 +53,7 @@
         }
 
         <div class="flex gap-x-4">
-            <button pButton class="p-4" type="submit" [disabled]="creationForm.invalid">Create</button>
+            <button pButton class="p-4" type="submit" [disabled]="creationForm.invalid">{{paragraphId ? 'Update' : 'Create'}}</button>
             <button pButton class="p-4" severity="danger" type="button" (click)="cancel()">Cancel</button>
         </div>
     </form>

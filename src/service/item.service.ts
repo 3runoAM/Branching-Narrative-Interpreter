@@ -21,7 +21,6 @@ export class ItemService {
     }
 
     getMinimalSelectItems(storyId: string): Observable<MinimalSelectItemDTO[]> {
-        console.log('getMinimalSelectItems ' + storyId);
         return this.http.get<MinimalSelectItemDTO[]>(`${this.baseUrl}/${storyId}/all-minimal`);
     }
 

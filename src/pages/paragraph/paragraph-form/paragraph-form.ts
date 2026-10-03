@@ -42,7 +42,7 @@ export class ParagraphForm {
     showChoices = true;
     private destroyRef = inject(DestroyRef);
 
-    storyId = "";
+    storyId: string;
     writingParagraphNumber?: number;
 
     constructor(
