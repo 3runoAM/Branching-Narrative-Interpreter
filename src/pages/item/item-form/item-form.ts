@@ -13,12 +13,13 @@ import { InputText } from 'primeng/inputtext';
 import { Editor } from 'primeng/editor';
 import { ButtonDirective } from 'primeng/button';
 import { UUID } from 'node:crypto';
+import { InputTags } from 'primeng/inputtags';
 
 @Component({
     selector: 'app-item-form',
     templateUrl: './item-form.html',
     standalone: true,
-    imports: [Fluid, ReactiveTypedFormsModule, InputText, Editor, ButtonDirective],
+    imports: [Fluid, ReactiveTypedFormsModule, InputText, Editor, ButtonDirective, InputTags],
     providers: [RxFormBuilder],
 })
 export class ItemForm implements OnInit {
@@ -67,6 +68,7 @@ export class ItemForm implements OnInit {
         if (this.creationForm.valid) {
             const itemData = this.creationForm.value as ItemDTO;
             itemData.storyId = this.storyId;
+            itemData.tagGroup = this.creationForm.get('tagGroup')?.value.join('') || null;
             if (this.itemId) {
                 this.itemService.updateItem(this.itemId, itemData).subscribe({
                     next: () => {
