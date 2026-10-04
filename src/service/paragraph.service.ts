@@ -6,6 +6,7 @@ import { MinimalParagraphDTO } from '../dto/minimal-paragraph-dto';
 import { HttpClient } from '@angular/common/http';
 import { OrphanChoicesByStorySearchDTO } from '../dto/orphan-choices-by-story-search-dto';
 import { ParagraphDTO } from '../dto/paragraph-dto';
+import { FullParagraphDTO } from '../dto/full-paragraph-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -21,6 +22,10 @@ export class ParagraphService {
 
     getParagraphById(paragraphId: string): Observable<ParagraphDTO> {
         return this.http.get<ParagraphDTO>(`${this.baseUrl}/${paragraphId}`);
+    }
+
+    getFullParagraphById(paragraphId: string): Observable<FullParagraphDTO> {
+        return this.http.get<FullParagraphDTO>(`${this.baseUrl}/${paragraphId}/full`);
     }
 
     searchParagraphsByStoryId(searchDTO: ParagraphByStoryIdSearchDTO): Observable<PageableResultDTO<MinimalParagraphDTO>> {
