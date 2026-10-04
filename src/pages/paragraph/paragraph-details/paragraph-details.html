@@ -15,9 +15,25 @@
 
     <ul class="flex flex-col gap-y-4">
         @for (choice of paragraph().choices; track choice) {
-            <li class="flex flex-row gap-x-4 items-center">
-                <p>{{ choice.destinationNumber }}</p>
-                <p>{{ choice.description }}</p>
+            <li class="flex flex-col gap-y-2">
+                <div class="flex flex-row gap-x-4 items-center">
+                    <p>{{ choice.destinationNumber }}</p>
+                    <p>{{ choice.description }}</p>
+                </div>
+
+                @if (choice.requirements.length > 0) {
+                    <div class="flex flex-col gap-y-2 pl-5">
+                        <p>Requirement for choice {{choice.destinationNumber}}</p>
+                        <ul class="flex flex-col gap-y-1">
+                            @for (requirement of choice.requirements; track requirement) {
+                                <li class="flex flex-col gap-x-4 text-left">
+                                    <p>Item: {{ requirement.item.name }}</p>
+                                    <p [innerHTML]="requirement.item.description"></p>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
             </li>
         }
     </ul>
