@@ -1,13 +1,13 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ParagraphService } from '../../../service/paragraph.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ParagraphDTO } from '../../../dto/paragraph-dto';
 import { ButtonDirective } from 'primeng/button';
 import { ConfirmationService } from 'primeng/api';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { OrganizationChart, OrgChartNode } from 'primeng/organizationchart';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'primeng/accordion';
 import { Chip } from 'primeng/chip';
+import { FullParagraphDTO } from '../../../dto/full-paragraph-dto';
 
 @Component({
     selector: 'paragraph-details',
@@ -25,7 +25,7 @@ import { Chip } from 'primeng/chip';
 })
 export class ParagraphDetails implements OnInit {
     paragraphId?: string;
-    paragraph? = signal<ParagraphDTO>(new ParagraphDTO());
+    paragraph? = signal<FullParagraphDTO>(new FullParagraphDTO());
     paragraphChart?: OrgChartNode[];
 
     constructor(
@@ -43,7 +43,7 @@ export class ParagraphDetails implements OnInit {
     loadParagraphDetails() {
         this.paragraphId = this.route.snapshot.paramMap.get('paragraphId');
         if (this.paragraphId) {
-            this.paragraphService.getParagraphById(this.paragraphId).subscribe({
+            this.paragraphService.getFullParagraphById(this.paragraphId).subscribe({
                 next: (res) => {
                     this.paragraph.set(res);
                     this.paragraphChart = this.createParagraphChart();
