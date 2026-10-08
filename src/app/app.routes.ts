@@ -11,35 +11,45 @@ import { ParagraphDetails } from '../pages/paragraph/paragraph-details/paragraph
 import { ListItems } from '../pages/story/list-items/list-items';
 import { ItemDetails } from '../pages/item/item-details/items-details';
 import { ItemForm } from '../pages/item/item-form/item-form';
+import { authGuard } from '../guards/authentication-guard';
+import { LoginComponent } from '../pages/login/login-component/login-component';
 
 export const routes: Routes = [
     {
         path: '',
         component: RootComponent,
+        canActivate: [authGuard],
         children: [
             {
                 path: '',
                 component: HomeComponent,
+                canActivate: [authGuard],
             },
             {
                 path: 'home',
                 component: HomeComponent,
+                canActivate: [authGuard],
             },
             {
                 path: 'stories',
                 component: ListStoriesPage,
+                canActivate: [authGuard],
             },
             {
                 path: 'stories/form',
                 component: StoryFormComponent,
+                canActivate: [authGuard],
             },
             {
                 path: 'stories/form/:storyId',
                 component: StoryFormComponent,
+                canActivate: [authGuard],
             },
             {
                 path: 'stories/:storyId',
                 component: StoryDetailsPage,
+                canActivate: [authGuard],
+                canActivateChild: [authGuard],
                 children: [
                     {
                         path: '',
@@ -63,27 +73,37 @@ export const routes: Routes = [
             {
                 path: 'paragraph/form',
                 component: ParagraphForm,
+                canActivate: [authGuard],
             },
             {
                 path: 'paragraph/form/:paragraphId',
                 component: ParagraphForm,
+                canActivate: [authGuard],
             },
             {
                 path: 'paragraph/details/:paragraphId',
                 component: ParagraphDetails,
+                canActivate: [authGuard],
             },
             {
                 path: 'item/details/:itemId',
                 component: ItemDetails,
+                canActivate: [authGuard],
             },
             {
                 path: 'item/form',
                 component: ItemForm,
+                canActivate: [authGuard],
             },
             {
                 path: 'item/form/:itemId',
                 component: ItemForm,
+                canActivate: [authGuard],
             },
         ],
+    },
+    {
+        path: 'login',
+        component: LoginComponent,
     },
 ];

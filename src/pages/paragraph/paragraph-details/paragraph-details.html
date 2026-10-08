@@ -1,51 +1,53 @@
-<div class="p-10 flex flex-col gap-y-12 items-center">
-    <div class="flex flex-col items-center gap-y-4">
-        <h1>Paragraph {{ paragraph().paragraphNumber }}</h1>
-        <p-chip label="{{ paragraph().type }}"></p-chip>
-    </div>
+<p-fluid>
+    <div class="p-10 flex flex-col gap-y-12 items-center">
+        <div class="flex flex-col items-center gap-y-4">
+            <h1>Paragraph {{ paragraph().paragraphNumber }}</h1>
+            <p-chip label="{{ paragraph().type }}"></p-chip>
+        </div>
 
-    <div class="bg-blue-950 p-4 rounded-lg">
-        <p-accordion value="0">
-            <p-accordion-panel value="0">
-                <p-accordion-header><p>Show description...</p></p-accordion-header>
-                <p-accordion-content><div class="text-justify" [innerHTML]="paragraph().description"></div></p-accordion-content>
-            </p-accordion-panel>
-        </p-accordion>
-    </div>
+        <div class="bg-blue-950 p-4 rounded-lg">
+            <p-accordion value="0">
+                <p-accordion-panel value="0">
+                    <p-accordion-header><p>Show description...</p></p-accordion-header>
+                    <p-accordion-content><div class="text-justify" [innerHTML]="paragraph().description"></div></p-accordion-content>
+                </p-accordion-panel>
+            </p-accordion>
+        </div>
 
-    <ul class="flex flex-col gap-y-4">
-        @for (choice of paragraph().choices; track choice) {
-            <li class="flex flex-col gap-y-2">
-                <div class="flex flex-row gap-x-4 items-center">
-                    <p>{{ choice.destinationNumber }}</p>
-                    <p>{{ choice.description }}</p>
-                </div>
-
-                @if (choice.requirements.length > 0) {
-                    <div class="flex flex-col gap-y-2 pl-5">
-                        <p>Requirement for choice {{choice.destinationNumber}}</p>
-                        <ul class="flex flex-col gap-y-1">
-                            @for (requirement of choice.requirements; track requirement) {
-                                <li class="flex flex-col gap-x-4 text-left">
-                                    <p>Item: {{ requirement.item.name }}</p>
-                                    <p [innerHTML]="requirement.item.description"></p>
-                                </li>
-                            }
-                        </ul>
+        <ul class="flex flex-col gap-y-4">
+            @for (choice of paragraph().choices; track choice) {
+                <li class="flex flex-col gap-y-2">
+                    <div class="flex flex-row gap-x-4 items-center">
+                        <p>{{ choice.destinationNumber }}</p>
+                        <p>{{ choice.description }}</p>
                     </div>
-                }
-            </li>
-        }
-    </ul>
 
-    <div class="flex flex-row gap-x-4">
-        <button pButton type="button" (click)="edit()">Edit</button>
-        <button pButton type="button" (click)="confirmDeletion()">Delete</button>
+                    @if (choice.requirements.length > 0) {
+                        <div class="flex flex-col gap-y-2 pl-5">
+                            <p>Requirement for choice {{choice.destinationNumber}}</p>
+                            <ul class="flex flex-col gap-y-1">
+                                @for (requirement of choice.requirements; track requirement) {
+                                    <li class="flex gap-x-1 text-left">
+                                        <p>{{ requirement.item.name }}: </p>
+                                        <p [innerHTML]="requirement.item.description"></p>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </li>
+            }
+        </ul>
+
+        <div class="flex flex-row gap-x-4">
+            <button pButton type="button" (click)="edit()">Edit</button>
+            <button pButton type="button" (click)="confirmDeletion()">Delete</button>
+        </div>
+
+        <div class="w-full text-center">
+            <h2>Paragraph Chart</h2>
+
+            <p-organizationchart [value]="paragraphChart"></p-organizationchart>
+        </div>
     </div>
-
-    <div class="w-full text-center">
-        <h2>Paragraph Chart</h2>
-
-        <p-organizationchart [value]="paragraphChart"></p-organizationchart>
-    </div>
-</div>
+</p-fluid>
