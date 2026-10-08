@@ -1,16 +1,18 @@
-<nav class="w-full p-6">
-  <ul class="flex justify-center gap-4">
-    <li>
-      <a routerLink="/home" routerLinkActive="active">Home</a>
-    </li>
-    <li>
-      <a  routerLink="/stories" routerLinkActive="active">Stories</a>
-    </li>
-  </ul>
+<nav class="p-10 flex flex-row justify-between items-center">
+    <ul class="flex justify-center gap-4 items-center">
+        <li>
+            <a routerLink="/home" routerLinkActive="active">Home</a>
+        </li>
+        <li>
+            <a routerLink="/stories" routerLinkActive="active">Stories</a>
+        </li>
+    </ul>
+
+    <button pButton severity="danger" (click)="logout()">Logout</button>
 </nav>
 
 <main>
     <p-toast></p-toast>
     <p-confirm-dialog />
-  <router-outlet></router-outlet>
+    <router-outlet></router-outlet>
 </main>
