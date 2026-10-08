@@ -8,6 +8,7 @@ import { OrganizationChart, OrgChartNode } from 'primeng/organizationchart';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'primeng/accordion';
 import { Chip } from 'primeng/chip';
 import { FullParagraphDTO } from '../../../dto/full-paragraph-dto';
+import { Fluid } from 'primeng/fluid';
 
 @Component({
     selector: 'paragraph-details',
@@ -21,6 +22,7 @@ import { FullParagraphDTO } from '../../../dto/full-paragraph-dto';
         AccordionHeader,
         AccordionPanel,
         Chip,
+        Fluid,
     ],
 })
 export class ParagraphDetails implements OnInit {
