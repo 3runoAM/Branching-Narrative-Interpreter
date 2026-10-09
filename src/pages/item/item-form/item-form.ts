@@ -68,8 +68,9 @@ export class ItemForm implements OnInit {
         if (this.creationForm.valid) {
             const itemData = this.creationForm.value as ItemDTO;
             itemData.storyId = this.storyId;
-            itemData.tagGroup = this.creationForm.get('tagGroup')?.value.join('') || null;
+            itemData.tagGroup = this.creationForm.get('tagGroup')?.value?.join('') || null;
             if (this.itemId) {
+                console.log('Updating item with ID:', this.itemId, 'Data:', itemData);
                 this.itemService.updateItem(this.itemId, itemData).subscribe({
                     next: () => {
                         this.feedbackService.showSuccessResponse(
@@ -85,6 +86,7 @@ export class ItemForm implements OnInit {
                     },
                 });
             } else {
+                console.log('Creating item with ID:', this.itemId, 'Data:', itemData);
                 this.itemService.createItem(itemData).subscribe({
                     next: () => {
                         this.feedbackService.showSuccessResponse(
