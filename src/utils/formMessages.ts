@@ -1,3 +1,5 @@
+import { notEmpty } from '@rxweb/reactive-form-validators';
+
 export const FORM_MESSAGES = {
     storyId: {
         required: 'Story ID is required',
@@ -70,5 +72,14 @@ export const FORM_MESSAGES = {
     },
     quantityNeeded: {
         required: 'Quantity needed is required',
+    },
+    itemChoices: {
+        required: 'Item for an item choice is required',
+        notEmpty: 'Item for an item choice is cannot be empty',
+    },
+    quantityGiven: {
+        required: 'Quantity given is required',
+        notEmpty: 'Quantity given cannot be empty',
+        numeric: 'Quantity given must be a positive number',
     },
 };

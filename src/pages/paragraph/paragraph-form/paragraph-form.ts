@@ -17,6 +17,7 @@ import { ParagraphService } from '../../../service/paragraph.service';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { RequirementDTO } from '../../../dto/requirement-dto';
 import { Editor } from 'primeng/editor';
+import { ItemChoiceDTO } from '../../../dto/item-choice-dto';
 
 @Component({
     selector: 'app-paragraph-form',
@@ -35,9 +36,9 @@ import { Editor } from 'primeng/editor';
     templateUrl: './paragraph-form.html',
 })
 export class ParagraphForm {
-    paragraphId?: string;
-
     creationForm: RxFormGroup;
+
+    paragraphId?: string;
     types = PARAGRAPH_TYPES;
     showChoices = true;
     private destroyRef = inject(DestroyRef);
@@ -70,7 +71,9 @@ export class ParagraphForm {
         this.loadParagraphData();
         this.patchCreationFormWithState();
 
-        this.creationForm.get('type')?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+        this.creationForm
+            .get('type')
+            ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((value) => {
                 if (value === Type.NO_RETURN) {
                     this.choices.clear();
@@ -109,13 +112,22 @@ export class ParagraphForm {
         if (paragraph.choices && paragraph.choices.length > 0) {
             paragraph.choices.forEach((choiceData) => {
                 const choice = this.formBuilder.formGroup(new ChoiceDTO()) as RxFormGroup;
-                const choiceRequirements = choice.get('requirements') as RxFormArray;
 
+                const choiceRequirements = choice.get('requirements') as RxFormArray;
                 choiceRequirements.clear();
                 const requirementsData = choiceData.requirements || [];
                 if (requirementsData.length > 0) {
                     for (let i = 0; i < requirementsData.length; i++) {
                         choiceRequirements.push(this.formBuilder.formGroup(new RequirementDTO()));
+                    }
+                }
+
+                const itemChoices = choice.get('itemChoices') as RxFormArray;
+                itemChoices.clear();
+                const itemChoicesData = choiceData.itemChoices || [];
+                if (itemChoicesData.length > 0) {
+                    for (let i = 0; i < itemChoicesData.length; i++) {
+                        itemChoices.push(this.formBuilder.formGroup(new ItemChoiceDTO()));
                     }
                 }
 
@@ -148,18 +160,20 @@ export class ParagraphForm {
         }
     }
 
-    canRemoveChoices() {
+    canRemove() {
         return this.choices.length > 1;
     }
 
     removeChoice(index: number) {
-        if (this.canRemoveChoices()) {
+        if (this.canRemove()) {
             this.choices.removeAt(index);
         }
     }
 
     submitForm() {
         if (this.paragraphId) {
+            console.log('Updating existing paragraph');
+            console.log(this.creationForm.getRawValue());
             const updateParagraph = this.creationForm.getRawValue() as ParagraphDTO;
             updateParagraph.storyId = this.storyId;
             this.paragraphService.updateParagraph(this.paragraphId, updateParagraph).subscribe({

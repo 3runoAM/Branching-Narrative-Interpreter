@@ -1,4 +1,4 @@
-import { prop, required, maxLength } from '@rxweb/reactive-form-validators';
+import { prop, required, maxLength, numeric, NumericValueType } from '@rxweb/reactive-form-validators';
 import { UUID } from 'node:crypto';
 import { FORM_MESSAGES } from '../utils/formMessages';
 
@@ -19,7 +19,11 @@ export class ItemDTO {
     prefix: string;
     @prop()
     @required({ message: FORM_MESSAGES.decimalPlaces.required })
-    @maxLength({ value: 2, message: FORM_MESSAGES.decimalPlaces.maxLength })
+    @numeric({
+        acceptValue: NumericValueType.PositiveNumber,
+        allowDecimal: false,
+        message: FORM_MESSAGES.quantityGiven.numeric,
+    })
     decimalPlaces: number;
     @prop()
     @maxLength({ value: 10, message: FORM_MESSAGES.tagGroup.maxLength })

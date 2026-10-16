@@ -9,6 +9,8 @@ import { Textarea } from 'primeng/textarea';
 import { ButtonDirective } from 'primeng/button';
 import { MinimalSelectItemDTO } from '../../../dto/minimal-select-item-dto';
 import { ItemService } from '../../../service/item.service';
+import { ItemChoiceDTO } from '../../../dto/item-choice-dto';
+import { ItemChoiceForm } from '../../item-choice/item-choice-form/item-choice';
 
 @Component({
     templateUrl: './choice-form.html',
@@ -21,6 +23,7 @@ import { ItemService } from '../../../service/item.service';
         InputText,
         Textarea,
         ButtonDirective,
+        ItemChoiceForm,
     ],
     providers: [RxFormBuilder],
 })
@@ -85,5 +88,26 @@ export class ChoiceFormComponent implements OnInit {
     removeRequirements(requirementIndex: number) {
         const requirements = this.choiceForm.get('requirements') as RxFormArray;
         requirements.removeAt(requirementIndex);
+    }
+
+    // ITEM-CHOICE-METHODS-----------------------------------------------------------------------------
+    get itemChoices(): RxFormArray {
+        return this.choiceForm.get('itemChoices') as RxFormArray;
+    }
+
+    canAddItemChoices() {
+        return this.itemChoices.length < 2;
+    }
+
+    addItemChoices() {
+        if (this.canAddItemChoices()) {
+            const itemChoices = this.choiceForm.get('itemChoices') as RxFormArray;
+            itemChoices.push(this.formBuilder.formGroup(new ItemChoiceDTO()));
+        }
+    }
+
+    removeItemChoices(itemChoiceIndex: number) {
+        const itemChoices = this.choiceForm.get('itemChoices') as RxFormArray;
+        itemChoices.removeAt(itemChoiceIndex);
     }
 }
