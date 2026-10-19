@@ -11,6 +11,7 @@ import { MinimalSelectItemDTO } from '../../../dto/minimal-select-item-dto';
 import { ItemService } from '../../../service/item.service';
 import { ItemChoiceDTO } from '../../../dto/item-choice-dto';
 import { ItemChoiceForm } from '../../item-choice/item-choice-form/item-choice';
+import { FeedbackMessageService } from '../../../service/feedback-message.service';
 
 @Component({
     templateUrl: './choice-form.html',
@@ -48,6 +49,7 @@ export class ChoiceFormComponent implements OnInit {
     constructor(
         private formBuilder: RxFormBuilder,
         private itemService: ItemService,
+        private feedbackService: FeedbackMessageService
     ) {}
 
     ngOnInit() {
@@ -62,9 +64,10 @@ export class ChoiceFormComponent implements OnInit {
         this.itemService.getMinimalSelectItems(this.storyId).subscribe({
             next: (items) => {
                 this.minimalItemsSelectOptions.set(items);
+                this.feedbackService.showSuccessResponse('Success', 'Minimal select items fetched successfully');
             },
             error: (error) => {
-                console.error('Error fetching minimal select items:', error);
+                this.feedbackService.showErrorMessage('Failed to fetch minimal select items', error);
             },
         });
     }
