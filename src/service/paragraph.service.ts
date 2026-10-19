@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { ParagraphByStoryIdSearchDTO } from '../dto/paragraph-by-story-id-search-sto';
 import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { MinimalParagraphDTO } from '../dto/minimal-paragraph-dto';
@@ -7,12 +7,16 @@ import { HttpClient } from '@angular/common/http';
 import { OrphanChoicesByStorySearchDTO } from '../dto/orphan-choices-by-story-search-dto';
 import { ParagraphDTO } from '../dto/paragraph-dto';
 import { FullParagraphDTO } from '../dto/full-paragraph-dto';
+import { StoryService } from './story.service';
 
 @Injectable({
     providedIn: 'root',
 })
 export class ParagraphService {
-    constructor(private http: HttpClient) {}
+    constructor(
+        private http: HttpClient,
+        private storyService: StoryService,
+    ) {}
 
     private readonly baseUrl = 'http://localhost:8081/paragraph';
 
@@ -47,6 +51,10 @@ export class ParagraphService {
     }
 
     deleteParagraph(paragraphId: string): Observable<string> {
-        return this.http.delete<string>(`${this.baseUrl}/${paragraphId}`);
+        return this.http.delete<string>(`${this.baseUrl}/${paragraphId}`).pipe(
+            tap(() => {
+                this.storyService.triggerRefresh();
+            }),
+        );
     }
 }
