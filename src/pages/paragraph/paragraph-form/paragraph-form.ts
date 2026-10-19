@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef } from '@angular/core';
 import { ReactiveFormsModule} from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PARAGRAPH_TYPES } from '../../../utils/enumUtils';
@@ -41,7 +41,6 @@ export class ParagraphForm {
     paragraphId?: string;
     types = PARAGRAPH_TYPES;
     showChoices = true;
-    private destroyRef = inject(DestroyRef);
 
     storyId: string;
     writingParagraphNumber?: number;
@@ -52,6 +51,7 @@ export class ParagraphForm {
         private formBuilder: RxFormBuilder,
         private route: ActivatedRoute,
         private router: Router,
+        private destroyRef: DestroyRef,
     ) {
         const navigation = this.router.currentNavigation();
 
@@ -172,8 +172,6 @@ export class ParagraphForm {
 
     submitForm() {
         if (this.paragraphId) {
-            console.log('Updating existing paragraph');
-            console.log(this.creationForm.getRawValue());
             const updateParagraph = this.creationForm.getRawValue() as ParagraphDTO;
             updateParagraph.storyId = this.storyId;
             this.paragraphService.updateParagraph(this.paragraphId, updateParagraph).subscribe({
