@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { StoryService } from '../../../service/story.service';
 import { StoryDashboardDTO } from '../../../dto/story-dashboard-dto';
@@ -6,6 +6,8 @@ import { Fluid } from 'primeng/fluid';
 import { Table } from 'primeng/table';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'primeng/accordion';
+import { switchMap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'story-details-page',
@@ -31,10 +33,18 @@ export class StoryDetailsPage implements OnInit {
         private storyService: StoryService,
         private feedbackMessageService: FeedbackMessageService,
         private route: ActivatedRoute,
+        private destroyRef: DestroyRef
     ) {}
 
     ngOnInit() {
         this.loadStoryDetails();
+
+        this.storyService.refreshObservable
+            .pipe(
+                switchMap(() => this.storyService.getStoryInfo(this.id)),
+                takeUntilDestroyed(this.destroyRef),
+            )
+            .subscribe((dashboardInfo) => (this.storyDashboard.set(dashboardInfo)));
     }
 
     loadStoryDetails() {
