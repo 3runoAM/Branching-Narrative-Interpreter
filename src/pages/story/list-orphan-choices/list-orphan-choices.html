@@ -1,10 +1,10 @@
-<div class="text-center w-full flex flex-col gap-4 p-10">
-    <div class="flex flex-col gap-4 items-center p-5">
-        <h2>Orphan Choices</h2>
+<div class="text-center w-full flex flex-col gap-4">
+    <div class="flex flex-col gap-4 items-center">
+        <h2 class="subtitle">Orphan Choices</h2>
 
-        <div class="flex gap-1">
-            <input pInputText type="number" placeholder="Search by number..." [(ngModel)]="searchNumber" />
-            <button pButton type="button" (click)="search()">
+        <div class="flex items-center w-full">
+            <input pInputText type="number" class="input-off-white w-full" placeholder="Search by number..." [(ngModel)]="searchNumber" />
+            <button pButton type="button" class="searchBarButtonB search" (click)="search()">
                 <svg data-p-icon="search" />
             </button>
         </div>
