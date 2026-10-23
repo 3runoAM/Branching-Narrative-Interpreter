@@ -1,15 +1,14 @@
-<div class="text-center w-full flex flex-col gap-4 p-10">
+<div class="text-center w-full flex flex-col gap-4">
+    <div class="flex flex-col gap-4 items-center">
+        <h2 class="subtitle">Items</h2>
 
-    <div class="flex flex-col gap-4 items-center p-5">
-        <h2>Items</h2>
-
-        <div class="flex gap-1">
-            <input pInputText type="text" placeholder="Search by name..." [(ngModel)]="searchTerm" />
-            <div class="flex gap-1">
-                <button pButton type="button" (click)="searchItems()">
+        <div class="flex items-center w-full">
+            <input pInputText type="text" class="input-off-white w-full" placeholder="Search by name..." [(ngModel)]="searchTerm" />
+            <div class="flex">
+                <button pButton type="button" class="searchBarButtonA search" (click)="searchItems()">
                     <svg data-p-icon="search" />
                 </button>
-                <button pButton type="button" (click)="newItem()">
+                <button pButton type="button" class="searchBarButtonB positive" (click)="newItem()">
                     <svg data-p-icon="plus-circle" />
                 </button>
             </div>

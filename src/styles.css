@@ -1,16 +1,114 @@
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
+@font-face {
+    font-family: "Italiana";
+    src: url("./assets/Italiana-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Istok Web";
+    src: url("./assets/IstokWeb-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Istok Web";
+    src: url("./assets/IstokWeb-Bold.ttf") format("truetype");
+    font-weight: bold;
+    font-style: normal;
+}
+
+:root {
+    --dark-purple: #0f0614;
+    --greenish-grey: #303030;
+    --blueish-grey: #22252A;
+    --orange: #FB5606;
+    --off-white: #E9ECEF;
+    --pale-blue: #95B3DB;
+    --pale-red: #DB9595;
+    --pale-green: #95DBA1;
+}
+
+body {
+    background: var(--dark-purple);
+    font-family: "Istok Web";
+}
+
+.nav {
+    background: var(--greenish-grey);
+    filter: drop-shadow(0 0 0.5rem var(--orange));
+}
+
+button .signoutIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.inactive {
+    color: var();
+}
+
+.input-off-white {
+    color: var(--dark-purple) !important;
+    background-color: var(--off-white) !important;
+    border-radius: 2rem 0 0 2rem !important;
+    padding: 0.5rem 0 0.5rem 1rem !important;
+    border: 1px solid var(--pale-blue) !important;
+}
+
+.searchBarButtonA {
+    border-radius: 0 !important;
+    padding: 0.78rem 1.2rem 0.78rem 1.2rem !important;
+}
+
+.searchBarButtonB {
+    border-radius: 0 2rem 2rem 0 !important;
+    padding: 0.78rem 1.2rem 0.78rem 1.2rem !important;
+}
+
+.transparent {
+    background: none !important;
+    border: none !important;
+}
+
+.search {
+    background-color: var(--pale-blue) !important;
+}
+
+.positive {
+    background-color: var(--pale-green) !important;
+}
+
+.negative {
+    background-color: var(--pale-red) !important;
+}
+
+
+.title {
+    font-family: "Italiana", sans-serif;
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    font-family: "Istok Web", sans-serif;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+}
 
 .active {
   font-weight: 700;
-  color: #6700ff;
+  color: var(--orange) !important;
 }
 
 .validationError {
     color: #ff0000;
 }
 
-/*Sobrescreve os estilos padrão do PrimeNG*/
+.nav > ul > li > a {
+    color: var(--off-white);
+}
+
 .p-accordioncontent-content, .p-accordionheader, .p-accordionpanel {
     background: none !important;
     border: none !important;
@@ -21,4 +119,15 @@
     justify-content: center !important;
     gap: 0.8rem !important;
     font-size: 1rem !important;
+}
+
+.p-button {
+    border-radius: 0;
+    border: none !important;
+}
+
+.p-icon-sign-out {
+    color: var(--orange) !important;
+    font-size: 200rem !important;
+    padding: 0 !important;
 }

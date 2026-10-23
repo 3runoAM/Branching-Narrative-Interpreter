@@ -10,6 +10,7 @@ import { Toast } from 'primeng/toast';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { AuthService } from '../../service/authentication.service';
 import { ButtonDirective } from 'primeng/button';
+import { SignOut } from '@primeicons/angular/sign-out';
 
 @Component({
     selector: 'app-page-root',
@@ -23,6 +24,7 @@ import { ButtonDirective } from 'primeng/button';
         Toast,
         ConfirmDialog,
         ButtonDirective,
+        SignOut,
     ],
 })
 export class RootComponent {

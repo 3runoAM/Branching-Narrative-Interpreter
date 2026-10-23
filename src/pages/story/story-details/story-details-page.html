@@ -1,6 +1,6 @@
-<div class="flex flex-col gap-5 items-center p-5">
-    <div class="flex flex-col gap-2 items-center">
-        <h1>{{ storyDashboard().title }}</h1>
+<div class="flex flex-col gap-10 items-center p-5 pt-10">
+    <div class="flex flex-col gap-5 items-center">
+        <h1 class="title text-center" >{{ storyDashboard().title }}</h1>
         <p-accordion value="0">
             <p-accordion-panel value="0">
                 <p-accordion-header><p>Show plot...</p></p-accordion-header>
@@ -9,7 +9,7 @@
         </p-accordion>
     </div>
 
-    <div class="flex gap-4 justify-center">
+    <div class="flex gap-8 justify-center">
         <div class="flex flex-col items-center gap-y-2">
             <a routerLink="all" routerLinkActive="active">Paragraphs</a>
             <p>{{ storyDashboard().paragraphCount }}</p>
@@ -26,7 +26,7 @@
         </div>
     </div>
 
-    <section class="w-full flex flex-col gap-4">
+    <section class="w-full flex flex-col">
         <router-outlet></router-outlet>
     </section>
 </div>
