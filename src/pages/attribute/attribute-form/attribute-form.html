@@ -1,0 +1,67 @@
+<p-fluid>
+    <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="flex flex-col p-10 pl-5 pr-5 gap-y-5">
+        <h1 class="title self-center">{{attributeId ? 'Update' : 'Create'}} Attribute</h1>
+        <div>
+            <label>Name</label>
+            <input pInputText formControlName="name" class="border border-b-black">
+            <small class="validationError">{{ creationForm.controls['name']["errorMessage"]}}</small>
+        </div>
+
+        <div>
+            <label>Description</label>
+            <p-editor formControlName="description" [style]="{'height':'320px'}" class="customEditor">
+                <ng-template #header>
+                        <span class="ql-formats">
+                            <button type="button" class="ql-bold" aria-label="Bold"></button>
+                            <button type="button" class="ql-italic" aria-label="Italic"></button>
+                            <button type="button" class="ql-underline" aria-label="Underline"></button>
+                            <button type="button" class="ql-strike" aria-label="Strike"></button>
+                            <select class="ql-size">
+                              <option value="small"></option>
+                              <option selected></option>
+                              <option value="large"></option>
+                              <option value="huge"></option>
+                            </select>
+                            <select class="ql-color" aria-label="Text Color"></select>
+                            <select class="ql-background" aria-label="Background Color"></select>
+                            <button class="ql-list" value="ordered"></button>
+                            <button class="ql-list" value="bullet"></button>
+                            <select class="ql-align">
+                                <option selected></option>
+                                <option value="center"></option>
+                                <option value="right"></option>
+                                <option value="justify"></option>
+                              </select>
+                            <button class="ql-clean" aria-label="Remove Formatting"></button>
+                        </span>
+                </ng-template>
+            </p-editor>
+            <small class="validationError">{{ creationForm.controls['description']["errorMessage"]}}</small>
+        </div>
+
+        <div>
+            <label>Max value</label>
+            <p-input-number formControlName="maxValue" [min]="1" [showButtons]="true"
+                            [buttonLayout]="'horizontal'" [step]="1"
+                            [inputStyle]="{'width':'100%'}"></p-input-number>
+            <small class="validationError">{{ creationForm.controls['maxValue']["errorMessage"]}}</small>
+        </div>
+
+        <div>
+            <label>Prefix</label>
+            <input pInputText formControlName="prefix" class="border border-b-black">
+            <small class="validationError">{{ creationForm.controls['prefix']["errorMessage"]}}</small>
+        </div>
+
+        <div class="flex gap-2">
+            <button pButton type="submit" class="transparent colorBorderGolden">
+                @if (this.attributeId) {
+                    Update item
+                } @else {
+                    Create item
+                }
+            </button>
+            <button pButton class="transparent colorBorderRed" (click)="cancel()">Cancel</button>
+        </div>
+    </form>
+</p-fluid>
