@@ -1,0 +1,43 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { StoryService } from './story.service';
+import { Observable, tap } from 'rxjs';
+import { PageableResultDTO } from '../dto/pageable-result-dto';
+import { AttributeByStoryIdSearchDTO } from '../dto/attribute-by-storyId-search-dto';
+import { AttributeDTO } from '../dto/attribute-dto';
+
+@Injectable({
+    providedIn: 'root',
+})
+export class AttributeService {
+    constructor(
+        private http: HttpClient,
+        private storyService: StoryService,
+    ) {}
+
+    private readonly baseUrl = 'http://localhost:8081/attribute';
+
+    createAttribute(attributeData: AttributeDTO): Observable<AttributeDTO> {
+        return this.http.post<AttributeDTO>(this.baseUrl, attributeData)
+    }
+
+    getAttributeById(attributeId: string): Observable<AttributeDTO> {
+        return this.http.get<AttributeDTO>(`${this.baseUrl}/${attributeId}`);
+    }
+
+    search(searchDTO: AttributeByStoryIdSearchDTO): Observable<PageableResultDTO<AttributeDTO>> {
+        return this.http.post<PageableResultDTO<AttributeDTO>>(`${this.baseUrl}/${searchDTO.storyId}/all`, searchDTO);
+    }
+
+    updateAttribute(attributeId: string, attributeData: AttributeDTO): Observable<AttributeDTO> {
+        return this.http.put<AttributeDTO>(`${this.baseUrl}/${attributeId}`, attributeData)
+    }
+
+    deleteAttribute(attributeId: string): Observable<void> {
+        return this.http.delete<void>(`${this.baseUrl}/${attributeId}`).pipe(
+            tap(() => {
+                this.storyService.triggerRefresh();
+            }),
+        );
+    }
+}

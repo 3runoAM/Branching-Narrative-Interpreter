@@ -9,20 +9,25 @@
         </p-accordion>
     </div>
 
-    <div class="flex gap-8 justify-center">
-        <div class="flex flex-col items-center gap-y-2">
-            <a routerLink="all" routerLinkActive="active">Paragraphs</a>
-            <p>{{ storyDashboard().paragraphCount }}</p>
+    <div class="flex flex-wrap gap-2 justify-center">
+        <div class="flex flex-col items-center justify-center min-w-36 p-2 border-2 rounded border-(--blue)">
+            <a routerLink="all" class="title uppercase" routerLinkActive="orangeAndBold">Paragraphs</a>
+            <p class="title">{{ storyDashboard().paragraphCount }}</p>
         </div>
 
-        <div class="flex flex-col items-center gap-y-2">
-            <a routerLink="orphan" routerLinkActive="active">Orphan Choices</a>
-            <p>{{ storyDashboard().orphanChoicesCount }}</p>
+        <div class="flex flex-col items-center justify-center min-w-36 p-2 border-2 rounded border-(--blue)">
+            <a routerLink="orphan" class="title uppercase" routerLinkActive="orangeAndBold">Orphan Choices</a>
+            <p class="title"> {{ storyDashboard().orphanChoicesCount }}</p>
         </div>
 
-        <div class="flex flex-col items-center gap-y-2">
-            <a routerLink="items" routerLinkActive="active">Items</a>
-            <p>{{ storyDashboard().itemCount }}</p>
+        <div class="flex flex-col items-center justify-center min-w-36 p-2 border-2 rounded border-(--blue)">
+            <a routerLink="items" class="title uppercase" routerLinkActive="orangeAndBold">Items</a>
+            <p class="title">{{ storyDashboard().itemCount }}</p>
+        </div>
+
+        <div class="flex flex-col items-center justify-center min-w-36 p-2 border-2 rounded border-(--blue)">
+            <a routerLink="attributes" class="title uppercase" routerLinkActive="orangeAndBold">Attributes</a>
+            <p class="title" >{{ storyDashboard().attributeCount }}</p>
         </div>
     </div>
 
