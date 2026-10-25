@@ -1,17 +1,17 @@
 <p-fluid>
-    <div class="flex flex-col gap-4 p-10 w-full">
-        <form [formGroup]="creationForm" class="w-full" (ngSubmit)="confirmation()">
-            <div>
-                <label for="paragraphNumber">Title</label><br>
-                <small class="validationError">{{ creationForm.controls['title']["errorMessage"] }} </small>
-                <input pInputText formControlName="title" id="paragraphNumber" type="text" maxlength="100">
-            </div>
+    <form [formGroup]="creationForm" class="flex flex-col p-10 pl-5 pr-5 gap-y-5" (ngSubmit)="confirmation()">
+        <h1 class="title self-center">Create Story</h1>
+        <div>
+            <label for="paragraphNumber">Title</label><br>
+            <small class="validationError">{{ creationForm.controls['title']["errorMessage"] }} </small>
+            <input pInputText formControlName="title" id="paragraphNumber" type="text" maxlength="100">
+        </div>
 
-            <div>
-                <label for="plot">Plot</label><br>
-                <small class="validationError">{{ creationForm.controls['plot']["errorMessage"] }} </small>
-                <p-editor formControlName="plot" [style]="{'height':'320px'}">
-                    <ng-template #header>
+        <div>
+            <label for="plot">Plot</label><br>
+            <small class="validationError">{{ creationForm.controls['plot']["errorMessage"] }} </small>
+            <p-editor formControlName="plot" [style]="{'height':'320px'}" class="customEditor">
+                <ng-template #header>
                         <span class="ql-formats">
                             <button type="button" class="ql-bold" aria-label="Bold"></button>
                             <button type="button" class="ql-italic" aria-label="Italic"></button>
@@ -21,15 +21,16 @@
                             <select class="ql-background" aria-label="Background Color"></select>,
                             <button class="ql-clean" aria-label="Remove Formatting"></button>
                         </span>
-                    </ng-template>
-                </p-editor>
-            </div>
+                </ng-template>
+            </p-editor>
+        </div>
 
-
-            <div class="flex gap-2 w-full">
-                <button pButton type="submit" severity="success" class="w-full" [disabled]="creationForm.invalid">Save Story</button>
-                <button pButton type="button" severity="danger" class="w-full" (click)="cancelForm()">Cancel</button>
-            </div>
-        </form>
-    </div>
+        <div class="flex gap-2 w-full">
+            <button pButton type="submit" class="w-full transparent colorBorderGreen" [disabled]="creationForm.invalid">
+                Save Story
+            </button>
+            <button pButton type="button" class="w-full transparent colorBorderRed" (click)="cancelForm()">Cancel
+            </button>
+        </div>
+    </form>
 </p-fluid>
