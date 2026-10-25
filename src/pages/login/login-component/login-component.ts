@@ -8,13 +8,14 @@ import { Fluid } from 'primeng/fluid';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ButtonDirective } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
+import { Toast } from 'primeng/toast';
 
 @Component({
     selector: 'app-login-component',
     standalone: true,
     templateUrl: 'login-component.html',
     providers: [RxFormBuilder],
-    imports: [Fluid, ReactiveFormsModule, ButtonDirective, InputText],
+    imports: [Fluid, ReactiveFormsModule, ButtonDirective, InputText, Toast],
 })
 export class LoginComponent implements OnInit {
     loginForm: RxFormGroup;
@@ -40,10 +41,7 @@ export class LoginComponent implements OnInit {
                     this.router.navigate(['/stories']);
                 },
                 error: (error) => {
-                    this.feedbackService.showErrorsResponse(
-                        'Error',
-                        'Login failed: ' + error.error.message,
-                    );
+                    this.feedbackService.showErrorsResponse('Error','Login failed: ' + error.error.message);
                 },
             });
         }
