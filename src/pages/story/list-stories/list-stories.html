@@ -1,24 +1,24 @@
-<div class="flex flex-col gap-4 items-center p-5 pt-10">
+<div class="flex flex-col gap-6 items-center p-5 pt-10">
     <h1 class="title">Your Stories...</h1>
 
     <div class="flex items-center w-full">
-        <input pInputText type="text" class="input-off-white w-full" placeholder="Search by title..." [ngModel]="searchTerm()"/>
+        <input pInputText type="text" class="input-bar whiteBorder w-full" placeholder="Search by title..." [ngModel]="searchTerm()"/>
         <div class="flex">
-            <button pButton type="button" class="searchBarButtonA search" (click)="search()">
+            <button pButton type="button" class="searchBarButtonA whiteBorder colorGoldenBorderGrey" (click)="search()">
                 <svg data-p-icon="search" />
             </button>
-            <button pButton type="button" class="searchBarButtonB positive" (click)="newStory()">
+            <button pButton type="button" class="searchBarButtonB whiteBorder colorGoldenBorderGrey" (click)="newStory()">
                 <svg data-p-icon="plus-circle"/>
             </button>
         </div>
     </div>
-
-    <div class="flex flex-col items-center gap-4">
+    <br>
+    <div class="flex flex-col items-center">
         @if (pageData().data.length === 0) {
             <p>No stories found</p>
         } @else {
             <div class="flex flex-col gap-10">
-                <div class="flex flex-wrap gap-4 justify-center">
+                <div class="flex flex-wrap gap-x-8 gap-y-10 justify-center">
                     @for (story of pageData().data; track $index) {
                         <app-story-minimal [story]="story"
                                            (editEvent)="edit(story.id)"
