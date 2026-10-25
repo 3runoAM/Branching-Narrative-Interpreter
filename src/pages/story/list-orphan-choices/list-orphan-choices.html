@@ -1,10 +1,10 @@
 <div class="text-center w-full flex flex-col gap-4">
     <div class="flex flex-col gap-4 items-center">
-        <h2 class="subtitle">Orphan Choices</h2>
+        <h2 class="title">Orphan Choices</h2>
 
         <div class="flex items-center w-full">
-            <input pInputText type="number" class="input-off-white w-full" placeholder="Search by number..." [(ngModel)]="searchNumber" />
-            <button pButton type="button" class="searchBarButtonB search" (click)="search()">
+            <input pInputText type="number" class="input-bar whiteBorder w-full" placeholder="Search by number..." [ngModel]="searchNumber()" (ngModelChange)="searchNumber.set($event)" />
+            <button pButton type="button" class="searchBarButtonB whiteBorder colorGoldenBorderGrey" (click)="search()">
                 <svg data-p-icon="search" />
             </button>
         </div>
@@ -12,26 +12,27 @@
 
     <p-table [value]="orphanChoicesPageData().data" stripedRows size="large" [paginator]="true"
              [rows]="orphanChoicesPageData().pageSize"
+             paginatorStyleClass="transparent"
              [totalRecords]="orphanChoicesPageData().elementCount"
              [lazy]="true" [rowHover]="true" (onPage)="goToOrphanChoicesPage($event)">
         <ng-template #header>
             <tr>
-                <th>Paragraph Number</th>
-                <th>Actions</th>
+                <th class="transparent minTitle">Paragraph Number</th>
+                <th class="transparent minTitle">Actions</th>
             </tr>
         </ng-template>
 
         <ng-template #body let-paragraphNumber>
-            <tr>
+            <tr class="transparent">
                 <td>{{ paragraphNumber }}</td>
                 <td>
-                    <button pButton (click)="write(paragraphNumber)">Write</button>
+                    <button pButton class="transparent colorBorderGolden" (click)="write(paragraphNumber)">Write</button>
                 </td>
             </tr>
         </ng-template>
 
         <ng-template #emptymessage>
-            <tr>
+            <tr class="transparent">
                 <td colspan="4">No orphan choices found</td>
             </tr>
         </ng-template>
