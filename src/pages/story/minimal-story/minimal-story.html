@@ -1,9 +1,20 @@
-<div class="flex flex-col gap-4 border rounded w-full text-center p-5">
-    <h2>{{ story.title }}</h2>
+<div class="card flex flex-col gap-4 border rounded text-center p-5 min-w-60 relative">
+    <div class="corner top left"></div>
+    <div class="corner top right"></div>
+    <div class="corner bottom left"></div>
+    <div class="corner bottom right"></div>
 
-    <div class="flex gap-4 items-center">
-        <button pButton type="button" (click)="edit()">Edit</button>
-        <button pButton type="button" (click)="delete()">Delete</button>
-        <button pButton type="button" (click)="seeDetails()">See details</button>
+    <h2 title="{{ story.title }}" class="minTitle">{{ story.title }}</h2>
+
+    <div class="flex gap-4 justify-center">
+        <button pButton class="roundButton colorBorderYellow" type="button" title="Edit" (click)="edit()">
+            <svg data-p-icon="pen-line" class="mediumIcon"></svg>
+        </button>
+        <button pButton class="roundButton colorBorderRed" type="button" title="Delete" (click)="delete()">
+            <svg data-p-icon="trash" class="mediumIcon"></svg>
+        </button>
+        <button pButton class="roundButton colorBorderPurple" type="button" title="See Details" (click)="seeDetails()">
+            <svg data-p-icon="eye" class="mediumIcon"></svg>
+        </button>
     </div>
 </div>
