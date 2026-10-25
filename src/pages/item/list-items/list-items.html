@@ -1,35 +1,35 @@
 <div class="text-center w-full flex flex-col gap-4">
     <div class="flex flex-col gap-4 items-center">
-        <h2 class="subtitle">Items</h2>
+        <h2 class="title">Items</h2>
 
         <div class="flex items-center w-full">
-            <input pInputText type="text" class="input-off-white w-full" placeholder="Search by name..." [(ngModel)]="searchTerm" />
+            <input pInputText type="text" class="input-bar whiteBorder w-full" placeholder="Search by name..." [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" />
             <div class="flex">
-                <button pButton type="button" class="searchBarButtonA search" (click)="searchItems()">
+                <button pButton type="button" class="searchBarButtonA whiteBorder colorGoldenBorderGrey" (click)="searchItems()">
                     <svg data-p-icon="search" />
                 </button>
-                <button pButton type="button" class="searchBarButtonB positive" (click)="newItem()">
+                <button pButton type="button" class="searchBarButtonB whiteBorder colorGoldenBorderGrey"  (click)="newItem()">
                     <svg data-p-icon="plus-circle" />
                 </button>
             </div>
         </div>
     </div>
 
-    <p-table [value]="itemsPageData().data" stripedRows size="large" [paginator]="true"
-             [rows]="itemsPageData().pageSize"
+    <p-table [value]="itemsPageData().data" size="large" [paginator]="true"
+             [rows]="itemsPageData().pageSize" paginatorStyleClass="transparent"
              [totalRecords]="itemsPageData().elementCount"
              [lazy]="true" [rowHover]="true" (onPage)="goToItemsPage($event)">
         <ng-template #header>
             <tr>
-                <th>Name</th>
-                <th>Tag group</th>
-                <th>Prefix</th>
-                <th>Actions</th>
+                <th class="transparent minTitle min-w-40">Name</th>
+                <th class="transparent minTitle min-w-40">Tag group</th>
+                <th class="transparent minTitle min-w-40">Prefix</th>
+                <th class="transparent minTitle min-w-40">Actions</th>
             </tr>
         </ng-template>
 
         <ng-template #body let-minimalItem>
-            <tr>
+            <tr class="transparent">
                 <td>{{minimalItem.name}}</td>
                 <td>{{minimalItem.tagGroup}}</td>
                 @if (minimalItem.prefix) {
@@ -39,14 +39,14 @@
                 }
                 <td>
                     <p-menu #optionsMenu [popup]="true" [model]="optionsMenuItems" appendTo="body"></p-menu>
-                    <button pButton type="button"
+                    <button pButton type="button" class="transparent colorBorderPurple"
                             (click)="openOptionsMenu($event, minimalItem, optionsMenu)">Options</button>
                 </td>
             </tr>
         </ng-template>
 
         <ng-template #emptymessage>
-            <tr>
+            <tr class="transparent">
                 <td colspan="4">No items found</td>
             </tr>
         </ng-template>

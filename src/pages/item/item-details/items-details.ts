@@ -26,6 +26,11 @@ export class ItemDetails implements OnInit {
 
     ngOnInit() {
         this.loadItemDetails();
+        console.log("DETALHES DO ITEM CARREGADOS");
+        console.log("COM ESSE ITEM ID");
+        console.log(this.itemId);
+        console.log("COM ESSE ITEM");
+        console.log(this.item);
     }
 
     loadItemDetails() {
@@ -34,6 +39,9 @@ export class ItemDetails implements OnInit {
             this.itemService.getItemById(this.itemId).subscribe({
                 next: (res) => {
                     this.item.set(res);
+                    const cleanDescription = res.description?.replace(/&nbsp;/gi, ' ') ?? '';
+                    this.item.set({ ...res, description: cleanDescription });
+                    console.log("SETEI ESSE ITEM " , res);
                 },
                 error: (err) => {
                     this.feedbackMessageService.showErrorsResponse(
@@ -74,7 +82,7 @@ export class ItemDetails implements OnInit {
         if (this.itemId) {
             this.router.navigate([
                 '/item/form/:itemId'.replace(':itemId', this.itemId),
-            ]);
+            ], { state: { storyId: this.item()?.storyId } });
         }
     }
 }

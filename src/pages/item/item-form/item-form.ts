@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
     ReactiveTypedFormsModule,
     RxFormBuilder,
@@ -12,7 +12,6 @@ import { Fluid } from 'primeng/fluid';
 import { InputText } from 'primeng/inputtext';
 import { Editor } from 'primeng/editor';
 import { ButtonDirective } from 'primeng/button';
-import { UUID } from 'node:crypto';
 import { InputTags } from 'primeng/inputtags';
 
 @Component({
@@ -24,9 +23,7 @@ import { InputTags } from 'primeng/inputtags';
 })
 export class ItemForm implements OnInit {
     itemId?: string;
-    @Input()
-    storyId: UUID;
-
+    storyId: string;
     creationForm: RxFormGroup;
 
     constructor(
@@ -104,6 +101,7 @@ export class ItemForm implements OnInit {
     }
 
     cancel() {
+        console.log("CLIQUEI COM ", this.storyId);
         this.router.navigate([
             '/stories/:storyId/items'.replace(':storyId', this.storyId!.toString()),
         ]);

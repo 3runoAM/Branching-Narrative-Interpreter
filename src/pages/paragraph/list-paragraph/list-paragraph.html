@@ -1,46 +1,47 @@
 <div class="text-center w-full flex flex-col gap-4">
     <div class="flex flex-col gap-4 items-center">
-        <h2 class="subtitle">Paragraphs</h2>
+        <h2 class="title">Paragraphs</h2>
 
         <div class="flex items-center w-full">
-            <input pInputText type="text" class="input-off-white w-full" placeholder="Search by description..." [ngModel]="searchTerm()"/>
+            <input pInputText type="text" class="input-bar whiteBorder w-full" placeholder="Search by description..." [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"/>
             <div class="flex">
-                <button pButton type="button" class="searchBarButtonA search" (click)="searchParagraphs()">
+                <button pButton type="button" class="searchBarButtonA whiteBorder colorGoldenBorderGrey" (click)="searchParagraphs()">
                     <svg data-p-icon="search" />
                 </button>
-                <button pButton type="button" class="searchBarButtonB positive" (click)="newParagraph()">
+                <button pButton type="button" class="searchBarButtonB whiteBorder colorGoldenBorderGrey" (click)="newParagraph()">
                     <svg data-p-icon="plus-circle" />
                 </button>
             </div>
         </div>
     </div>
 
-    <p-table [value]="paragraphsPageData().data" stripedRows size="large" [paginator]="true"
+    <p-table [value]="paragraphsPageData().data" size="large" [paginator]="true"
              [rows]="paragraphsPageData().pageSize"
+             paginatorStyleClass="transparent"
              [totalRecords]="paragraphsPageData().elementCount" [lazy]="true" [rowHover]="true"
              (onPage)="goToParagraphsPage($event)">
         <ng-template #header>
             <tr>
-                <th>Paragraph Number</th>
-                <th>Type</th>
-                <th>Actions</th>
+                <th class="transparent minTitle">Paragraph Number</th>
+                <th class="transparent minTitle">Type</th>
+                <th class="transparent minTitle">Actions</th>
             </tr>
         </ng-template>
 
         <ng-template #body let-minimalParagraph>
-            <tr>
-                <td>{{ minimalParagraph.paragraphNumber }}</td>
+            <tr class="transparent">
+                <td >{{ minimalParagraph.paragraphNumber }}</td>
                 <td>{{ minimalParagraph.type }}</td>
                 <td>
                     <p-menu #optionsMenu [popup]="true" [model]="optionsMenuItems" appendTo="body"></p-menu>
-                    <button pButton type="button"
+                    <button pButton type="button" class="transparent colorBorderPurple"
                             (click)="openOptionsMenu($event, minimalParagraph, optionsMenu)">Options</button>
                 </td>
             </tr>
         </ng-template>
 
         <ng-template #emptymessage>
-            <tr>
+            <tr class="transparent">
                 <td colspan="4">No paragraphs found</td>
             </tr>
         </ng-template>

@@ -3,16 +3,18 @@
         @if (item().tagGroup) {
             <small>{{ item().tagGroup }}</small>
         }
-        <h1>{{ item().name }}</h1>
+        <h1 class="outsideTitle">{{ item().name }}</h1>
         @if (item().prefix) {
             <p>{{ item().prefix }}</p>
         }
+
+        <div class="bg-blue-950 rounded-lg p-5 max-w-90 text-center" [innerHTML]="item().description"></div>
     </div>
 
-    <div class="bg-blue-950 p-4 rounded-lg">
-        <p [innerHTML]="item().description"></p>
-    </div>
 
-    <button pButton type="button" severity="danger" (click)="confirmDeletion()">Delete</button>
-    <button pButton type="button" (click)="edit()">Edit</button>
+
+    <div class="flex gap-x-3 w-full">
+        <button pButton type="button" class="colorBorderGolden transparent w-full" (click)="edit()">Edit</button>
+        <button pButton type="button" class="colorBorderRed transparent w-full" (click)="confirmDeletion()">Delete</button>
+    </div>
 </div>

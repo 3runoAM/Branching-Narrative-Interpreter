@@ -1,8 +1,8 @@
 <p-fluid>
-    <div class="flex flex-col gap-y-2 items-center">
-        <div [formGroup]="itemChoiceForm" class="flex flex-col gap-y-4 items-center w-full">
+    <div class="flex flex-col gap-y-2 items-center p-4">
+        <div [formGroup]="itemChoiceForm" class="flex flex-col gap-y-6 items-center w-full">
             <div class="flex flex-col gap-y-2 w-full">
-                <label for="requirementReference">Item</label>
+                <label for="requirementReference">Item given</label>
                 <p-select [options]="minimalItemsSelectOptions" formControlName="itemId"
                           placeholder="Select requirement Item" optionLabel="name" optionValue="id"></p-select>
                 <small class="validationError">{{ itemChoiceForm.controls['itemId']["errorMessage"] }} </small>
@@ -17,6 +17,6 @@
             </div>
         </div>
 
-        <button pButton type="button" (click)="removeItemChoices()" class="max-h-10 max-w-96">Remove item choice</button>
+        <button pButton type="button" (click)="removeItemChoices()" class="max-w-[50%] transparent colorBorderRed">Remove item</button>
     </div>
 </p-fluid>

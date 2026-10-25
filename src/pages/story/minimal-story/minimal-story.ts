@@ -1,12 +1,13 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ButtonDirective } from 'primeng/button';
 import { MinimalStoryDTO } from '../../../dto/minimal-story-dto';
+import { PenLine, Trash, Eye } from '@primeicons/angular';
 
 @Component({
     selector: 'app-story-minimal',
     templateUrl: './minimal-story.html',
     standalone: true,
-    imports: [ButtonDirective],
+    imports: [ButtonDirective, PenLine, Trash, Eye],
 })
 export class MinimalStory {
     @Input()

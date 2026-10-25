@@ -132,6 +132,7 @@ export class ListParagraph implements OnInit {
     confirmDeletion(paragraphId: string) {
         this.confirmationService.confirm({
             message: 'Are you sure you want to delete this paragraph?',
+            icon: 'pi pi-exclamation-triangle',
             accept: () => {
                 this.paragraphService.deleteParagraph(paragraphId).subscribe({
                     next: () => {
