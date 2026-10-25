@@ -33,6 +33,9 @@ export class ChoiceFormComponent implements OnInit {
     choiceForm: RxFormGroup;
 
     @Input()
+    index: number;
+
+    @Input()
     storyId: string;
 
     minimalItemsSelectOptions? = signal<MinimalSelectItemDTO[]>(new Array<MinimalSelectItemDTO>());
@@ -49,7 +52,7 @@ export class ChoiceFormComponent implements OnInit {
     constructor(
         private formBuilder: RxFormBuilder,
         private itemService: ItemService,
-        private feedbackService: FeedbackMessageService
+        private feedbackService: FeedbackMessageService,
     ) {}
 
     ngOnInit() {
@@ -64,10 +67,16 @@ export class ChoiceFormComponent implements OnInit {
         this.itemService.getMinimalSelectItems(this.storyId).subscribe({
             next: (items) => {
                 this.minimalItemsSelectOptions.set(items);
-                this.feedbackService.showSuccessResponse('Success', 'Minimal select items fetched successfully');
+                this.feedbackService.showSuccessResponse(
+                    'Success',
+                    'Minimal select items fetched successfully',
+                );
             },
             error: (error) => {
-                this.feedbackService.showErrorMessage('Failed to fetch minimal select items', error);
+                this.feedbackService.showErrorMessage(
+                    'Failed to fetch minimal select items',
+                    error,
+                );
             },
         });
     }

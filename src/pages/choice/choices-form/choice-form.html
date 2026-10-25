@@ -1,41 +1,55 @@
-<div [formGroup]="choiceForm" class="flex flex-col gap-y-4 bg-blue-950 p-4 rounded-lg">
+<div [formGroup]="choiceForm" class="flex flex-col gap-y-8 p-4 border rounded-lg choiceCard">
     <div class="flex flex-col gap-y-4">
-        <div class="flex flex-col gap-y-1 max-w-99">
-            <label for="destinationName">Destination</label>
-            <small class="validationError">{{ choiceForm.controls['destinationNumber']["errorMessage"] }} </small>
-            <input pInputText formControlName="destinationNumber" id="destinationNumber" placeholder="Choice">
+        <p class="outsideTitle">Choice {{index+1}}</p>
+        <div class="flex flex-col gap-y-4">
+            <div class="flex flex-col gap-y-1 w-full">
+                <label for="destinationName">Destination</label>
+                <small class="validationError">{{ choiceForm.controls['destinationNumber']["errorMessage"] }} </small>
+                <input pInputText formControlName="destinationNumber" id="destinationNumber" placeholder="Choice">
+            </div>
+
+            <div class="flex flex-col gap-y-1 w-full">
+                <label for="description">Description</label>
+                <small class="validationError">{{ choiceForm.controls['description']["errorMessage"] }} </small>
+                <textarea pTextarea formControlName="description" id="description" placeholder="Description"></textarea>
+            </div>
         </div>
 
-        <div class="flex flex-col gap-y-1 w-full">
-            <label for="description">Description</label>
-            <small class="validationError">{{ choiceForm.controls['description']["errorMessage"] }} </small>
-            <textarea pTextarea formControlName="description" id="description" placeholder="Description"></textarea>
+        <div class="flex flex-row gap-x-2">
+            <button pButton type="button" class="w-full transparent colorBorderGolden" (click)="addRequirements()" [disabled]="!canAddRequirements()">New requirement</button>
+            <button pButton type="button" class="w-full transparent colorBorderGolden" (click)="addItemChoices()" [disabled]="!canAddItemChoices()">New item</button>
         </div>
     </div>
 
-    <div class="flex flex-row gap-x-4">
-        <button pButton type="button" (click)="addRequirements()" [disabled]="!canAddRequirements()">Add requirement</button>
-        <button pButton type="button" (click)="addItemChoices()" [disabled]="!canAddItemChoices()">Add item choice</button>
-        <button pButton type="button" severity="danger" (click)="removeChoice()" [disabled]="!canRemove">Remove</button>
-    </div>
+    @if (requirements.controls.length > 0 || itemChoices.controls.length > 0) {
+        <div class="flex flex-col gap-y-6">
+            <div formArrayName="requirements" class="flex flex-col gap-y-4">
+                @if (requirements.controls.length > 0) {
+                    <h1 class="outsideTitle pl-4">Requirement list</h1>
+                    @for (requirement of requirements.controls; track $index) {
+                        <app-requirement-form [requirementForm]="requirement | asRxFormGroup"
+                                              [index]="$index"
+                                              [minimalItemsSelectOptions]="minimalItemsSelectOptions()"
+                                              (removeRequirementEvent)="removeRequirements($index)"
+                        ></app-requirement-form>
+                    }
+                }
+            </div>
 
-    <div formArrayName="requirements" class="flex flex-col gap-y-4">
-        @for (requirement of requirements.controls; track $index) {
-            <app-requirement-form
-                [requirementForm]="requirement | asRxFormGroup"
-                [minimalItemsSelectOptions]="minimalItemsSelectOptions()"
-                (removeRequirementEvent)="removeRequirements($index)"
-            ></app-requirement-form>
-        }
-    </div>
+            <div formArrayName="itemChoices" class="flex flex-col flex-wrap gap-y-4">
+                @if (itemChoices.controls.length > 0) {
+                    <h1 class="outsideTitle pl-4">Item list</h1>
+                    @for (itemChoice of itemChoices.controls; track $index) {
+                        <app-item-choice-form [itemChoiceForm]="itemChoice | asRxFormGroup"
+                                              [index]="$index"
+                                              [minimalItemsSelectOptions]="minimalItemsSelectOptions()"
+                                              (removeItemChoiceEvent)="removeItemChoices($index)"
+                        ></app-item-choice-form>
+                    }
+                }
+            </div>
+        </div>
+    }
 
-    <div formArrayName="itemChoices" class="flex flex-col gap-y-4">
-        @for (itemChoice of itemChoices.controls; track $index) {
-            <app-item-choice-form
-                [itemChoiceForm]="itemChoice | asRxFormGroup"
-                [minimalItemsSelectOptions]="minimalItemsSelectOptions()"
-                (removeItemChoiceEvent)="removeItemChoices($index)"
-            ></app-item-choice-form>
-        }
-    </div>
+    <button pButton type="button" class="w-full transparent colorBorderRed self-center max-w-[70%]" (click)="removeChoice()" [disabled]="!canRemove">Remove choice</button>
 </div>
