@@ -32,6 +32,9 @@ export class ItemChoiceForm {
     @Input()
     itemChoiceForm: RxFormGroup;
 
+    @Input()
+    index: number;
+
     @Output()
     removeItemChoiceEvent: EventEmitter<void> = new EventEmitter();
 
