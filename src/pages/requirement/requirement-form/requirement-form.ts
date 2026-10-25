@@ -21,6 +21,9 @@ export class RequirementFormComponent {
     @Input()
     requirementForm: RxFormGroup;
 
+    @Input()
+    index: number;
+
     @Output()
     removeRequirementEvent: EventEmitter<void> = new EventEmitter();
 
