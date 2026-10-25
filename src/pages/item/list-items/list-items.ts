@@ -10,8 +10,8 @@ import { Table } from 'primeng/table';
 import { ButtonDirective } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { PlusCircle, Search } from '@primeicons/angular';
 import { Menu } from 'primeng/menu';
+import { PlusCircle, Search } from '@primeicons/angular';
 
 @Component({
     standalone: true,
@@ -23,9 +23,9 @@ import { Menu } from 'primeng/menu';
         InputText,
         ReactiveFormsModule,
         FormsModule,
+        Menu,
         Search,
         PlusCircle,
-        Menu,
     ],
 })
 export class ListItems implements OnInit {
@@ -112,7 +112,7 @@ export class ListItems implements OnInit {
                     this.router.navigate(['item/form/:itemId'.replace(':itemId', itemId)], {
                         state: { storyId: this.storyId },
                     });
-                }
+                },
             },
             {
                 label: 'Delete',
