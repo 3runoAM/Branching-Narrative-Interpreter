@@ -1,13 +1,21 @@
 import { OperationChoiceRequirement } from "../enum/operation-choice-requirement"
 import { prop } from '@rxweb/reactive-form-validators';
 import { ItemDTO } from './item-dto';
+import { AttributeDTO } from './attribute-dto';
+import { RequirementType } from '../enum/requirement-type';
 
 export class FullRequirementDTO {
     @prop()
-    operationChoiceRequirement: OperationChoiceRequirement = OperationChoiceRequirement.EQUAL;
+    item: ItemDTO;
 
     @prop()
-    item: ItemDTO;
+    attribute: AttributeDTO;
+
+    @prop()
+    requirementType: RequirementType;
+
+    @prop()
+    operationChoiceRequirement: OperationChoiceRequirement;
 
     @prop()
     quantityNeeded: number;

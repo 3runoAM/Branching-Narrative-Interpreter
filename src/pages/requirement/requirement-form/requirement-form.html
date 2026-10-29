@@ -2,15 +2,31 @@
     <div class="flex flex-col gap-y-2 items-center p-4">
         <div [formGroup]="requirementForm" class="flex flex-col gap-y-4 items-center w-full">
             <div class="flex flex-col gap-y-2 w-full">
-                <label for="requirementReference">Item required</label>
-                <p-select [options]="minimalItemsSelectOptions" formControlName="itemId"
-                          placeholder="Select requirement Item" optionLabel="name" optionValue="id"></p-select>
-                <small class="validationError">{{ requirementForm.controls['itemId']["errorMessage"] }} </small>
+                <label for="requirementType">Requirement type</label>
+                <p-select [options]="requirementType" formControlName="requirementType"
+                          placeholder="Select requirement type" optionLabel="label" optionValue="value"></p-select>
+                <small class="validationError">{{ requirementForm.controls['requirementType']["errorMessage"] }} </small>
             </div>
 
+            @if (requirementForm.controls['requirementType'].value === RequirementType.HAS_ITEM) {
+                <div class="flex flex-col gap-y-2 w-full">
+                    <label for="requirementReference">Item required</label>
+                    <p-select [options]="minimalItemsSelectOptions" formControlName="itemId"
+                              placeholder="Select requirement Item" optionLabel="name" optionValue="id"></p-select>
+                    <small class="validationError">{{ requirementForm.controls['itemId']["errorMessage"] }} </small>
+                </div>
+            } @else if (requirementForm.controls['requirementType'].value === RequirementType.HAS_ATTRIBUTE) {
+                <div class="flex flex-col gap-y-2 w-full">
+                    <label for="requirementReference">Attribute required</label>
+                    <p-select [options]="minimalAttributesSelectOptions" formControlName="attributeId"
+                              placeholder="Select requirement Attribute" optionLabel="name" optionValue="id"></p-select>
+                    <small class="validationError">{{ requirementForm.controls['attributeId']["errorMessage"] }} </small>
+                </div>
+            }
+
             <div class="flex flex-col gap-y-2 w-full">
-                <label for="requirementType">Requirement Type</label>
-                <p-select [options]="requirementTypes" formControlName="operationChoiceRequirement" placeholder="Select requirement Type"
+                <label for="requirementType">Operation for required {{ requirementForm.controls['requirementType'].value === RequirementType.HAS_ATTRIBUTE ? 'attribute' : 'item' }}</label>
+                <p-select [options]="operationRequired" formControlName="operationChoiceRequirement" placeholder="Select requirement Type"
                           optionLabel="label" optionValue="value"></p-select>
                 <small class="validationError">{{ requirementForm.controls['operationChoiceRequirement']["errorMessage"] }} </small>
             </div>

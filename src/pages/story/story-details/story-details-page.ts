@@ -54,6 +54,8 @@ export class StoryDetailsPage implements OnInit {
             this.storyService.getStoryInfo(this.id).subscribe({
                 next: (res) => {
                     this.storyDashboard.set(res);
+                    const cleanDescription = res.plot?.replace(/&nbsp;/gi, ' ') ?? '';
+                    this.storyDashboard.set({ ...res, plot: cleanDescription });
                 },
                 error: (err) => {
                     this.feedbackMessageService.showErrorsResponse(

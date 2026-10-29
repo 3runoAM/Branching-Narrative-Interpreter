@@ -30,6 +30,7 @@
                         <app-requirement-form [requirementForm]="requirement | asRxFormGroup"
                                               [index]="$index"
                                               [minimalItemsSelectOptions]="minimalItemsSelectOptions()"
+                                              [minimalAttributesSelectOptions]="minimalAttributesSelectOptions()"
                                               (removeRequirementEvent)="removeRequirements($index)"
                         ></app-requirement-form>
                     }

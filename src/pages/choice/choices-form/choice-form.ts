@@ -12,6 +12,9 @@ import { ItemService } from '../../../service/item.service';
 import { ItemChoiceDTO } from '../../../dto/item-choice-dto';
 import { ItemChoiceForm } from '../../item-choice/item-choice-form/item-choice';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
+import { AttributeDTO } from '../../../dto/attribute-dto';
+import { AttributeService } from '../../../service/attribute.service';
+import { MinimalAttributeSelectDTO } from '../../../dto/minimal-attribute-select-dto';
 
 @Component({
     templateUrl: './choice-form.html',
@@ -39,6 +42,7 @@ export class ChoiceFormComponent implements OnInit {
     storyId: string;
 
     minimalItemsSelectOptions? = signal<MinimalSelectItemDTO[]>(new Array<MinimalSelectItemDTO>());
+    minimalAttributesSelectOptions? = signal<MinimalAttributeSelectDTO[]>(new Array<MinimalAttributeSelectDTO>());
 
     @Input()
     canAdd: boolean;
@@ -52,11 +56,13 @@ export class ChoiceFormComponent implements OnInit {
     constructor(
         private formBuilder: RxFormBuilder,
         private itemService: ItemService,
+        private attributeService: AttributeService,
         private feedbackService: FeedbackMessageService,
     ) {}
 
     ngOnInit() {
         this.getMinimalSelectItems();
+        this.getAttributesSelectOptions();
     }
 
     removeChoice() {
@@ -77,6 +83,21 @@ export class ChoiceFormComponent implements OnInit {
                     'Failed to fetch minimal select items',
                     error,
                 );
+            },
+        });
+    }
+
+    getAttributesSelectOptions() {
+        this.attributeService.getMinimalSelectAttributes(this.storyId).subscribe({
+            next: (attributes) => {
+                this.minimalAttributesSelectOptions.set(attributes);
+                this.feedbackService.showSuccessResponse('Success','Attributes fetched successfully');
+                console.log('Attributes fetched successfully:', attributes);
+
+                console.log('minimalAttributesSelectOptions:', this.minimalAttributesSelectOptions());
+            },
+            error: (error) => {
+                this.feedbackService.showErrorMessage('Failed to fetch attributes', error);
             },
         });
     }

@@ -5,6 +5,7 @@ import { Observable, tap } from 'rxjs';
 import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { AttributeByStoryIdSearchDTO } from '../dto/attribute-by-storyId-search-dto';
 import { AttributeDTO } from '../dto/attribute-dto';
+import { MinimalAttributeSelectDTO } from '../dto/minimal-attribute-select-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -18,7 +19,11 @@ export class AttributeService {
     private readonly baseUrl = 'http://localhost:8081/attribute';
 
     createAttribute(attributeData: AttributeDTO): Observable<AttributeDTO> {
-        return this.http.post<AttributeDTO>(this.baseUrl, attributeData)
+        return this.http.post<AttributeDTO>(this.baseUrl, attributeData);
+    }
+
+    getMinimalSelectAttributes(storyId: string): Observable<MinimalAttributeSelectDTO[]> {
+        return this.http.get<MinimalAttributeSelectDTO[]>(`${this.baseUrl}/${storyId}/all-minimal`);
     }
 
     getAttributeById(attributeId: string): Observable<AttributeDTO> {
@@ -26,11 +31,11 @@ export class AttributeService {
     }
 
     search(searchDTO: AttributeByStoryIdSearchDTO): Observable<PageableResultDTO<AttributeDTO>> {
-        return this.http.post<PageableResultDTO<AttributeDTO>>(`${this.baseUrl}/${searchDTO.storyId}/all`, searchDTO);
+        return this.http.post<PageableResultDTO<AttributeDTO>>(`${this.baseUrl}/${searchDTO.storyId}/all`,searchDTO);
     }
 
     updateAttribute(attributeId: string, attributeData: AttributeDTO): Observable<AttributeDTO> {
-        return this.http.put<AttributeDTO>(`${this.baseUrl}/${attributeId}`, attributeData)
+        return this.http.put<AttributeDTO>(`${this.baseUrl}/${attributeId}`, attributeData);
     }
 
     deleteAttribute(attributeId: string): Observable<void> {

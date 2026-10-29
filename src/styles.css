@@ -137,12 +137,28 @@ button.roundButton {
     border: none !important;
 }
 
+.p-accordioncontent,
+.p-accordioncontent-wrapper,
+.p-accordioncontent-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+}
+
+.p-accordioncontent-content * {
+    white-space: normal !important;
+}
+
 .p-accordionheader {
     display: flex !important;
     justify-content: center !important;
     gap: 0.8rem !important;
     font-size: 1rem !important;
 }
+
 
 .p-icon-sign-out {
     color: var(--orange) !important;
@@ -238,6 +254,11 @@ button.roundButton {
 .choiceCard {
     background-color: var(--blueish-grey) !important;
     filter: drop-shadow(0 0 0.19rem var(--blue));
+}
+
+.choiceCardDetails {
+    background-color: var(--blueish-grey) !important;
+    filter: drop-shadow(0 0 0.3rem var(--spooky-red));
 }
 
 /* CARDS DE STORIES*/

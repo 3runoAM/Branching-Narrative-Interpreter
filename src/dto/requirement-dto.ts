@@ -8,18 +8,27 @@ import {
     required,
 } from '@rxweb/reactive-form-validators';
 import { FORM_MESSAGES } from '../utils/formMessages';
-import { REQUIREMENT_TYPE_VALUES } from '../utils/enumUtils';
+import { OPERATION_REQUIREMENT } from '../utils/enumUtils';
+import { RequirementType } from '../enum/requirement-type';
 
 export class RequirementDTO {
     @prop()
-    @required({ message: FORM_MESSAGES.requirementType.required })
-    @oneOf({ matchValues: REQUIREMENT_TYPE_VALUES, message: FORM_MESSAGES.requirementType.oneOf })
-    operationChoiceRequirement: OperationChoiceRequirement = OperationChoiceRequirement.EQUAL;
+    itemId: string;
 
     @prop()
-    @notEmpty({ message: FORM_MESSAGES.requirementRef.notEmpty })
-    @required({ message: FORM_MESSAGES.requirementRef.required })
-    itemId: string;
+    attributeId: string;
+
+    @prop()
+    @required({ message: FORM_MESSAGES.requirementType.required })
+    @prop()
+    requirementType: RequirementType = RequirementType.HAS_ITEM;
+
+    @required({ message: FORM_MESSAGES.operationChoiceRequirement.required })
+    @oneOf({
+        matchValues: OPERATION_REQUIREMENT,
+        message: FORM_MESSAGES.operationChoiceRequirement.oneOf,
+    })
+    operationChoiceRequirement: OperationChoiceRequirement = OperationChoiceRequirement.EQUAL;
 
     @prop()
     @required({ message: FORM_MESSAGES.quantityNeeded.required })
