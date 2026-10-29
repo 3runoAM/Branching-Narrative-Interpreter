@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'pr
 import { Chip } from 'primeng/chip';
 import { FullParagraphDTO } from '../../../dto/full-paragraph-dto';
 import { Fluid } from 'primeng/fluid';
+import { RequirementType } from '../../../enum/requirement-type';
 
 @Component({
     selector: 'paragraph-details',
@@ -48,6 +49,8 @@ export class ParagraphDetails implements OnInit {
             this.paragraphService.getFullParagraphById(this.paragraphId).subscribe({
                 next: (res) => {
                     this.paragraph.set(res);
+                    const cleanDescription = res.description?.replace(/&nbsp;/gi, ' ') ?? '';
+                    this.paragraph.set({ ...res, description: cleanDescription });
                     this.paragraphChart = this.createParagraphChart();
                 },
                 error: (err) => {
@@ -78,7 +81,9 @@ export class ParagraphDetails implements OnInit {
                     'Success',
                     'Paragraph deleted successfully',
                 );
-                this.router.navigate(['/paragraph/list']);
+                this.router.navigate([
+                    'stories/:storyId/all'.replace(':storyId', this.paragraph()?.storyId || ''),
+                ]);
             },
             error: (err) => {
                 this.feedbackMessageService.showErrorsResponse('Error deleting paragraph', err);
@@ -110,4 +115,6 @@ export class ParagraphDetails implements OnInit {
             },
         ];
     }
+
+    protected readonly RequirementType = RequirementType;
 }
