@@ -33,6 +33,10 @@ export const FORM_MESSAGES = {
         required: 'Requirement type is required',
         oneOf: 'Requirement type must be one of the valid types',
     },
+    operationChoiceRequirement: {
+        required: 'Requirement type is required',
+        oneOf: 'Requirement type must be one of the valid types',
+    },
     requirementRef: {
         unique: 'Requirement reference must be unique',
         required: 'Requirement reference is required',
