@@ -39,8 +39,7 @@ export class StoryDetailsPage implements OnInit {
     ngOnInit() {
         this.loadStoryDetails();
 
-        this.storyService.refreshObservable
-            .pipe(
+        this.storyService.refreshObservable.pipe(
                 switchMap(() => this.storyService.getStoryInfo(this.id)),
                 takeUntilDestroyed(this.destroyRef),
             )
