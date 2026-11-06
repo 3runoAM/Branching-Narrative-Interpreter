@@ -8,4 +8,5 @@ export class StoryDashboardDTO {
     orphanChoicesCount: number;
     itemCount: number;
     attributeCount: number;
+    enemyCount: number;
 }
