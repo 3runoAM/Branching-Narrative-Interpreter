@@ -16,6 +16,7 @@ import { LoginComponent } from '../pages/login/login-component/login-component';
 import { ListAttributes } from '../pages/attribute/list-attributes/list-attributes';
 import { AttributeDetails } from '../pages/attribute/attribute-details/attribute-details';
 import { AttributeForm } from '../pages/attribute/attribute-form/attribute-form';
+import { ListEnemies } from '../pages/enemy/list-enemies/list-enemies';
 
 export const routes: Routes = [
     {
@@ -76,6 +77,10 @@ export const routes: Routes = [
                         path: 'attributes',
                         component: ListAttributes,
                     },
+                    {
+                        path: 'enemies',
+                        component: ListEnemies,
+                    },
                 ],
             },
             // ROTAS DE PARAGRAPH
@@ -126,6 +131,22 @@ export const routes: Routes = [
                 component: AttributeForm,
                 canActivate: [authGuard],
             },
+            // ROTAS DE Enemy
+            // {
+            //     path: 'enemy/details/:enemyId',
+            //     component: EnemyDetails,
+            //     canActivate: [authGuard],
+            // },
+            // {
+            //     path: 'enemy/form',
+            //     component: EnemyForm,
+            //     canActivate: [authGuard],
+            // },
+            // {
+            //     path: 'enemy/form/:enemyId',
+            //     component: EnemyForm,
+            //     canActivate: [authGuard],
+            // },
         ],
     },
     {
