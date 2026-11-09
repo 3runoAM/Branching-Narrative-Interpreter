@@ -1,6 +1,6 @@
 import { prop } from '@rxweb/reactive-form-validators';
 
-import { ItemDTO } from './item-dto';
+import { ItemDTO } from '../item/item-dto';
 
 export class FullItemChoiceDTO {
     @prop()

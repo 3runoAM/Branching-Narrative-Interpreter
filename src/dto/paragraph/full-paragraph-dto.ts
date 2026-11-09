@@ -1,9 +1,9 @@
-import { Type } from '../enum/type';
+import { Type } from '../../enum/type';
 import {
     prop,
     propArray,
 } from '@rxweb/reactive-form-validators';
-import { FullChoiceDTO } from './full-choice-dto';
+import { FullChoiceDTO } from '../choice/full-choice-dto';
 
 export class FullParagraphDTO {
     @prop()

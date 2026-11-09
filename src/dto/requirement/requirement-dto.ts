@@ -1,4 +1,4 @@
-import { OperationChoiceRequirement } from "../enum/operation-choice-requirement"
+import { OperationChoiceRequirement } from "../../enum/operation-choice-requirement"
 import {
     notEmpty,
     numeric,
@@ -7,9 +7,9 @@ import {
     prop,
     required,
 } from '@rxweb/reactive-form-validators';
-import { FORM_MESSAGES } from '../utils/formMessages';
-import { OPERATION_REQUIREMENT } from '../utils/enumUtils';
-import { RequirementType } from '../enum/requirement-type';
+import { FORM_MESSAGES } from '../../utils/formMessages';
+import { OPERATION_REQUIREMENT } from '../../utils/enumUtils';
+import { RequirementType } from '../../enum/requirement-type';
 
 export class RequirementDTO {
     @prop()

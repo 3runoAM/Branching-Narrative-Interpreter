@@ -1,7 +1,7 @@
 import { maxLength, notEmpty, prop, propArray, required } from '@rxweb/reactive-form-validators';
-import { FORM_MESSAGES } from '../utils/formMessages';
-import { FullRequirementDTO } from './full-requirement-dto';
-import { FullItemChoiceDTO } from './full-item-choice-dto';
+import { FORM_MESSAGES } from '../../utils/formMessages';
+import { FullRequirementDTO } from '../attribute/full-requirement-dto';
+import { FullItemChoiceDTO } from '../item-choice/full-item-choice-dto';
 
 export class FullChoiceDTO {
     @prop()
