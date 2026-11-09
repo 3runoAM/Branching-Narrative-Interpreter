@@ -3,9 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { StoryService } from './story.service';
 import { Observable, tap } from 'rxjs';
 import { PageableResultDTO } from '../dto/pageable-result-dto';
-import { AttributeByStoryIdSearchDTO } from '../dto/attribute-by-storyId-search-dto';
-import { AttributeDTO } from '../dto/attribute-dto';
-import { MinimalAttributeSelectDTO } from '../dto/minimal-attribute-select-dto';
+import { AttributeByStoryIdSearchDTO } from '../dto/attribute/attribute-by-storyId-search-dto';
+import { AttributeDTO } from '../dto/attribute/attribute-dto';
+import { MinimalAttributeSelectDTO } from '../dto/attribute/minimal-attribute-select-dto';
 
 @Injectable({
     providedIn: 'root',

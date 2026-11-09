@@ -9,9 +9,9 @@ import { PlusCircle, Search, Pencil } from '@primeicons/angular';
 import { Component, Input, OnInit, signal } from '@angular/core';
 import { PageableResultDTO } from '../../../dto/pageable-result-dto';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
-import { AttributeByStoryIdSearchDTO } from '../../../dto/attribute-by-storyId-search-dto';
+import { AttributeByStoryIdSearchDTO } from '../../../dto/attribute/attribute-by-storyId-search-dto';
 import { AttributeService } from '../../../service/attribute.service';
-import { AttributeDTO } from '../../../dto/attribute-dto';
+import { AttributeDTO } from '../../../dto/attribute/attribute-dto';
 
 @Component({
     selector: 'app-list-attributes',

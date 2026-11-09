@@ -6,9 +6,9 @@ import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
 import { ButtonDirective } from 'primeng/button';
 import { Fluid } from 'primeng/fluid';
-import { MinimalSelectItemDTO } from '../../../dto/minimal-select-item-dto';
+import { MinimalSelectItemDTO } from '../../../dto/item/minimal-select-item-dto';
 import { InputNumber } from 'primeng/inputnumber';
-import { MinimalAttributeSelectDTO } from '../../../dto/minimal-attribute-select-dto';
+import { MinimalAttributeSelectDTO } from '../../../dto/attribute/minimal-attribute-select-dto';
 import { RequirementType } from '../../../enum/requirement-type';
 
 @Component({

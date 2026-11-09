@@ -1,7 +1,7 @@
 import { Component, DestroyRef, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { StoryService } from '../../../service/story.service';
-import { StoryDashboardDTO } from '../../../dto/story-dashboard-dto';
+import { StoryDashboardDTO } from '../../../dto/story/story-dashboard-dto';
 import { Fluid } from 'primeng/fluid';
 import { Table } from 'primeng/table';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';

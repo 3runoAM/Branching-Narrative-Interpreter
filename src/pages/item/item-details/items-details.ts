@@ -2,7 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { ConfirmationService } from 'primeng/api';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ItemDTO } from '../../../dto/item-dto';
+import { ItemDTO } from '../../../dto/item/item-dto';
 import { ItemService } from '../../../service/item.service';
 import { ButtonDirective } from 'primeng/button';
 

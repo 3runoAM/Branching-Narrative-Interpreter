@@ -7,7 +7,7 @@ import { FeedbackMessageService } from '../../../service/feedback-message.servic
 import { OrganizationChart, OrgChartNode } from 'primeng/organizationchart';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'primeng/accordion';
 import { Chip } from 'primeng/chip';
-import { FullParagraphDTO } from '../../../dto/full-paragraph-dto';
+import { FullParagraphDTO } from '../../../dto/paragraph/full-paragraph-dto';
 import { Fluid } from 'primeng/fluid';
 import { RequirementType } from '../../../enum/requirement-type';
 

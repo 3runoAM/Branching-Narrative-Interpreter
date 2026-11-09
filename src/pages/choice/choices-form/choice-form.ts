@@ -1,20 +1,20 @@
 import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
 import { ReactiveFormsModule } from '@angular/forms';
-import { RequirementDTO } from '../../../dto/requirement-dto';
+import { RequirementDTO } from '../../../dto/requirement/requirement-dto';
 import { RequirementFormComponent } from '../../requirement/requirement-form/requirement-form';
 import { AsRxFormGroup } from '../../../pipes/asRxFormGroup';
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 import { ButtonDirective } from 'primeng/button';
-import { MinimalSelectItemDTO } from '../../../dto/minimal-select-item-dto';
+import { MinimalSelectItemDTO } from '../../../dto/item/minimal-select-item-dto';
 import { ItemService } from '../../../service/item.service';
-import { ItemChoiceDTO } from '../../../dto/item-choice-dto';
+import { ItemChoiceDTO } from '../../../dto/item-choice/item-choice-dto';
 import { ItemChoiceForm } from '../../item-choice/item-choice-form/item-choice';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
-import { AttributeDTO } from '../../../dto/attribute-dto';
+import { AttributeDTO } from '../../../dto/attribute/attribute-dto';
 import { AttributeService } from '../../../service/attribute.service';
-import { MinimalAttributeSelectDTO } from '../../../dto/minimal-attribute-select-dto';
+import { MinimalAttributeSelectDTO } from '../../../dto/attribute/minimal-attribute-select-dto';
 
 @Component({
     templateUrl: './choice-form.html',

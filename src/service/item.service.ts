@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { PageableResultDTO } from '../dto/pageable-result-dto';
-import { MinimalItemDTO } from '../dto/minimal-item-dto';
-import { ItemByStoryIdSearchDTO } from '../dto/item-by-storyId-search-dto';
-import { ItemDTO } from '../dto/item-dto';
-import { MinimalSelectItemDTO } from '../dto/minimal-select-item-dto';
+import { MinimalItemDTO } from '../dto/item/minimal-item-dto';
+import { ItemByStoryIdSearchDTO } from '../dto/item/item-by-storyId-search-dto';
+import { ItemDTO } from '../dto/item/item-dto';
+import { MinimalSelectItemDTO } from '../dto/item/minimal-select-item-dto';
 import { StoryService } from './story.service';
 
 @Injectable({

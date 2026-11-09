@@ -6,7 +6,7 @@ import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 import { ButtonDirective } from 'primeng/button';
 import { RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
-import { MinimalSelectItemDTO } from '../../../dto/minimal-select-item-dto';
+import { MinimalSelectItemDTO } from '../../../dto/item/minimal-select-item-dto';
 import { Fluid } from 'primeng/fluid';
 import { Select } from 'primeng/select';
 import { InputNumber } from 'primeng/inputnumber';

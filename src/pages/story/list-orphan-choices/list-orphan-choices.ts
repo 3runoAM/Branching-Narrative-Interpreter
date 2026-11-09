@@ -3,7 +3,7 @@ import { PageableResultDTO } from '../../../dto/pageable-result-dto';
 import { ParagraphService } from '../../../service/paragraph.service';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { OrphanChoicesByStorySearchDTO } from '../../../dto/orphan-choices-by-story-search-dto';
+import { OrphanChoicesByStorySearchDTO } from '../../../dto/story/orphan-choices-by-story-search-dto';
 import { Table } from 'primeng/table';
 import { ButtonDirective } from 'primeng/button';
 import { Search } from '@primeicons/angular';

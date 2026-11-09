@@ -5,7 +5,7 @@ import { InputText } from 'primeng/inputtext';
 import { ButtonDirective } from 'primeng/button';
 import { FormsModule } from '@angular/forms';
 import { Search, PlusCircle } from '@primeicons/angular';
-import { MinimalStoryDTO } from '../../../dto/minimal-story-dto';
+import { MinimalStoryDTO } from '../../../dto/story/minimal-story-dto';
 import { SearchDTO } from '../../../dto/search-dto';
 import { Router } from '@angular/router';
 import { UUID } from 'node:crypto';
