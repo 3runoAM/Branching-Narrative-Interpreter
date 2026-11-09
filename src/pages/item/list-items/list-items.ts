@@ -1,10 +1,10 @@
 import { Component, Input, OnInit, signal } from '@angular/core';
 import { PageableResultDTO } from '../../../dto/pageable-result-dto';
-import { MinimalItemDTO } from '../../../dto/minimal-item-dto';
+import { MinimalItemDTO } from '../../../dto/item/minimal-item-dto';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { ConfirmationService, MenuItem } from 'primeng/api';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ItemByStoryIdSearchDTO } from '../../../dto/item-by-storyId-search-dto';
+import { ItemByStoryIdSearchDTO } from '../../../dto/item/item-by-storyId-search-dto';
 import { ItemService } from '../../../service/item.service';
 import { Table } from 'primeng/table';
 import { ButtonDirective } from 'primeng/button';

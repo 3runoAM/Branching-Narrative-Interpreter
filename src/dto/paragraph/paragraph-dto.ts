@@ -1,5 +1,5 @@
-import { Type } from '../enum/type';
-import { ChoiceDTO } from './choice-dto';
+import { Type } from '../../enum/type';
+import { ChoiceDTO } from '../choice/choice-dto';
 import {
     maxLength,
     notEmpty,
@@ -8,8 +8,8 @@ import {
     propArray,
     required,
 } from '@rxweb/reactive-form-validators';
-import { PARAGRAPH_TYPE_VALUES, PARAGRAPH_TYPES } from '../utils/enumUtils';
-import { FORM_MESSAGES } from '../utils/formMessages';
+import { PARAGRAPH_TYPE_VALUES, PARAGRAPH_TYPES } from '../../utils/enumUtils';
+import { FORM_MESSAGES } from '../../utils/formMessages';
 
 export class ParagraphDTO {
     @prop()

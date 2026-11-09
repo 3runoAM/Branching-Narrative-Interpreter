@@ -1,4 +1,4 @@
-import { Type } from '../enum/type';
+import { Type } from '../../enum/type';
 
 export class MinimalParagraphDTO {
     id: string;

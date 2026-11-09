@@ -1,9 +1,9 @@
 import { Component, Input, OnInit, signal } from '@angular/core';
 import { PageableResultDTO } from '../../../dto/pageable-result-dto';
-import { MinimalParagraphDTO } from '../../../dto/minimal-paragraph-dto';
+import { MinimalParagraphDTO } from '../../../dto/paragraph/minimal-paragraph-dto';
 import { ParagraphService } from '../../../service/paragraph.service';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
-import { ParagraphByStoryIdSearchDTO } from '../../../dto/paragraph-by-story-id-search-sto';
+import { ParagraphByStoryIdSearchDTO } from '../../../dto/paragraph/paragraph-by-story-id-search-dto';
 import { Table } from 'primeng/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Menu, MenuModule } from 'primeng/menu';

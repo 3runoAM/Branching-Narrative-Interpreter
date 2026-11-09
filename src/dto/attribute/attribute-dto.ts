@@ -1,5 +1,5 @@
 import { numeric, NumericValueType, prop, required } from '@rxweb/reactive-form-validators';
-import { FORM_MESSAGES } from '../utils/formMessages';
+import { FORM_MESSAGES } from '../../utils/formMessages';
 
 export class AttributeDTO {
     @prop()

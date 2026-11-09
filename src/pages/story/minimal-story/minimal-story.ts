@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ButtonDirective } from 'primeng/button';
-import { MinimalStoryDTO } from '../../../dto/minimal-story-dto';
+import { MinimalStoryDTO } from '../../../dto/story/minimal-story-dto';
 import { PenLine, Trash, Eye } from '@primeicons/angular';
 
 @Component({

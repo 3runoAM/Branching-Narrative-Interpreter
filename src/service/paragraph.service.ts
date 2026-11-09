@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
-import { ParagraphByStoryIdSearchDTO } from '../dto/paragraph-by-story-id-search-sto';
+import { ParagraphByStoryIdSearchDTO } from '../dto/paragraph/paragraph-by-story-id-search-dto';
 import { PageableResultDTO } from '../dto/pageable-result-dto';
-import { MinimalParagraphDTO } from '../dto/minimal-paragraph-dto';
+import { MinimalParagraphDTO } from '../dto/paragraph/minimal-paragraph-dto';
 import { HttpClient } from '@angular/common/http';
-import { OrphanChoicesByStorySearchDTO } from '../dto/orphan-choices-by-story-search-dto';
-import { ParagraphDTO } from '../dto/paragraph-dto';
-import { FullParagraphDTO } from '../dto/full-paragraph-dto';
+import { OrphanChoicesByStorySearchDTO } from '../dto/story/orphan-choices-by-story-search-dto';
+import { ParagraphDTO } from '../dto/paragraph/paragraph-dto';
+import { FullParagraphDTO } from '../dto/paragraph/full-paragraph-dto';
 import { StoryService } from './story.service';
 
 @Injectable({

@@ -7,7 +7,7 @@ import {
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AttributeService } from '../../../service/attribute.service';
-import { AttributeDTO } from '../../../dto/attribute-dto';
+import { AttributeDTO } from '../../../dto/attribute/attribute-dto';
 import { Fluid } from 'primeng/fluid';
 import { InputText } from 'primeng/inputtext';
 import { InputNumber } from 'primeng/inputnumber';

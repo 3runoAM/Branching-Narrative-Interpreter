@@ -3,7 +3,7 @@ import { ButtonDirective } from 'primeng/button';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { ConfirmationService } from 'primeng/api';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AttributeDTO } from '../../../dto/attribute-dto';
+import { AttributeDTO } from '../../../dto/attribute/attribute-dto';
 import { AttributeService } from '../../../service/attribute.service';
 
 @Component({

@@ -3,8 +3,8 @@ import { ReactiveFormsModule} from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PARAGRAPH_TYPES } from '../../../utils/enumUtils';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
-import { ParagraphDTO } from '../../../dto/paragraph-dto';
-import { ChoiceDTO } from '../../../dto/choice-dto';
+import { ParagraphDTO } from '../../../dto/paragraph/paragraph-dto';
+import { ChoiceDTO } from '../../../dto/choice/choice-dto';
 import { Type } from '../../../enum/type';
 import { ChoiceFormComponent } from '../../choice/choices-form/choice-form';
 import { AsRxFormGroup } from '../../../pipes/asRxFormGroup';
@@ -15,9 +15,9 @@ import { ButtonDirective } from 'primeng/button';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ParagraphService } from '../../../service/paragraph.service';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
-import { RequirementDTO } from '../../../dto/requirement-dto';
+import { RequirementDTO } from '../../../dto/requirement/requirement-dto';
 import { Editor } from 'primeng/editor';
-import { ItemChoiceDTO } from '../../../dto/item-choice-dto';
+import { ItemChoiceDTO } from '../../../dto/item-choice/item-choice-dto';
 
 @Component({
     selector: 'app-paragraph-form',

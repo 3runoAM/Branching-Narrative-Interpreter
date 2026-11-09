@@ -1,7 +1,7 @@
-import { RequirementDTO } from './requirement-dto';
+import { RequirementDTO } from '../requirement/requirement-dto';
 import { maxLength, notEmpty, prop, propArray, required } from '@rxweb/reactive-form-validators';
-import { FORM_MESSAGES } from '../utils/formMessages';
-import { ItemChoiceDTO } from './item-choice-dto';
+import { FORM_MESSAGES } from '../../utils/formMessages';
+import { ItemChoiceDTO } from '../item-choice/item-choice-dto';
 
 export class ChoiceDTO {
     @prop()
