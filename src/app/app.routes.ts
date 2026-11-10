@@ -18,6 +18,7 @@ import { AttributeDetails } from '../pages/attribute/attribute-details/attribute
 import { AttributeForm } from '../pages/attribute/attribute-form/attribute-form';
 import { ListEnemies } from '../pages/enemy/list-enemies/list-enemies';
 import { EnemyDetails } from '../pages/enemy/enemy-details/enemy-details';
+import { EnemyForm } from '../pages/enemy/enemy-form/enemy-form';
 
 export const routes: Routes = [
     {
@@ -138,16 +139,16 @@ export const routes: Routes = [
                 component: EnemyDetails,
                 canActivate: [authGuard],
             },
-            // {
-            //     path: 'enemy/form',
-            //     component: EnemyForm,
-            //     canActivate: [authGuard],
-            // },
-            // {
-            //     path: 'enemy/form/:enemyId',
-            //     component: EnemyForm,
-            //     canActivate: [authGuard],
-            // },
+            {
+                path: 'enemy/form',
+                component: EnemyForm,
+                canActivate: [authGuard],
+            },
+            {
+                path: 'enemy/form/:enemyId',
+                component: EnemyForm,
+                canActivate: [authGuard],
+            },
         ],
     },
     {
