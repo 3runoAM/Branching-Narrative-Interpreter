@@ -1,0 +1,49 @@
+<p-fluid>
+    <form [formGroup]="creationForm" class="flex flex-col p-10 pl-5 pr-5 gap-y-5" (ngSubmit)="confirmation()">
+        <h1 class="title self-center">{{enemyId ? 'Update' : 'Create'}} Enemy</h1>
+        <div>
+            <label for="name">Name</label><br>
+            <input pInputText formControlName="name" id="name" type="text">
+        </div>
+
+        <div>
+            <label for="plot">Description</label><br>
+            <p-editor formControlName="description" [style]="{'height':'320px'}" class="customEditor">
+                <ng-template #header>
+                        <span class="ql-formats">
+                            <button type="button" class="ql-bold" aria-label="Bold"></button>
+                            <button type="button" class="ql-italic" aria-label="Italic"></button>
+                            <button type="button" class="ql-underline" aria-label="Underline"></button>
+                            <button type="button" class="ql-strike" aria-label="Strike"></button>
+                            <select class="ql-color" aria-label="Text Color"></select>
+                            <select class="ql-background" aria-label="Background Color"></select>,
+                            <button class="ql-clean" aria-label="Remove Formatting"></button>
+                        </span>
+                </ng-template>
+            </p-editor>
+        </div>
+
+        <div class="flex flex-col gap-y-2 w-full">
+            <label for="attributes">Attributes</label>
+            <p-select [multiple]="true" [options]="minimalAttributesSelectOptions"
+                      formControlName="attributes" [showClear]="true"
+                      placeholder="Select enemy attribute" optionLabel="name" optionValue="id"></p-select>
+        </div>
+
+        <div>
+            <label>Tag group</label>
+            <p-inputtags formControlName="tagGroup" [max]="1" />
+        </div>
+
+        <div class="flex gap-2">
+            <button pButton type="submit" class="transparent colorBorderGolden">
+                @if (this.enemyId) {
+                    Update enemy
+                } @else {
+                    Create enemy
+                }
+            </button>
+            <button pButton class="transparent colorBorderRed" (click)="cancelForm()">Cancel</button>
+        </div>
+    </form>
+</p-fluid>

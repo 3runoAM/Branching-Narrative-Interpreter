@@ -101,7 +101,6 @@ export class ItemForm implements OnInit {
     }
 
     cancel() {
-        console.log("CLIQUEI COM ", this.storyId);
         this.router.navigate([
             '/stories/:storyId/items'.replace(':storyId', this.storyId!.toString()),
         ]);

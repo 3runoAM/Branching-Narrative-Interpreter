@@ -92,9 +92,6 @@ export class ChoiceFormComponent implements OnInit {
             next: (attributes) => {
                 this.minimalAttributesSelectOptions.set(attributes);
                 this.feedbackService.showSuccessResponse('Success','Attributes fetched successfully');
-                console.log('Attributes fetched successfully:', attributes);
-
-                console.log('minimalAttributesSelectOptions:', this.minimalAttributesSelectOptions());
             },
             error: (error) => {
                 this.feedbackService.showErrorMessage('Failed to fetch attributes', error);

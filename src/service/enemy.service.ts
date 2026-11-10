@@ -6,12 +6,12 @@ import { MinimalEnemyDTO } from '../dto/enemy/minimal-enemy-dto';
 import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { Observable, tap } from 'rxjs';
 import { EnemyDTO } from '../dto/enemy/enemy-dto';
+import { CreateEnemyDTO } from '../dto/enemy/create-enemy-dto';
 
 @Injectable({
     providedIn: 'root',
 })
 export class EnemyService {
-
     constructor(
         private http: HttpClient,
         private storyService: StoryService,
@@ -26,8 +26,16 @@ export class EnemyService {
         );
     }
 
+    create(createEnemyDTO: CreateEnemyDTO): Observable<CreateEnemyDTO> {
+        return this.http.post<CreateEnemyDTO>(`${this.baseUrl}`, createEnemyDTO);
+    }
+
     getEnemyById(enemyId: string): Observable<EnemyDTO> {
         return this.http.get<EnemyDTO>(`${this.baseUrl}/${enemyId}`);
+    }
+
+    update(enemyId: string, updateEnemyDTO: CreateEnemyDTO): Observable<CreateEnemyDTO> {
+        return this.http.put<CreateEnemyDTO>(`${this.baseUrl}/${enemyId}`, updateEnemyDTO);
     }
 
     deleteEnemy(enemyId: string): Observable<String> {
@@ -37,5 +45,4 @@ export class EnemyService {
             }),
         );
     }
-
 }
