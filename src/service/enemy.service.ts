@@ -5,6 +5,7 @@ import { EnemyByStoryIdSearchDTO } from '../dto/enemy/enemy-by-story-id-search-d
 import { MinimalEnemyDTO } from '../dto/enemy/minimal-enemy-dto';
 import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { Observable, tap } from 'rxjs';
+import { EnemyDTO } from '../dto/enemy/enemy-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -23,6 +24,10 @@ export class EnemyService {
             `${this.baseUrl}/${searchDTO.storyId}/all`,
             searchDTO,
         );
+    }
+
+    getEnemyById(enemyId: string): Observable<EnemyDTO> {
+        return this.http.get<EnemyDTO>(`${this.baseUrl}/${enemyId}`);
     }
 
     deleteEnemy(enemyId: string): Observable<String> {
