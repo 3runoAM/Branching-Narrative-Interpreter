@@ -17,6 +17,7 @@ import { ListAttributes } from '../pages/attribute/list-attributes/list-attribut
 import { AttributeDetails } from '../pages/attribute/attribute-details/attribute-details';
 import { AttributeForm } from '../pages/attribute/attribute-form/attribute-form';
 import { ListEnemies } from '../pages/enemy/list-enemies/list-enemies';
+import { EnemyDetails } from '../pages/enemy/enemy-details/enemy-details';
 
 export const routes: Routes = [
     {
@@ -132,11 +133,11 @@ export const routes: Routes = [
                 canActivate: [authGuard],
             },
             // ROTAS DE Enemy
-            // {
-            //     path: 'enemy/details/:enemyId',
-            //     component: EnemyDetails,
-            //     canActivate: [authGuard],
-            // },
+            {
+                path: 'enemy/details/:enemyId',
+                component: EnemyDetails,
+                canActivate: [authGuard],
+            },
             // {
             //     path: 'enemy/form',
             //     component: EnemyForm,
