@@ -59,7 +59,6 @@ export class EnemyForm implements OnInit {
 
         if (navigation?.extras.state) {
             if (navigation.extras.state['storyId']) {
-                console.log('Story ID from navigation state:', navigation.extras.state['storyId']);
                 this.storyId = navigation.extras.state['storyId'];
             }
         }
@@ -75,8 +74,6 @@ export class EnemyForm implements OnInit {
         this.attributeService.getMinimalSelectAttributes(this.storyId).subscribe({
             next: (attributes) => {
                 this.minimalAttributesSelectOptions = attributes;
-                console.log('Atributos carregados com sucesso');
-                console.log(this.minimalAttributesSelectOptions);
             },
             error: (error) => {
                 this.feedbackService.showErrorMessage('Failed to fetch attributes', error);
@@ -120,9 +117,6 @@ export class EnemyForm implements OnInit {
         createEnemyDTO.storyId = this.storyId;
         createEnemyDTO.tagGroup = this.creationForm.get('tagGroup')?.value?.join('') || null;
         createEnemyDTO.attributes = this.creationForm.get('attributes')?.value || [];
-        console.log('Form submission data:', createEnemyDTO);
-        this.findInvalidControls(this.creationForm);
-
         if (this.enemyId) {
             createEnemyDTO.id = this.enemyId;
 
@@ -157,26 +151,5 @@ export class EnemyForm implements OnInit {
 
     cancelForm() {
         this.router.navigate(['/stories']);
-    }
-
-    findInvalidControls(control: AbstractControl, path: string = ''): void {
-        if (control.invalid) {
-            if (control instanceof FormControl) {
-                console.log(`❌ ${path} —`, control.errors);
-            }
-
-            if (control instanceof FormGroup) {
-                Object.keys(control.controls).forEach((key) => {
-                    const childPath = path ? `${path}.${key}` : key;
-                    this.findInvalidControls(control.controls[key], childPath);
-                });
-            }
-
-            if (control instanceof FormArray) {
-                control.controls.forEach((child, index) => {
-                    this.findInvalidControls(child, `${path}[${index}]`);
-                });
-            }
-        }
     }
 }
