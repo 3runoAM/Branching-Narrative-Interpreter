@@ -44,7 +44,7 @@ export class EnemyForm implements OnInit {
 
     creationForm: RxFormGroup;
 
-    minimalAttributesSelectOptions: MinimalAttributeSelectDTO[];
+    minimalAttributesSelectOptions: MinimalAttributeSelectDTO[] = [];
 
     constructor(
         private enemyService: EnemyService,

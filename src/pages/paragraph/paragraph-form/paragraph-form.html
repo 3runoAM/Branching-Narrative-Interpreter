@@ -1,6 +1,6 @@
 <p-fluid>
     <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="flex flex-col p-10 pl-5 pr-5 gap-y-5">
-        <h1 class="title self-center">{{paragraphId ? 'Update' : 'Create'}} Paragraph</h1>
+        <h1 class="title self-center">{{ paragraphId ? 'Update' : 'Create' }} Paragraph</h1>
         <div>
             <label>Number</label>
             <input pInputText formControlName="paragraphNumber" class="border border-b-black">
@@ -45,11 +45,41 @@
                       optionValue="value"></p-select>
         </div>
 
+        @if (showEnemies) {
+            <div class="flex flex-col gap-y-8 p-4 border rounded-lg choiceCard">
+                <div class="flex">
+                    <p-select [(ngModel)]="toAddEnemyId"
+                              [ngModelOptions]="{standalone: true}"
+                              [options]="minimalEnemySelectOptions"
+                              [showClear]="true"
+                              optionLabel="name"
+                              optionValue="id"
+                              placeholder="Select enemy">
+                    </p-select>
+                    <button pButton type="button" class="transparent colorBorderGreen max-w-20"
+                            (click)="addEnemy()" [disabled]="!canAddEnemy()">Add
+                    </button>
+                </div>
+
+                <h3 class="outsideTitle">Enemy List</h3>
+                <ul class="flex flex-col gap-y-3">
+                    @for (id of selectedEnemyIds; track $index) {
+                        <li class="flex gap-x-2 w-full justify-between">
+                            <h3 class="text-lg">{{ enemyName(id) }}</h3>
+                            <button pButton type="button" severity="danger" class="transparent colorBorderRed max-w-20 justify-self-start" (click)="removeEnemy($index)">Remove</button>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+
         @if (showChoices) {
             <div formArrayName="choices" class="flex flex-col gap-y-10">
                 <div class="flex flex-col gap-y-4">
                     <h3 class="text-lg font-bold">Choices</h3>
-                    <button pButton type="button" class="transparent colorBorderGreen" (click)="addChoice()" [disabled]="!canAddChoices()">New Choice</button>
+                    <button pButton type="button" class="transparent colorBorderGreen" (click)="addChoice()"
+                            [disabled]="!canAddChoices()">New Choice
+                    </button>
                 </div>
 
                 @for (choice of choices.controls; track $index) {
@@ -67,8 +97,12 @@
         }
 
         <div class="flex gap-x-4">
-            <button pButton type="submit" class="p-4 transparent colorBorderGreen" [disabled]="creationForm.invalid">{{paragraphId ? 'Update' : 'Create'}}</button>
-            <button pButton severity="danger" type="button" class="p-4 transparent colorBorderRed" (click)="cancel()">Cancel</button>
+            <button pButton type="submit" class="p-4 transparent colorBorderGreen"
+                    [disabled]="creationForm.invalid || !isValidBattleType()">{{ paragraphId ? 'Update' : 'Create' }}
+            </button>
+            <button pButton severity="danger" type="button" class="p-4 transparent colorBorderRed" (click)="cancel()">
+                Cancel
+            </button>
         </div>
     </form>
 </p-fluid>

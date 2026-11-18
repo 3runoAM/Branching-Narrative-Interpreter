@@ -33,4 +33,6 @@ export class ParagraphDTO {
 
     @propArray(ChoiceDTO, { createBlank: true, allowMaxIndex: 3 })
     choices: ChoiceDTO[];
+
+    enemiesIds: string[];
 }

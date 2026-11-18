@@ -4,6 +4,7 @@ import {
     propArray,
 } from '@rxweb/reactive-form-validators';
 import { FullChoiceDTO } from '../choice/full-choice-dto';
+import { EnemyDTO } from '../enemy/enemy-dto';
 
 export class FullParagraphDTO {
     @prop()
@@ -20,4 +21,7 @@ export class FullParagraphDTO {
 
     @propArray(FullChoiceDTO, { createBlank: true, allowMaxIndex: 3 })
     choices: FullChoiceDTO[];
+
+    @propArray(EnemyDTO, { createBlank: true, allowMaxIndex: 1 })
+    enemiesIds: EnemyDTO[];
 }

@@ -19,15 +19,19 @@ export class EnemyService {
 
     private readonly baseUrl = 'http://localhost:8081/enemy';
 
-    searchEnemiesByStoryId(searchDTO: EnemyByStoryIdSearchDTO): Observable<PageableResultDTO<MinimalEnemyDTO>> {
+    create(createEnemyDTO: CreateEnemyDTO): Observable<CreateEnemyDTO> {
+        return this.http.post<CreateEnemyDTO>(`${this.baseUrl}`, createEnemyDTO);
+    }
+
+    searchEnemiesByStoryId( searchDTO: EnemyByStoryIdSearchDTO): Observable<PageableResultDTO<MinimalEnemyDTO>> {
         return this.http.post<PageableResultDTO<MinimalEnemyDTO>>(
             `${this.baseUrl}/${searchDTO.storyId}/all`,
             searchDTO,
         );
     }
 
-    create(createEnemyDTO: CreateEnemyDTO): Observable<CreateEnemyDTO> {
-        return this.http.post<CreateEnemyDTO>(`${this.baseUrl}`, createEnemyDTO);
+    getAllMinimalEnemyByStoryId(storyId: string): Observable<MinimalEnemyDTO[]> {
+        return this.http.get<MinimalEnemyDTO[]>(`${this.baseUrl}/${storyId}/all-minimal`);
     }
 
     getEnemyById(enemyId: string): Observable<EnemyDTO> {

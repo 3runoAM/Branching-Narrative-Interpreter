@@ -1,5 +1,12 @@
 import { Component, DestroyRef } from '@angular/core';
-import { ReactiveFormsModule} from '@angular/forms';
+import {
+    FormControl,
+    FormArray,
+    ReactiveFormsModule,
+    FormsModule,
+    AbstractControl,
+    FormGroup,
+} from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PARAGRAPH_TYPES } from '../../../utils/enumUtils';
 import { RxFormArray, RxFormBuilder, RxFormGroup } from '@rxweb/reactive-form-validators';
@@ -14,10 +21,13 @@ import { Select } from 'primeng/select';
 import { ButtonDirective } from 'primeng/button';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ParagraphService } from '../../../service/paragraph.service';
+import { EnemyService } from '../../../service/enemy.service';
 import { FeedbackMessageService } from '../../../service/feedback-message.service';
 import { RequirementDTO } from '../../../dto/requirement/requirement-dto';
 import { Editor } from 'primeng/editor';
 import { ItemChoiceDTO } from '../../../dto/item-choice/item-choice-dto';
+import { MinimalEnemyDTO } from '../../../dto/enemy/minimal-enemy-dto';
+import { MinimalEnemySelectDTO } from '../../../dto/enemy/minimal-enemy-select-dto';
 
 @Component({
     selector: 'app-paragraph-form',
@@ -31,6 +41,7 @@ import { ItemChoiceDTO } from '../../../dto/item-choice/item-choice-dto';
         Select,
         ButtonDirective,
         Editor,
+        FormsModule,
     ],
     providers: [RxFormBuilder],
     templateUrl: './paragraph-form.html',
@@ -45,8 +56,14 @@ export class ParagraphForm {
     storyId: string;
     writingParagraphNumber?: number;
 
+    showEnemies = false;
+    minimalEnemySelectOptions: MinimalEnemySelectDTO[] = [];
+    selectedEnemyIds: string[] = [];
+    toAddEnemyId: string | null = null;
+
     constructor(
         private paragraphService: ParagraphService,
+        private enemyService: EnemyService,
         private feedbackService: FeedbackMessageService,
         private formBuilder: RxFormBuilder,
         private route: ActivatedRoute,
@@ -67,8 +84,11 @@ export class ParagraphForm {
 
     ngOnInit() {
         this.creationForm = this.formBuilder.formGroup(new ParagraphDTO()) as RxFormGroup;
+        this.creationForm.setControl('enemiesIds', new FormArray<FormControl<string | null>>([]));
+
         this.addChoice();
         this.loadParagraphData();
+        this.loadMinimalEnemySelectOptions();
         this.patchCreationFormWithState();
 
         this.creationForm
@@ -79,12 +99,28 @@ export class ParagraphForm {
                     this.choices.clear();
                     this.choices.disable();
                     this.showChoices = false;
+                    this.showEnemies = false;
                 } else {
                     if (this.choices.length === 0) this.addChoice();
                     this.choices.enable();
                     this.showChoices = true;
                 }
+
+                if (value === Type.BATTLE) {
+                    this.showEnemies = true;
+                } else {
+                    this.selectedEnemyIds = [];
+                    this.showEnemies = false;
+                }
             });
+
+        console.log(
+            'Paragraph form initialized with storyId:',
+            this.storyId,
+            'and writingParagraphNumber:',
+            this.writingParagraphNumber,
+        );
+        console.log('Initial form value:', this.creationForm.getRawValue());
     }
 
     private loadParagraphData() {
@@ -95,11 +131,36 @@ export class ParagraphForm {
                     this.storyId = paragraph.storyId;
                     this.creationForm.patchValue(paragraph);
                     this.patchChoices(paragraph);
+
+                    console.log('Paragraph data loaded:', paragraph);
+
+                    this.selectedEnemyIds = paragraph.enemiesIds ?? [];
+                    this.showEnemies = paragraph.type === Type.BATTLE;
+
+                    this.loadMinimalEnemySelectOptions();
                 },
                 error: (error) => {
                     this.feedbackService.showErrorsResponse(
                         'Error',
                         'Failed to load paragraph data',
+                    );
+                },
+            });
+        }
+    }
+
+    private loadMinimalEnemySelectOptions() {
+        if (this.storyId) {
+            this.enemyService.getAllMinimalEnemyByStoryId(this.storyId).subscribe({
+                next: (enemies) => {
+                    console.log('ENEMIES RECEIVED ', enemies);
+                    this.minimalEnemySelectOptions = enemies;
+                    console.log('Minimal enemies loaded:', this.minimalEnemySelectOptions);
+                },
+                error: (error) => {
+                    this.feedbackService.showErrorsResponse(
+                        'Error',
+                        'Failed to load minimal enemy options',
                     );
                 },
             });
@@ -146,34 +207,16 @@ export class ParagraphForm {
         }
     }
 
-    get choices(): RxFormArray {
-        return this.creationForm.get('choices') as RxFormArray;
-    }
-
-    canAddChoices() {
-        return this.choices.length < 4;
-    }
-
-    addChoice() {
-        if (this.canAddChoices()) {
-            this.choices.push(this.formBuilder.formGroup(new ChoiceDTO()));
-        }
-    }
-
-    canRemove() {
-        return this.choices.length > 1;
-    }
-
-    removeChoice(index: number) {
-        if (this.canRemove()) {
-            this.choices.removeAt(index);
-        }
-    }
-
     submitForm() {
         if (this.paragraphId) {
             const updateParagraph = this.creationForm.getRawValue() as ParagraphDTO;
             updateParagraph.storyId = this.storyId;
+            updateParagraph.enemiesIds = this.selectedEnemyIds;
+
+            this.findInvalidControls(this.creationForm);
+
+            console.log('Form submitted for update:', updateParagraph);
+
             this.paragraphService.updateParagraph(this.paragraphId, updateParagraph).subscribe({
                 next: (res) => {
                     this.feedbackService.showSuccessResponse(
@@ -191,6 +234,10 @@ export class ParagraphForm {
         } else {
             const creationParagraphDTO = this.creationForm.getRawValue() as ParagraphDTO;
             creationParagraphDTO.storyId = this.storyId;
+            creationParagraphDTO.enemiesIds = this.selectedEnemyIds;
+
+            console.log('Form submitted for creation:', creationParagraphDTO);
+            this.findInvalidControls(this.creationForm);
             this.paragraphService.createParagraph(creationParagraphDTO).subscribe({
                 next: (res) => {
                     this.feedbackService.showSuccessResponse(
@@ -216,5 +263,85 @@ export class ParagraphForm {
         } else {
             this.router.navigate(['/stories']);
         }
+    }
+
+    /* metodos de choice */
+
+    get choices(): RxFormArray {
+        return this.creationForm.get('choices') as RxFormArray;
+    }
+
+    canAddChoices() {
+        return this.choices.length < 4;
+    }
+
+    addChoice() {
+        if (this.canAddChoices()) {
+            this.choices.push(this.formBuilder.formGroup(new ChoiceDTO()));
+        }
+    }
+
+    canRemove() {
+        return this.choices.length > 1;
+    }
+
+    removeChoice(index: number) {
+        if (this.canRemove()) {
+            this.choices.removeAt(index);
+        }
+    }
+
+    /*metodos de enemiesids*/
+    canAddEnemy() {
+        return !!this.toAddEnemyId && this.selectedEnemyIds.length < 2;
+    }
+
+    addEnemy() {
+        if (this.canAddEnemy()) {
+            console.log('Adding enemy with ID:', this.toAddEnemyId);
+            this.selectedEnemyIds.push(this.toAddEnemyId!);
+            this.toAddEnemyId = null;
+        }
+
+        console.log('Current selectedEnemyIds:', this.selectedEnemyIds);
+    }
+
+    removeEnemy(i: number) {
+        console.log('Removing enemy at index:', i);
+        this.selectedEnemyIds.splice(i, 1);
+    }
+
+    enemyName(id: string) {
+        return this.minimalEnemySelectOptions.find((e) => e.id === id)?.name;
+    }
+
+    findInvalidControls(control: AbstractControl, path: string = ''): void {
+        if (control.invalid) {
+            if (control instanceof FormControl) {
+                console.log(`❌ ${path} —`, control.errors);
+            }
+
+            if (control instanceof FormGroup) {
+                Object.keys(control.controls).forEach((key) => {
+                    const childPath = path ? `${path}.${key}` : key;
+                    this.findInvalidControls(control.controls[key], childPath);
+                });
+            }
+
+            if (control instanceof FormArray) {
+                control.controls.forEach((child, index) => {
+                    this.findInvalidControls(child, `${path}[${index}]`);
+                });
+            }
+        }
+    }
+
+    protected isValidBattleType() {
+        if (this.creationForm.get('type')?.value === Type.BATTLE) {
+            if (this.selectedEnemyIds.length === 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }
