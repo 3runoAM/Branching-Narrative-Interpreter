@@ -35,13 +35,13 @@
 
                                     @if (requirement.requirementType.toString() === "HAS_ITEM") {
                                         <li class="flex gap-x-1 text-left">
-                                            <p>You need {{ requirement.item.name }} {{requirement.operationChoiceRequirement}} {{requirement.quantityNeeded}}</p>
+                                            <p>You
+                                                need {{ requirement.item.name }} {{ requirement.operationChoiceRequirement }} {{ requirement.quantityNeeded }}</p>
                                         </li>
-                                    }
-
-                                    @else if (requirement.requirementType.toString() === "HAS_ATTRIBUTE") {
+                                    } @else if (requirement.requirementType.toString() === "HAS_ATTRIBUTE") {
                                         <li class="flex gap-x-1 text-left">
-                                            <p>You need {{ requirement.attribute.name }} {{requirement.operationChoiceRequirement}} {{requirement.quantityNeeded}}</p>
+                                            <p>You
+                                                need {{ requirement.attribute.name }} {{ requirement.operationChoiceRequirement }} {{ requirement.quantityNeeded }}</p>
                                         </li>
                                     }
                                 }
@@ -66,6 +66,19 @@
         </ul>
     </div>
 
+    @if (paragraph().enemiesIds && paragraph().enemiesIds.length > 0) {
+        <div class="flex flex-col gap-y-2 w-full items-center">
+            <p class="subtitle">Enemy List</p>
+            <ul class="flex flex-col gap-2 w-full items-center">
+                @for (enemy of paragraph().enemiesIds; track enemy) {
+                    <li>
+                        <p>{{ enemy.name }}</p>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+
     <div class="w-full text-center">
         <h2 class="subtitle">Paragraph {{ paragraph().paragraphNumber }} Chart</h2>
         <p-organizationchart [value]="paragraphChart"></p-organizationchart>
@@ -73,7 +86,8 @@
 
     <div class="flex gap-x-3 w-full">
         <button pButton type="button" class="colorBorderGolden transparent w-full" (click)="edit()">Edit</button>
-        <button pButton type="button" class="colorBorderRed transparent w-full" (click)="confirmDeletion()">Delete</button>
+        <button pButton type="button" class="colorBorderRed transparent w-full" (click)="confirmDeletion()">Delete
+        </button>
     </div>
 </div>
 

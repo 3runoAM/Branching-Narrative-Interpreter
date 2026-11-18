@@ -52,6 +52,8 @@ export class ParagraphDetails implements OnInit {
                     const cleanDescription = res.description?.replace(/&nbsp;/gi, ' ') ?? '';
                     this.paragraph.set({ ...res, description: cleanDescription });
                     this.paragraphChart = this.createParagraphChart();
+
+                    console.log('Paragraph details loaded successfully:', res);
                 },
                 error: (err) => {
                     this.feedbackMessageService.showErrorsResponse(
