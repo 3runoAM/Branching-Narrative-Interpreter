@@ -5,16 +5,29 @@ import { ConfirmationService } from 'primeng/api';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AttributeDTO } from '../../../dto/attribute/attribute-dto';
 import { AttributeService } from '../../../service/attribute.service';
+import { FormsModule } from '@angular/forms';
+import { InputText } from 'primeng/inputtext';
+import { Table } from 'primeng/table';
+import { PageableResultDTO } from '../../../dto/pageable-result-dto';
+import { MinimalParagraphDTO } from '../../../dto/paragraph/minimal-paragraph-dto';
+import { ParagraphByAttributeIdSearchDTO } from '../../../dto/paragraph/paragraph-by-attribute-id-search-dto';
+import { Search } from '@primeicons/angular';
 
 @Component({
     selector: 'app-attribute-details',
     standalone: true,
     templateUrl: './attribute-details.html',
-    imports: [ButtonDirective],
+    imports: [ButtonDirective, FormsModule, InputText, Table, Search],
 })
 export class AttributeDetails implements OnInit {
     attributeId?: string;
     attribute? = signal<AttributeDTO>(new AttributeDTO());
+
+    searchTerm = signal<string>('');
+    paragraphsPageData = signal<PageableResultDTO<MinimalParagraphDTO>>(
+        new PageableResultDTO<MinimalParagraphDTO>(),
+    );
+    currentParagraphsPage: number = 1;
 
     constructor(
         private attributeService: AttributeService,
@@ -26,6 +39,7 @@ export class AttributeDetails implements OnInit {
 
     ngOnInit() {
         this.loadAttributeDetails();
+        this.searchRelatedParagraphs();
     }
 
     loadAttributeDetails() {
@@ -76,5 +90,42 @@ export class AttributeDetails implements OnInit {
                 state: { storyId: this.attribute()?.storyId },
             });
         }
+    }
+
+    searchRelatedParagraphs() {
+        if (this.attributeId) {
+            const search = new ParagraphByAttributeIdSearchDTO(
+                this.attributeId,
+                this.searchTerm().toString(),
+                this.currentParagraphsPage,
+            );
+
+            this.attributeService.searchParagraphsByAttributeId(search).subscribe({
+                next: (res) => {
+                    this.paragraphsPageData.set(res);
+                    this.feedbackMessageService.showSuccessResponse(
+                        'Success',
+                        'Related paragraphs loaded successfully',
+                    );
+                },
+                error: (err) => {
+                    this.feedbackMessageService.showErrorsResponse('Error loading paragraphs', err);
+                },
+            });
+        }
+    }
+
+    goToParagraphsPage($event) {
+        this.currentParagraphsPage = $event.first / $event.rows + 1;
+        this.searchRelatedParagraphs();
+    }
+
+    seeDetails(paragraphId) {
+        this.router.navigate(
+            ['paragraph/details/:paragraphId'.replace(':paragraphId', paragraphId)],
+            {
+                state: { storyId: this.attribute()?.storyId },
+            },
+        );
     }
 }
