@@ -7,6 +7,8 @@ import { ItemByStoryIdSearchDTO } from '../dto/item/item-by-storyId-search-dto';
 import { ItemDTO } from '../dto/item/item-dto';
 import { MinimalSelectItemDTO } from '../dto/item/minimal-select-item-dto';
 import { StoryService } from './story.service';
+import { MinimalParagraphDTO } from '../dto/paragraph/minimal-paragraph-dto';
+import { ParagraphByItemIdSearchDTO } from '../dto/paragraph/paragraph-by-item-id-search-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -48,5 +50,9 @@ export class ItemService {
                 this.storyService.triggerRefresh();
             })
         )
+    }
+
+    searchParagraphsByItemId(searchDTO: ParagraphByItemIdSearchDTO): Observable<PageableResultDTO<MinimalParagraphDTO>> {
+        return this.http.post<PageableResultDTO<MinimalParagraphDTO>>(`${this.baseUrl}/${searchDTO.itemId}/related-paragraphs`, searchDTO);
     }
 }

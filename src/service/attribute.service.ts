@@ -6,6 +6,9 @@ import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { AttributeByStoryIdSearchDTO } from '../dto/attribute/attribute-by-storyId-search-dto';
 import { AttributeDTO } from '../dto/attribute/attribute-dto';
 import { MinimalAttributeSelectDTO } from '../dto/attribute/minimal-attribute-select-dto';
+import { ParagraphByEnemyIdSearchDTO } from '../dto/paragraph/paragraph-by-enemy-id-search-dto';
+import { MinimalParagraphDTO } from '../dto/paragraph/minimal-paragraph-dto';
+import { ParagraphByAttributeIdSearchDTO } from '../dto/paragraph/paragraph-by-attribute-id-search-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -44,5 +47,9 @@ export class AttributeService {
                 this.storyService.triggerRefresh();
             }),
         );
+    }
+
+    searchParagraphsByAttributeId(searchDTO: ParagraphByAttributeIdSearchDTO): Observable<PageableResultDTO<MinimalParagraphDTO>> {
+        return this.http.post<PageableResultDTO<MinimalParagraphDTO>>(`${this.baseUrl}/${searchDTO.attributeId}/related-paragraphs`, searchDTO);
     }
 }
