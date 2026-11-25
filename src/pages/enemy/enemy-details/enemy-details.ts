@@ -5,18 +5,32 @@ import { FeedbackMessageService } from '../../../service/feedback-message.servic
 import { ConfirmationService } from 'primeng/api';
 import { EnemyDTO } from '../../../dto/enemy/enemy-dto';
 import { ButtonDirective } from 'primeng/button';
+import { PageableResultDTO } from '../../../dto/pageable-result-dto';
+import { MinimalParagraphDTO } from '../../../dto/paragraph/minimal-paragraph-dto';
+import { FormsModule } from '@angular/forms';
+import { InputText } from 'primeng/inputtext';
+import { Menu } from 'primeng/menu';
+import { Table } from 'primeng/table';
+import { ParagraphByEnemyIdSearchDTO } from '../../../dto/paragraph/paragraph-by-enemy-id-search-dto';
+import { Search } from '@primeicons/angular';
 
 @Component({
     selector: 'app-enemy-details',
     templateUrl: './enemy-details.html',
     standalone: true,
-    imports: [ButtonDirective],
+    imports: [ButtonDirective, FormsModule, InputText, Menu, Table, Search],
     providers: [],
 })
 export class EnemyDetails implements OnInit {
     enemyId?: string;
 
     enemy? = signal<EnemyDTO>(new EnemyDTO());
+
+    searchTerm = signal<string>('');
+    paragraphsPageData = signal<PageableResultDTO<MinimalParagraphDTO>>(
+        new PageableResultDTO<MinimalParagraphDTO>(),
+    );
+    currentParagraphsPage: number = 1;
 
     constructor(
         private enemyService: EnemyService,
@@ -28,6 +42,7 @@ export class EnemyDetails implements OnInit {
 
     ngOnInit() {
         this.loadEnemyDetails();
+        this.searchRelatedParagraphs();
     }
 
     loadEnemyDetails() {
@@ -82,4 +97,42 @@ export class EnemyDetails implements OnInit {
             },
         });
     }
+
+    searchRelatedParagraphs() {
+        if (this.enemyId) {
+            const search = new ParagraphByEnemyIdSearchDTO(
+                this.enemyId,
+                this.searchTerm().toString(),
+                this.currentParagraphsPage,
+            );
+
+            this.enemyService.searchParagraphsByEnemyId(search).subscribe({
+                next: (res) => {
+                    this.paragraphsPageData.set(res);
+                    this.feedbackMessageService.showSuccessResponse(
+                        'Success',
+                        'Related paragraphs loaded successfully',
+                    );
+                },
+                error: (err) => {
+                    this.feedbackMessageService.showErrorsResponse('Error loading paragraphs', err);
+                },
+            });
+        }
+    }
+
+    goToParagraphsPage($event) {
+        this.currentParagraphsPage = $event.first / $event.rows + 1;
+        this.searchRelatedParagraphs();
+    }
+
+    seeDetails(paragraphId) {
+        this.router.navigate(
+            ['paragraph/details/:paragraphId'.replace(':paragraphId', paragraphId)],
+            {
+                state: { storyId: this.enemy()?.storyId },
+            },
+        );
+    }
+
 }

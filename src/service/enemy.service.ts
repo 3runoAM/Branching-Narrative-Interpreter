@@ -7,6 +7,8 @@ import { PageableResultDTO } from '../dto/pageable-result-dto';
 import { Observable, tap } from 'rxjs';
 import { EnemyDTO } from '../dto/enemy/enemy-dto';
 import { CreateEnemyDTO } from '../dto/enemy/create-enemy-dto';
+import { ParagraphByEnemyIdSearchDTO } from '../dto/paragraph/paragraph-by-enemy-id-search-dto';
+import { MinimalParagraphDTO } from '../dto/paragraph/minimal-paragraph-dto';
 
 @Injectable({
     providedIn: 'root',
@@ -48,5 +50,9 @@ export class EnemyService {
                 this.storyService.triggerRefresh();
             }),
         );
+    }
+
+    searchParagraphsByEnemyId(searchDTO: ParagraphByEnemyIdSearchDTO): Observable<PageableResultDTO<MinimalParagraphDTO>> {
+        return this.http.post<PageableResultDTO<MinimalParagraphDTO>>(`${this.baseUrl}/${searchDTO.enemyId}/related-paragraphs`, searchDTO);
     }
 }
