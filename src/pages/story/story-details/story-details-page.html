@@ -10,6 +10,11 @@
         </p-accordion>
     </div>
 
+    <div class="flex gap-2">
+        <button pButton class="whiteBorder colorBorderRed" (click)="download('pdf')">Exportar PDF</button>
+        <button pButton class="whiteBorder colorBorderBlue" (click)="download('docx')">Exportar DOCX</button>
+    </div>
+
     <div class="flex flex-wrap gap-2 justify-center">
         <div class="flex flex-col items-center justify-center min-w-36 p-2 border-2 rounded border-(--blue)">
             <a routerLink="all" class="title uppercase" routerLinkActive="orangeAndBold">Paragraphs</a>
