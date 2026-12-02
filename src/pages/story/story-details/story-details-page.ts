@@ -8,6 +8,7 @@ import { FeedbackMessageService } from '../../../service/feedback-message.servic
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from 'primeng/accordion';
 import { switchMap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ButtonDirective } from 'primeng/button';
 
 @Component({
     selector: 'story-details-page',
@@ -22,7 +23,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
         AccordionContent,
         RouterLinkActive,
         RouterLink,
-        RouterOutlet
+        RouterOutlet,
+        ButtonDirective,
     ],
 })
 export class StoryDetailsPage implements OnInit {
@@ -33,17 +35,18 @@ export class StoryDetailsPage implements OnInit {
         private storyService: StoryService,
         private feedbackMessageService: FeedbackMessageService,
         private route: ActivatedRoute,
-        private destroyRef: DestroyRef
+        private destroyRef: DestroyRef,
     ) {}
 
     ngOnInit() {
         this.loadStoryDetails();
 
-        this.storyService.refreshObservable.pipe(
+        this.storyService.refreshObservable
+            .pipe(
                 switchMap(() => this.storyService.getStoryInfo(this.id)),
                 takeUntilDestroyed(this.destroyRef),
             )
-            .subscribe((dashboardInfo) => (this.storyDashboard.set(dashboardInfo)));
+            .subscribe((dashboardInfo) => this.storyDashboard.set(dashboardInfo));
     }
 
     loadStoryDetails() {
@@ -64,5 +67,16 @@ export class StoryDetailsPage implements OnInit {
                 },
             });
         }
+    }
+
+    download(format: 'pdf' | 'docx') {
+        this.storyService.export(this.id, format).subscribe((blob) => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${this.storyDashboard().title}.${format}`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
     }
 }
