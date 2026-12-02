@@ -46,6 +46,13 @@ export class StoryService {
         return this.http.delete<void>(`${this.baseUrl}/${id}`);
     }
 
+    export(storyId: string, format: 'pdf' | 'docx'): Observable<Blob> {
+        return this.http.get(`${this.baseUrl}/${storyId}/export`, {
+            params: { format },
+            responseType: 'blob',
+        });
+    }
+
     triggerRefresh(): void {
         this.refresh.next();
     }
