@@ -37,7 +37,6 @@
     --spooky-red: #E81818;
 
 
-
     /*--background: hsl(270, 20%, 8%);*/
     --golden: hsl(41 57% 66%);
     --text: hsl(40, 70%, 85%);
@@ -174,7 +173,7 @@ button.roundButton {
 }
 
 .searchBarButtonA {
-    border: 1px solid  var(--off-white) !important;
+    border: 1px solid var(--off-white) !important;
     color: var(--dark-purple) !important;
     background-color: var(--golden) !important;
     border-radius: 0 !important;
@@ -257,6 +256,9 @@ button.roundButton {
 }
 
 .choiceCardDetails {
+    align-self: center;
+    width: 80%;
+    overflow: scroll;
     background-color: var(--blueish-grey) !important;
     filter: drop-shadow(0 0 0.3rem var(--spooky-red));
 }
@@ -345,3 +347,132 @@ button.roundButton {
     bottom: calc(-2px + 1rem);
     border-bottom: 1px solid var(--golden);
 }
+
+.detailsPageButtons {
+    width: 90% !important;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+@media screen and (min-width: 720px) {
+    .loginContainer {
+        width: 100vh;
+        height: 100vh;
+        justify-content: center;
+        justify-self: center;
+    }
+
+    .searchBarContainer {
+        width: 75%;
+    }
+
+    .storyListContainer {
+        width: 90%;
+    }
+
+    .p-accordioncontent {
+        display: flex !important;
+        justify-content: center;
+    }
+
+    .p-motion, .p-motion > * {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        max-width: 95% !important;
+    }
+
+    .listingContainer {
+        width: 90% !important;
+    }
+
+    .formContainer {
+        width: 90% !important;
+        align-self: center;
+    }
+
+    .buscaEListagemContainer{
+        width: 50% !important;
+        align-self: center;
+    }
+
+    .detailsPageButtons {
+        width: 70% !important;
+        flex-direction: row;
+    }
+
+    .enemyListContainer {
+        width: 90% !important;
+        align-self: center;
+    }
+
+    .choicesListContainer{
+        justify-content: center;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        gap: 1rem !important;
+    }
+
+    .choiceListItem {
+        width: 30rem !important;
+        align-self: center;
+    }
+
+    .newChoiceButton {
+        width: 30rem !important;
+        align-self: center;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .searchBarContainer {
+        width: 50%;
+    }
+
+    .storyListContainer {
+        width: 80%;
+    }
+
+    .p-motion, .p-motion > * {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .listingContainer {
+        width: 75% !important;
+    }
+
+    .formContainer {
+        width: 80% !important;
+    }
+
+    .buttonContainer {
+        width: 80% !important;
+        align-self: center !important;
+    }
+
+    .buscaEListagemContainer{
+        width: 50% !important;
+        align-self: center;
+    }
+
+    .lineFields {
+        flex-direction: row !important;
+        gap: 1rem !important;
+    }
+
+    .lineFields > * {
+        width: 100%;
+    }
+
+    .choiceCardDetails {
+        width: 50% !important;
+    }
+
+    .detailsPageButtons {
+        width: 50% !important;
+    }
+}
+

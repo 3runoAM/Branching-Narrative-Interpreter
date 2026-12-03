@@ -5,14 +5,9 @@
         <p-accordion value="0">
             <p-accordion-panel value="0">
                 <p-accordion-header><p>Show plot...</p></p-accordion-header>
-                <p-accordion-content><div class="text-justify" [innerHTML]="storyDashboard().plot"></div></p-accordion-content>
+                <p-accordion-content><div [innerHTML]="storyDashboard().plot"></div></p-accordion-content>
             </p-accordion-panel>
         </p-accordion>
-    </div>
-
-    <div class="flex gap-2">
-        <button pButton class="whiteBorder colorBorderRed" (click)="download('pdf')">Exportar PDF</button>
-        <button pButton class="whiteBorder colorBorderBlue" (click)="download('docx')">Exportar DOCX</button>
     </div>
 
     <div class="flex flex-wrap gap-2 justify-center">
@@ -42,7 +37,12 @@
         </div>
     </div>
 
-    <section class="w-full flex flex-col">
+    <section class="listingContainer w-full flex flex-col">
         <router-outlet></router-outlet>
     </section>
+
+    <div class="flex gap-2">
+        <button pButton class="whiteBorder colorBorderRed" (click)="download('pdf')">Exportar PDF</button>
+        <button pButton class="whiteBorder colorBorderBlue" (click)="download('docx')">Exportar DOCX</button>
+    </div>
 </div>

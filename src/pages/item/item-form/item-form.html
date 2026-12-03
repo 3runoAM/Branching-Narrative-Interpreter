@@ -1,16 +1,17 @@
 <p-fluid>
     <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="flex flex-col p-10 pl-5 pr-5 gap-y-5">
         <h1 class="title self-center">{{itemId ? 'Update' : 'Create'}} Item</h1>
-        <div>
-            <label>Name</label>
-            <input pInputText formControlName="name" class="border border-b-black">
-            <small class="validationError">{{ creationForm.controls['name']["errorMessage"]}}</small>
-        </div>
+        <div class="formContainer flex flex-col gap-y-5">
+            <div>
+                <label>Name</label>
+                <input pInputText formControlName="name" class="border border-b-black">
+                <small class="validationError">{{ creationForm.controls['name']["errorMessage"]}}</small>
+            </div>
 
-        <div>
-            <label>Description</label>
-            <p-editor formControlName="description" [style]="{'height':'320px'}" class="customEditor">
-                <ng-template #header>
+            <div>
+                <label>Description</label>
+                <p-editor formControlName="description" [style]="{'height':'320px'}" class="customEditor">
+                    <ng-template #header>
                         <span class="ql-formats">
                             <button type="button" class="ql-bold" aria-label="Bold"></button>
                             <button type="button" class="ql-italic" aria-label="Italic"></button>
@@ -34,38 +35,41 @@
                               </select>
                             <button class="ql-clean" aria-label="Remove Formatting"></button>
                         </span>
-                </ng-template>
-            </p-editor>
-            <small class="validationError">{{ creationForm.controls['description']["errorMessage"]}}</small>
-        </div>
+                    </ng-template>
+                </p-editor>
+                <small class="validationError">{{ creationForm.controls['description']["errorMessage"]}}</small>
+            </div>
 
-        <div>
-            <label>Prefix</label>
-            <input pInputText formControlName="prefix" class="border border-b-black">
-            <small class="validationError">{{ creationForm.controls['prefix']["errorMessage"]}}</small>
-        </div>
+            <div class="lineFields flex flex-col gap-y-5">
+                <div>
+                    <label>Prefix</label>
+                    <input pInputText formControlName="prefix" class="border border-b-black">
+                    <small class="validationError">{{ creationForm.controls['prefix']["errorMessage"]}}</small>
+                </div>
 
-        <div>
-            <label>Decimal Places</label>
-            <input pInputText formControlName="decimalPlaces" class="border border-b-black">
-            <small class="validationError">{{ creationForm.controls['decimalPlaces']["errorMessage"]}}</small>
-        </div>
+                <div>
+                    <label>Decimal Places</label>
+                    <input pInputText formControlName="decimalPlaces" class="border border-b-black">
+                    <small class="validationError">{{ creationForm.controls['decimalPlaces']["errorMessage"]}}</small>
+                </div>
 
-        <div>
-            <label>Tag group</label>
-            <p-inputtags formControlName="tagGroup" [max]="1" fluid />
-            <small class="validationError">{{ creationForm.controls['tagGroup']["errorMessage"] }}</small>
-        </div>
+                <div>
+                    <label>Tag group</label>
+                    <p-inputtags formControlName="tagGroup" [max]="1" fluid />
+                    <small class="validationError">{{ creationForm.controls['tagGroup']["errorMessage"] }}</small>
+                </div>
+            </div>
 
-        <div class="flex gap-2">
-            <button pButton type="submit" class="transparent colorBorderGolden">
-                @if (this.itemId) {
-                    Update item
-                } @else {
-                    Create item
-                }
-            </button>
-            <button pButton class="transparent colorBorderRed" (click)="cancel()">Cancel</button>
+            <div class="buttonContainer flex gap-2">
+                <button pButton type="submit" class="transparent colorBorderGolden">
+                    @if (this.itemId) {
+                        Update item
+                    } @else {
+                        Create item
+                    }
+                </button>
+                <button pButton class="transparent colorBorderRed" (click)="cancel()">Cancel</button>
+            </div>
         </div>
     </form>
 </p-fluid>

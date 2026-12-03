@@ -1,6 +1,6 @@
 <div class="p-10 flex flex-col gap-y-12 items-center">
     <div class="flex flex-col items-center gap-y-4">
-        <h1 class="outsideTitle">{{ attribute().name }}</h1>
+        <h1 class="outsideTitle text-center">{{ attribute().name }}</h1>
         @if (attribute().prefix) {
             <p>{{ attribute().prefix }}</p>
         }
@@ -11,7 +11,7 @@
         </div>
     </div>
 
-    <div class="text-center w-full flex flex-col gap-4">
+    <div class="buscaEListagemContainer text-center w-full flex flex-col gap-4">
         <div class="flex flex-col gap-4 items-center">
             <h2 class="subtitle">Related Paragraphs</h2>
 
@@ -33,7 +33,7 @@
                  (onPage)="goToParagraphsPage($event)">
             <ng-template #header>
                 <tr>
-                    <th class="transparent minTitle">Paragraph Number</th>
+                    <th class="transparent minTitle">Number</th>
                     <th class="transparent minTitle">Type</th>
                     <th class="transparent minTitle">Actions</th>
                 </tr>
@@ -57,7 +57,7 @@
         </p-table>
     </div>
 
-    <div class="flex gap-x-3 w-full">
+    <div class="detailsPageButtons flex gap-x-3 w-full">
         <button pButton type="button" class="colorBorderGolden transparent w-full" (click)="edit()">Edit</button>
         <button pButton type="button" class="colorBorderRed transparent w-full" (click)="confirmDeletion()">Delete</button>
     </div>

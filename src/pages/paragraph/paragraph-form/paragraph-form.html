@@ -1,16 +1,18 @@
 <p-fluid>
     <form [formGroup]="creationForm" (ngSubmit)="submitForm()" class="flex flex-col p-10 pl-5 pr-5 gap-y-5">
         <h1 class="title self-center">{{ paragraphId ? 'Update' : 'Create' }} Paragraph</h1>
-        <div>
-            <label>Number</label>
-            <input pInputText formControlName="paragraphNumber" class="border border-b-black">
-            <small class="validationError">{{ creationForm.controls['paragraphNumber']["errorMessage"] }} </small>
-        </div>
 
-        <div>
-            <label>Description</label>
-            <p-editor formControlName="description" [style]="{'height':'320px'}" class="customEditor">
-                <ng-template #header>
+        <div class="formContainer flex flex-col gap-y-5">
+            <div>
+                <label>Number</label>
+                <input pInputText formControlName="paragraphNumber" class="border border-b-black">
+                <small class="validationError">{{ creationForm.controls['paragraphNumber']["errorMessage"] }} </small>
+            </div>
+
+            <div>
+                <label>Description</label>
+                <p-editor formControlName="description" [style]="{'height':'320px'}" class="customEditor">
+                    <ng-template #header>
                         <span class="ql-formats">
                             <button type="button" class="ql-bold" aria-label="Bold"></button>
                             <button type="button" class="ql-italic" aria-label="Italic"></button>
@@ -34,56 +36,59 @@
                               </select>
                             <button class="ql-clean" aria-label="Remove Formatting"></button>
                         </span>
-                </ng-template>
-            </p-editor>
-            <small class="validationError">{{ creationForm.controls['description']["errorMessage"] }} </small>
-        </div>
-
-        <div>
-            <label>Type</label>
-            <p-select formControlName="type" placeholder="Select a type" [options]="types" optionLabel="label"
-                      optionValue="value"></p-select>
-        </div>
-
-        @if (showEnemies) {
-            <div class="flex flex-col gap-y-8 p-4 border rounded-lg choiceCard">
-                <div class="flex">
-                    <p-select [(ngModel)]="toAddEnemyId"
-                              [ngModelOptions]="{standalone: true}"
-                              [options]="minimalEnemySelectOptions"
-                              [showClear]="true"
-                              optionLabel="name"
-                              optionValue="id"
-                              placeholder="Select enemy">
-                    </p-select>
-                    <button pButton type="button" class="transparent colorBorderGreen max-w-20"
-                            (click)="addEnemy()" [disabled]="!canAddEnemy()">Add
-                    </button>
-                </div>
-
-                <h3 class="outsideTitle">Enemy List</h3>
-                <ul class="flex flex-col gap-y-3">
-                    @for (id of selectedEnemyIds; track $index) {
-                        <li class="flex gap-x-2 w-full justify-between">
-                            <h3 class="text-lg">{{ enemyName(id) }}</h3>
-                            <button pButton type="button" severity="danger" class="transparent colorBorderRed max-w-20 justify-self-start" (click)="removeEnemy($index)">Remove</button>
-                        </li>
-                    }
-                </ul>
+                    </ng-template>
+                </p-editor>
+                <small class="validationError">{{ creationForm.controls['description']["errorMessage"] }} </small>
             </div>
-        }
+
+            <div>
+                <label>Type</label>
+                <p-select formControlName="type" placeholder="Select a type" [options]="types" optionLabel="label"
+                          optionValue="value"></p-select>
+            </div>
+
+            @if (showEnemies) {
+                <div class="enemyListContainer flex flex-col gap-y-8 p-4 border rounded-lg choiceCard">
+                    <h3 class="outsideTitle text-center">Enemy List</h3>
+
+                    <div class="flex gap-2">
+                        <p-select [(ngModel)]="toAddEnemyId"
+                                  [ngModelOptions]="{standalone: true}"
+                                  [options]="minimalEnemySelectOptions"
+                                  [showClear]="true"
+                                  optionLabel="name"
+                                  optionValue="id"
+                                  placeholder="Select enemy">
+                        </p-select>
+                        <button pButton type="button" class="transparent colorBorderGreen max-w-45"
+                                (click)="addEnemy()" [disabled]="!canAddEnemy()">Add enemy
+                        </button>
+                    </div>
+
+                    <ul class="flex flex-col gap-y-3">
+                        @for (id of selectedEnemyIds; track $index) {
+                            <li class="flex justify-between items-center w-full p-1">
+                                <h3 class="text-lg">{{ enemyName(id) }}</h3>
+                                <button pButton type="button" severity="danger" class="transparent colorBorderRed max-w-20 justify-self-start" (click)="removeEnemy($index)">Remove</button>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+
+        </div>
 
         @if (showChoices) {
-            <div formArrayName="choices" class="flex flex-col gap-y-10">
-                <div class="flex flex-col gap-y-4">
-                    <h3 class="text-lg font-bold">Choices</h3>
-                    <button pButton type="button" class="transparent colorBorderGreen" (click)="addChoice()"
-                            [disabled]="!canAddChoices()">New Choice
-                    </button>
-                </div>
+            <div class="flex flex-col gap-y-4 self-center newChoiceButton">
+                <h3 class="text-lg font-bold">Choices</h3>
+                <button pButton type="button" class="transparent colorBorderGreen" (click)="addChoice()"
+                        [disabled]="!canAddChoices()">New Choice
+                </button>
+            </div>
 
+            <div formArrayName="choices" class="choicesListContainer flex flex-col gap-y-10">
                 @for (choice of choices.controls; track $index) {
-                    <div class="flex flex-col">
+                    <div class="flex flex-col flex-wrap">
                         <app-choice-form [choiceForm]="choice | asRxFormGroup"
                                          [index]="$index"
                                          [storyId]="storyId"

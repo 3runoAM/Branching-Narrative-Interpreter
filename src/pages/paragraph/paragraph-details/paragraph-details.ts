@@ -10,6 +10,7 @@ import { Chip } from 'primeng/chip';
 import { FullParagraphDTO } from '../../../dto/paragraph/full-paragraph-dto';
 import { Fluid } from 'primeng/fluid';
 import { RequirementType } from '../../../enum/requirement-type';
+import { OperationChoiceRequirementPipe } from '../../../pipes/operation-choice-requirement';
 
 @Component({
     selector: 'paragraph-details',
@@ -24,6 +25,7 @@ import { RequirementType } from '../../../enum/requirement-type';
         AccordionPanel,
         Chip,
         Fluid,
+        OperationChoiceRequirementPipe
     ],
 })
 export class ParagraphDetails implements OnInit {
