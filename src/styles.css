@@ -37,7 +37,6 @@
     --spooky-red: #E81818;
 
 
-
     /*--background: hsl(270, 20%, 8%);*/
     --golden: hsl(41 57% 66%);
     --text: hsl(40, 70%, 85%);
@@ -174,7 +173,7 @@ button.roundButton {
 }
 
 .searchBarButtonA {
-    border: 1px solid  var(--off-white) !important;
+    border: 1px solid var(--off-white) !important;
     color: var(--dark-purple) !important;
     background-color: var(--golden) !important;
     border-radius: 0 !important;
@@ -347,7 +346,6 @@ button.roundButton {
 }
 
 
-
 @media screen and (min-width: 720px) {
     .loginContainer {
         width: 100vh;
@@ -364,9 +362,24 @@ button.roundButton {
         width: 90%;
     }
 
+    .p-accordioncontent {
+        display: flex !important;
+        justify-content: center;
+    }
+
+    .p-motion, .p-motion > * {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        max-width: 95% !important;
+    }
+
+    .listingContainer {
+        width: 90% !important;
+    }
 }
 
-@media  screen and (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
     .searchBarContainer {
         width: 50%;
     }
@@ -375,5 +388,15 @@ button.roundButton {
         width: 80%;
     }
 
+    .p-motion, .p-motion > * {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .listingContainer {
+        width: 75% !important;
+    }
 }
 
