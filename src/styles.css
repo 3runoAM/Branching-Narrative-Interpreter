@@ -392,13 +392,35 @@ button.roundButton {
     }
 
     .buscaEListagemContainer{
-        width: 70% !important;
+        width: 50% !important;
         align-self: center;
     }
 
     .detailsPageButtons {
         width: 70% !important;
         flex-direction: row;
+    }
+
+    .enemyListContainer {
+        width: 90% !important;
+        align-self: center;
+    }
+
+    .choicesListContainer{
+        justify-content: center;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        gap: 1rem !important;
+    }
+
+    .choiceListItem {
+        width: 30rem !important;
+        align-self: center;
+    }
+
+    .newChoiceButton {
+        width: 30rem !important;
+        align-self: center;
     }
 }
 
