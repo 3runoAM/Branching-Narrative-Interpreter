@@ -3,7 +3,7 @@
         @if (item().tagGroup) {
             <small>{{ item().tagGroup }}</small>
         }
-        <h1 class="outsideTitle">{{ item().name }}</h1>
+        <h1 class="outsideTitle text-center">{{ item().name }}</h1>
         @if (item().prefix) {
             <p>{{ item().prefix }}</p>
         }
@@ -11,7 +11,7 @@
         <div class="bg-blue-950 rounded-lg p-5 max-w-90 text-center" [innerHTML]="item().description"></div>
     </div>
 
-    <div class="text-center w-full flex flex-col gap-4">
+    <div class="buscaEListagemContainer text-center w-full flex flex-col gap-4">
         <div class="flex flex-col gap-4 items-center">
             <h2 class="subtitle">Related Paragraphs</h2>
 
@@ -33,7 +33,7 @@
                  (onPage)="goToParagraphsPage($event)">
             <ng-template #header>
                 <tr>
-                    <th class="transparent minTitle">Paragraph Number</th>
+                    <th class="transparent minTitle">Number</th>
                     <th class="transparent minTitle">Type</th>
                     <th class="transparent minTitle">Actions</th>
                 </tr>
@@ -57,7 +57,7 @@
         </p-table>
     </div>
 
-    <div class="flex gap-x-3 w-full">
+    <div class="detailsPageButtons flex gap-x-3 w-full">
         <button pButton type="button" class="colorBorderGolden transparent w-full" (click)="edit()">Edit</button>
         <button pButton type="button" class="colorBorderRed transparent w-full" (click)="confirmDeletion()">Delete</button>
     </div>
