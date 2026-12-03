@@ -382,6 +382,10 @@ button.roundButton {
         align-self: center;
     }
 
+    .buscaEListagemContainer{
+        width: 70% !important;
+        align-self: center;
+    }
 }
 
 @media screen and (min-width: 1024px) {
