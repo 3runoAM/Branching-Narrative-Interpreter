@@ -256,6 +256,9 @@ button.roundButton {
 }
 
 .choiceCardDetails {
+    align-self: center;
+    width: 80%;
+    overflow: scroll;
     background-color: var(--blueish-grey) !important;
     filter: drop-shadow(0 0 0.3rem var(--spooky-red));
 }
@@ -345,6 +348,12 @@ button.roundButton {
     border-bottom: 1px solid var(--golden);
 }
 
+.detailsPageButtons {
+    width: 90% !important;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
 @media screen and (min-width: 720px) {
     .loginContainer {
         width: 100vh;
@@ -385,6 +394,11 @@ button.roundButton {
     .buscaEListagemContainer{
         width: 70% !important;
         align-self: center;
+    }
+
+    .detailsPageButtons {
+        width: 70% !important;
+        flex-direction: row;
     }
 }
 
@@ -429,6 +443,14 @@ button.roundButton {
 
     .lineFields > * {
         width: 100%;
+    }
+
+    .choiceCardDetails {
+        width: 50% !important;
+    }
+
+    .detailsPageButtons {
+        width: 50% !important;
     }
 }
 

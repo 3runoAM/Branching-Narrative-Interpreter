@@ -16,32 +16,30 @@
             </p-accordion>
         </div>
 
-        <ul class="flex flex-col gap-10">
+        <ul class="flex flex-col gap-3 justify-center w-full">
             @for (choice of paragraph().choices; track choice) {
                 <li class="flex flex-col gap-3 p-4 choiceCardDetails border rounded-lg">
-                    <div class="flex flex-row gap-4 items-center justify-center">
-
+                    <div class="flex flex-col gap-5 items-center justify-between">
                         <p class="colorGoldenBorderGrey rounded-[100%] pl-3 pr-3 pt-1.5 pd-1.5">{{ choice.destinationNumber }}</p>
                         <p>{{ choice.description }}</p>
-
                     </div>
 
                     @if (choice.requirements.length > 0) {
                         <div class="flex flex-col text-center gap-5 pl-2">
                             <p class="text-(1rem) uppercase underline">Requirement list</p>
 
-                            <ul class="flex flex-col gap-y-1">
+                            <ul class="flex flex-col gap-y-1 items-center">
                                 @for (requirement of choice.requirements; track requirement) {
 
                                     @if (requirement.requirementType.toString() === "HAS_ITEM") {
-                                        <li class="flex gap-x-1 text-left">
+                                        <li class="flex gap-x-1 text-center">
                                             <p>You
-                                                need {{ requirement.item.name }} {{ requirement.operationChoiceRequirement }} {{ requirement.quantityNeeded }}</p>
+                                                need {{ requirement.operationChoiceRequirement | operationChoiceRequirement }}  {{ requirement.quantityNeeded }} {{ requirement.item.name }}</p>
                                         </li>
                                     } @else if (requirement.requirementType.toString() === "HAS_ATTRIBUTE") {
-                                        <li class="flex gap-x-1 text-left">
+                                        <li class="flex gap-x-1 text-center">
                                             <p>You
-                                                need {{ requirement.attribute.name }} {{ requirement.operationChoiceRequirement }} {{ requirement.quantityNeeded }}</p>
+                                                need {{ requirement.operationChoiceRequirement | operationChoiceRequirement }} {{ requirement.quantityNeeded }} of {{ requirement.attribute.name }} </p>
                                         </li>
                                     }
                                 }
@@ -50,11 +48,11 @@
                     }
 
                     @if (choice.itemChoices.length > 0) {
-                        <div class="flex flex-col gap-y-2 pl-5">
+                        <div class="flex flex-col gap-y-2 pl-5 items-center">
                             <p>Item choices for choice {{ choice.destinationNumber }}</p>
-                            <ul class="flex flex-col gap-y-1">
+                            <ul class="flex flex-col gap-y-1 items-center">
                                 @for (itemChoice of choice.itemChoices; track itemChoice) {
-                                    <li class="pl-5 flex gap-y-1 text-left">
+                                    <li class="pl-5 flex gap-y-1 items-center">
                                         <p>{{ itemChoice.quantityGiven }} {{ itemChoice.item.name }}</p>
                                     </li>
                                 }
@@ -84,7 +82,7 @@
         <p-organizationchart [value]="paragraphChart"></p-organizationchart>
     </div>
 
-    <div class="flex gap-x-3 w-full">
+    <div class="flex gap-x-3 w-full detailsPageButtons">
         <button pButton type="button" class="colorBorderGolden transparent w-full" (click)="edit()">Edit</button>
         <button pButton type="button" class="colorBorderRed transparent w-full" (click)="confirmDeletion()">Delete
         </button>
