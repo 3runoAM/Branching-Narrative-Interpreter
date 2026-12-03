@@ -345,3 +345,16 @@ button.roundButton {
     bottom: calc(-2px + 1rem);
     border-bottom: 1px solid var(--golden);
 }
+
+
+
+@media screen and (min-width: 768px) {
+    .loginContainer {
+        width: 100vh;
+        height: 100vh;
+        justify-content: center;
+        justify-self: center;
+    }
+}
+
+
